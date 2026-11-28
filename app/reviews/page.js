@@ -8,7 +8,7 @@ import { site, wa } from "../../lib/site";
 
 export const metadata = {
   title: "Client reviews",
-  description: "Read what clients say about our ATS CV writing, LinkedIn optimisation and AI portfolio websites, and leave your own review.",
+  description: "Read what clients say about our CV writing, cover letters and LinkedIn profiles, and leave your own review.",
   alternates: { canonical: "/reviews" },
   openGraph: { title: "Client reviews", url: "/reviews", type: "website" },
 };
@@ -35,7 +35,7 @@ export default async function Page() {
     <main>
       <JsonLd data={ld} />
       <PageHero eyebrow="Client reviews" title="What clients say about working with us">
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink/70">Honest feedback from professionals who applied to employers in the UAE, Saudi Arabia and beyond.</p>
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink/70">Honest feedback from people who applied to UK employers with a CV we wrote.</p>
         {agg && (
           <div className="mt-7 flex items-center gap-3">
             <span className="font-serif text-5xl leading-none">{agg.ratingValue.toFixed(1)}</span>

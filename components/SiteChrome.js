@@ -4,7 +4,7 @@ import Button, { WhatsAppIcon } from "./Button";
 
 const nav = [
   ["Services", "/services"],
-  ["Packages", "/#packages"],
+  ["Prices", "/prices"],
   ["Free ATS checker", "/ats-checker"],
   ["Blog", "/blog"],
   ["Reviews", "/reviews"],
@@ -52,26 +52,23 @@ export function Footer() {
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
         <div>
           <p className="font-serif text-3xl">{site.name}</p>
-          <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/70">{site.tagline}. Writing for professionals in the UAE, Saudi Arabia and worldwide.</p>
+          <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/70">{site.tagline}.</p>
         </div>
         <div>
           <p className={h}>Services</p>
           <ul className={col}>
-            <li><Link href="/services/ats-cv-writing" className="hover:text-white">ATS CV writing</Link></li>
-            <li><Link href="/services/linkedin-optimisation" className="hover:text-white">LinkedIn optimisation</Link></li>
+            <li><Link href="/services/ats-cv-writing" className="hover:text-white">CV writing</Link></li>
+            <li><Link href="/services/linkedin-optimisation" className="hover:text-white">LinkedIn profile writing</Link></li>
+            <li><Link href="/services/academic-cv-writing" className="hover:text-white">Academic CV writing</Link></li>
             <li><Link href="/services/ai-portfolio-website" className="hover:text-white">AI portfolio website</Link></li>
-            <li><Link href="/#packages" className="hover:text-white">Packages</Link></li>
+            <li><Link href="/prices" className="hover:text-white">Prices</Link></li>
           </ul>
         </div>
         <div>
-          <p className={h}>Guides</p>
+          <p className={h}>Resources</p>
           <ul className={col}>
             <li><Link href="/blog" className="hover:text-white">Blog</Link></li>
             <li><Link href="/ats-checker" className="hover:text-white">Free ATS checker</Link></li>
-            <li><Link href="/cv-writing-dubai" className="hover:text-white">CV writing in Dubai</Link></li>
-            <li><Link href="/cv-writing-abu-dhabi" className="hover:text-white">CV writing in Abu Dhabi</Link></li>
-            <li><Link href="/cv-writing-saudi-arabia" className="hover:text-white">CV writing in Saudi Arabia</Link></li>
-            <li><Link href="/ats-cv-uae" className="hover:text-white">ATS CVs in the UAE</Link></li>
           </ul>
         </div>
         <div>

@@ -10,7 +10,7 @@ export default async function LatestPosts() {
     <section id="blog" className="scroll-mt-20 border-t border-line">
       <div className="mx-auto max-w-6xl px-5 py-16 sm:py-24">
         <div className="mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-          <h2 className="max-w-xl font-serif text-4xl leading-tight sm:text-5xl">Guides for your Gulf job search.</h2>
+          <h2 className="max-w-xl font-serif text-4xl leading-tight sm:text-5xl">Guides for your UK job search.</h2>
           <Button href="/blog" variant="outline" className="self-start">All articles</Button>
         </div>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

@@ -3,23 +3,23 @@ import { site, wa } from "../../lib/site";
 
 export const metadata = {
   title: "About",
-  description: "Who we are, how we write CVs for the Gulf, and what we will never do.",
+  description: "Who we are, how we write CVs for UK job seekers, and what we will never do.",
   alternates: { canonical: "/about" },
 };
 
 const principles = [
   ["We write from your facts", "Your CV is only as strong as what is true. We ask questions until we have real numbers, real scope and real outcomes, and we never invent experience."],
-  ["We write for the market", "A CV for Riyadh is not a CV for London. We build every document around the employers you are applying to."],
+  ["We write for the UK market", "UK recruiters expect a concise, honest CV with the strongest evidence first. We build every document around the employers you are applying to."],
   ["We say what we can't promise", "No one can guarantee an interview. We promise a clear, honest, well-built document, delivered on time."],
-  ["We keep it simple", "One conversation, one set of files, one price shown in AED. No surprises."],
+  ["We keep it simple", "One conversation, one set of files, one price shown in GBP. No surprises."],
 ];
 
 export default function Page() {
   const f = site.founder;
   return (
     <main className="mx-auto max-w-4xl px-5 py-16 lg:py-20">
-      <h1 className="font-serif text-5xl leading-[1.05] tracking-tight sm:text-6xl">We help professionals get hired in the Gulf.</h1>
-      <p className="mt-7 max-w-2xl text-lg leading-relaxed text-ink/75">{site.name} writes ATS-ready CVs, LinkedIn profiles and AI portfolio websites for people building careers in the UAE and Saudi Arabia, and for professionals anywhere applying to Gulf employers.</p>
+      <h1 className="font-serif text-5xl leading-[1.05] tracking-tight sm:text-6xl">We help UK job seekers get shortlisted.</h1>
+      <p className="mt-7 max-w-2xl text-lg leading-relaxed text-ink/75">{site.name} writes professional CVs, cover letters and LinkedIn profiles for people applying to UK employers, from graduates to senior leaders.</p>
 
       <h2 className="mt-16 font-serif text-3xl sm:text-4xl">How we work</h2>
       <dl className="mt-6 divide-y divide-line border-y border-line">

@@ -2,15 +2,15 @@ import Checker from "./Checker";
 import { Check } from "../../components/Button";
 
 export const metadata = {
-  title: "Free ATS CV Score Checker for UAE and Saudi Jobs",
-  description: "Upload your CV and the job you want. Get a free ATS score, the keywords you are missing and the fixes that matter most for UAE and Saudi employers.",
+  title: "Free ATS CV Score Checker for UK Jobs",
+  description: "Upload your CV and the job you want. Get a free ATS score, the keywords you are missing and the fixes that matter most for UK employers.",
 };
 
 const checks = [
   ["Format and structure", "Standard headings, sensible length, no layout that trips parsers."],
   ["Keyword match", "How much of the job ad your CV actually echoes."],
   ["Results and impact", "Numbers, action verbs and filler phrases."],
-  ["Contact and Gulf details", "Visa status, nationality, notice period and location."],
+  ["Contact details", "Email, phone, location, LinkedIn link and availability."],
 ];
 
 export default function Page() {
@@ -20,7 +20,7 @@ export default function Page() {
         <div className="dot-grid pointer-events-none absolute inset-0" aria-hidden />
         <div className="relative mx-auto max-w-6xl px-5 pb-12 pt-14 lg:pt-20">
           <h1 className="max-w-3xl font-serif text-5xl leading-[1.05] tracking-tight sm:text-6xl">Free ATS score for your CV, in about a minute.</h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/70">Upload your CV and tell us the job you want. We show what an applicant tracking system is likely to miss, and what to fix first for UAE and Saudi employers.</p>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/70">Upload your CV and tell us the job you want. We show what an applicant tracking system is likely to miss, and what to fix first for UK employers.</p>
         </div>
       </section>
 

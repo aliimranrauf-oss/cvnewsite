@@ -15,7 +15,7 @@ export default function Image() {
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 84, lineHeight: 1.05, letterSpacing: -2 }}>Your CV is the first interview.</div>
-          <div style={{ fontSize: 36, marginTop: 28, color: "#0b4d3a" }}>ATS CVs, LinkedIn and AI portfolios for UAE and Saudi careers</div>
+          <div style={{ fontSize: 36, marginTop: 28, color: "#0b4d3a" }}>Professional CVs, cover letters and LinkedIn for UK job seekers</div>
         </div>
         <div style={{ display: "flex", height: 10, width: 220, background: "#b8893b", borderRadius: 5 }} />
       </div>

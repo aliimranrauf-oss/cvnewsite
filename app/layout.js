@@ -10,15 +10,15 @@ const sans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta" 
 
 export const metadata = {
   metadataBase: new URL(site.url),
-  title: `${site.name} | ATS CVs, LinkedIn & AI Portfolios for UAE and Saudi careers`,
-  description: "ATS-ready CV writing, LinkedIn optimisation and AI portfolio websites for professionals in the UAE and Saudi Arabia. 48-hour delivery.",
+  title: `${site.name} | Professional CV, Cover Letter & LinkedIn Writing for UK Job Seekers`,
+  description: "Professional CV writing, cover letters and LinkedIn profiles for UK job seekers. ATS-friendly, written around your target job, priced in GBP.",
   openGraph: { title: site.name, description: site.tagline, type: "website", siteName: site.name },
   twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
+    <html lang="en-GB" className={`${serif.variable} ${sans.variable}`}>
       <body>
         <Header />
         {children}

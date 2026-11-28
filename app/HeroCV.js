@@ -9,21 +9,21 @@ const versions = {
     score: 38,
     verdict: "Likely filtered out",
     summary: "Objective: Seeking a challenging position in a reputed organisation.",
-    role: "Accountant, Gulf Trading LLC",
+    role: "Accountant, Northfield Trading Ltd",
     bullets: ["[[Responsible for]] preparing reports", "Worked on [[various projects]]", "[[Good communication skills]]"],
     skills: "MS Office, hardworking, team player",
     footer: "",
-    checks: ["No keywords from the job ad", "Tables and images block ATS parsing", "No visa status or notice period"],
+    checks: ["No keywords from the job ad", "Tables and images block ATS parsing", "No location or notice period shown"],
   },
   after: {
     score: 92,
     verdict: "Ready to send",
-    summary: "**Senior Accountant** with 7 years in the UAE. Cut month-end close from 9 to 5 days.",
-    role: "Senior Accountant, Gulf Trading LLC",
-    bullets: ["Led **IFRS reporting** for 4 entities across Dubai and Abu Dhabi", "Reduced **audit adjustments** by 31% in one year", "Managed a team of 5 across AED 80M in revenue"],
-    skills: "**IFRS**, **SAP S/4HANA**, **Month-end close**, **VAT (UAE)**, Audit liaison",
-    footer: "Nationality: Pakistani  |  Visa: Employment (transferable)  |  Notice: 30 days",
-    checks: ["Keywords matched to the role", "Clean single-column ATS format", "Visa status and notice period shown"],
+    summary: "**Senior Accountant** with 7 years in UK finance teams. Cut month-end close from 9 to 5 days.",
+    role: "Senior Accountant, Northfield Trading Ltd",
+    bullets: ["Led **IFRS reporting** for 4 entities across London and Manchester", "Reduced **audit adjustments** by 31% in one year", "Managed a team of 5 across £80M in revenue"],
+    skills: "**IFRS**, **SAP S/4HANA**, **Month-end close**, **VAT (UK)**, Audit liaison",
+    footer: "Location: Manchester  |  Notice period: 1 month  |  LinkedIn: linkedin.com/in/ahmedraza",
+    checks: ["Keywords matched to the role", "Clean single-column ATS format", "Location, LinkedIn and notice period shown"],
   },
 };
 
@@ -88,7 +88,7 @@ export default function HeroCV() {
           {fixed && <div key="scan" className="scan-line pointer-events-none absolute inset-x-0 z-10 h-10 bg-gradient-to-b from-transparent via-emerald/20 to-transparent" aria-hidden />}
           <div className="flex items-baseline justify-between border-b border-ink/15 pb-2.5">
             <p className="font-serif text-xl font-medium">Ahmed Raza</p>
-            <p className="text-xs text-ink/55">Dubai, UAE</p>
+            <p className="text-xs text-ink/55">Manchester, UK</p>
           </div>
           <div className="min-h-[15.5rem] sm:min-h-[14.5rem]">
             <p className="mt-3 font-medium"><Rich text={d.summary} /></p>

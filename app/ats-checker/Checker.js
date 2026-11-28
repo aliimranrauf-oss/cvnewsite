@@ -212,7 +212,7 @@ function Report({ result, role, reset, innerRef }) {
 
       <div className="rounded-2xl bg-ink p-6 text-white">
         <p className="font-serif text-2xl">Want us to fix it for you?</p>
-        <p className="mt-2 max-w-lg text-sm leading-relaxed text-white/70">We rewrite your CV for the Gulf market and deliver in 48 hours. Send us this score and we will tell you exactly what we would change.</p>
+        <p className="mt-2 max-w-lg text-sm leading-relaxed text-white/70">We rewrite your CV for the UK market and deliver your first draft fast. Send us this score and we will tell you exactly what we would change.</p>
         <div className="mt-5 flex flex-wrap gap-3">
           <Button href={wa(`Hi, I scored ${score}/100 on your ATS checker${role ? ` for a ${role} role` : ""}. Can you help me improve my CV?`)} variant="light"><WhatsAppIcon /> Improve my score</Button>
           <Button href="/#packages" variant="outlineLight">See packages</Button>

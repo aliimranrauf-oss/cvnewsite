@@ -36,9 +36,9 @@ export default function Page() {
       <h2 className="mt-16 font-serif text-3xl">What to send in your first message</h2>
       <ul className="mt-5 max-w-2xl list-disc space-y-2 pl-5 leading-relaxed text-ink/75">
         <li>Your current CV, even if it is rough.</li>
-        <li>The job title and country you are targeting.</li>
+        <li>The job title and location you are targeting.</li>
         <li>Two or three job ads you like.</li>
-        <li>Your visa status and when you can start.</li>
+        <li>Your notice period, or when you can start.</li>
       </ul>
       <p className="mt-10 text-sm text-ink/60">Want a quick score first? <a href="/ats-checker" className="font-semibold text-emerald hover:underline">Try the free ATS checker.</a></p>
     </main>

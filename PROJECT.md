@@ -1,3 +1,5 @@
+> **Update (UK pivot):** the site now targets UK job seekers and prices are in GBP. Gulf landing pages were removed. Packages and prices live in `lib/site.js` (`packageGroups`, placeholders, set your own). Service copy is in `lib/content.js`. Blog and reviews read Supabase tables `blogs` and `reviews` (`supabase/blog-reviews.sql`).
+
 # Project: Gulf Career Services Website
 
 ## What we are building

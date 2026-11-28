@@ -18,7 +18,7 @@ export function pageMeta(p) {
 export default function ContentPage({ page: p }) {
   const url = `${site.url}${p.path}`;
   const ld = [
-    { "@context": "https://schema.org", "@type": "Service", name: p.h1, description: p.metaDesc, url, areaServed: ["United Arab Emirates", "Saudi Arabia"], provider: { "@type": "Organization", name: site.name, url: site.url } },
+    { "@context": "https://schema.org", "@type": "Service", name: p.h1, description: p.metaDesc, url, areaServed: "United Kingdom", provider: { "@type": "Organization", name: site.name, url: site.url } },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: p.faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
   ];
   return (

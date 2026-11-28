@@ -73,7 +73,7 @@ export default function ReviewForm() {
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Your name" id="name" required><input id="name" name="name" required maxLength={80} autoComplete="name" className={input} /></Field>
         <Field label="Job title or company" id="company" hint="optional"><input id="company" name="company" maxLength={80} className={input} /></Field>
-        <Field label="Country" id="country" required><input id="country" name="country" required maxLength={60} autoComplete="country-name" className={input} placeholder="United Arab Emirates" /></Field>
+        <Field label="Country" id="country" required><input id="country" name="country" required maxLength={60} autoComplete="country-name" className={input} placeholder="United Kingdom" /></Field>
         <Field label="Service" id="service">
           <select id="service" name="service" defaultValue="" className={input}>
             <option value="">Select a service</option>

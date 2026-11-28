@@ -5,10 +5,10 @@ import { getPosts } from "../../lib/blog";
 import { site } from "../../lib/site";
 
 export const metadata = {
-  title: "Blog: CV, LinkedIn and job search guides for the Gulf",
-  description: "Practical guides on UAE CV format, Saudization, ATS-friendly CVs and LinkedIn for professionals applying to employers in the UAE and Saudi Arabia.",
+  title: "Blog: CV, cover letter and LinkedIn guides for UK job seekers",
+  description: "Practical guides on UK CV format, ATS-friendly CVs, cover letters and LinkedIn for people applying to UK employers.",
   alternates: { canonical: "/blog" },
-  openGraph: { title: "Blog: CV, LinkedIn and job search guides for the Gulf", url: "/blog", type: "website" },
+  openGraph: { title: "Blog: CV, cover letter and LinkedIn guides for UK job seekers", url: "/blog", type: "website" },
 };
 
 // New or edited posts appear within 5 minutes, no redeploy needed.
@@ -24,8 +24,8 @@ export default async function Page() {
   return (
     <main>
       <JsonLd data={ld} />
-      <PageHero eyebrow="Blog" title="Guides for getting hired in the Gulf">
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink/70">CV format, ATS, LinkedIn and job search advice for professionals applying to employers in the UAE and Saudi Arabia.</p>
+      <PageHero eyebrow="Blog" title="Guides for getting hired in the UK">
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink/70">CV format, ATS, cover letters, LinkedIn and job search advice for people applying to UK employers.</p>
       </PageHero>
       <section className="mx-auto max-w-6xl px-5 py-12 sm:py-16">
         {posts.length ? <BlogList posts={posts} /> : <p className="py-16 text-center text-ink/60">No posts yet. Check back soon.</p>}
