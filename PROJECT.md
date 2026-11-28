@@ -9,6 +9,9 @@ A global-looking service website selling **ATS CVs, LinkedIn optimisation and AI
 - [x] Positioning, page list, package structure, style direction
 - [x] Home page: hero with before/after ATS CV card, services, Gulf CV section, AED packages, process, FAQ, final CTA, footer, mobile WhatsApp button
 - [x] Brand/pricing/WhatsApp config in one file: `lib/site.js`
+- [x] Home page redesign: document-style hero, bento services, Gulf CV header, free-tool section, shared header/footer, mobile menu
+- [x] Free ATS Score Checker at `/ats-checker` (PDF/DOCX/TXT or pasted text, job ad matching, report, WhatsApp handoff). Uses Claude when `ANTHROPIC_API_KEY` is set, otherwise a built-in rules scorer
+- [x] Leads saved to Supabase `ats_leads` when env vars are set (`supabase/leads.sql`)
 - [x] Naming direction: English, includes "CV" or "Resume"
 
 ## Left to do
@@ -29,7 +32,7 @@ A global-looking service website selling **ATS CVs, LinkedIn optimisation and AI
 - [ ] `/about`, `/contact` (booking via Cal.com)
 
 ### Features
-- [ ] Free ATS Score Checker (CV upload, Claude API, lead saved to Supabase)
+- [ ] ATS checker: add Claude key + Supabase env vars on Vercel, send the report by email, replace in-memory rate limit with Upstash/Vercel KV
 - [ ] AI chatbot (Claude API, services-only system prompt, WhatsApp handoff)
 - [ ] Supabase: leads, orders, client files, login
 - [ ] Client dashboard (drafts, revisions)
@@ -39,6 +42,9 @@ A global-looking service website selling **ATS CVs, LinkedIn optimisation and AI
 - [ ] Payoneer account (Individual or Sole Proprietor, from Pakistan); start with Payment Links/Requests
 - [ ] Optional later: US LLC + EIN + US bank + Stripe for card checkout on site
 - [ ] Accountant check: NTN, filer status, tax on foreign income
+
+## Environment
+Copy `.env.example` to `.env.local` locally, and add the same variables in Vercel under Settings, Environment Variables. All are optional; the checker works without them.
 
 ## Run locally
 ```bash

@@ -1,0 +1,94 @@
+import Link from "next/link";
+import { site, wa } from "../lib/site";
+import Button, { WhatsAppIcon } from "./Button";
+
+const nav = [
+  ["Services", "/#services"],
+  ["Gulf CVs", "/#gulf"],
+  ["Packages", "/#packages"],
+  ["Free ATS checker", "/ats-checker"],
+  ["FAQ", "/#faq"],
+];
+
+export function Header() {
+  return (
+    <header className="sticky top-0 z-30 border-b border-line bg-paper/85 backdrop-blur-md">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-3.5" aria-label="Main">
+        <Link href="/" className="flex items-center gap-2.5 font-serif text-2xl font-medium tracking-tight">
+          <span aria-hidden className="grid h-8 w-8 place-items-center rounded-lg bg-emerald font-serif text-lg text-white">{site.name[0]}</span>
+          {site.name}
+        </Link>
+        <div className="hidden items-center gap-7 text-sm lg:flex">
+          {nav.map(([l, h]) => (
+            <Link key={l} href={h} className="text-ink/70 transition-colors hover:text-emerald">{l}</Link>
+          ))}
+        </div>
+        <div className="hidden items-center gap-3 lg:flex">
+          <Button href={wa()} className="!py-2.5"><WhatsAppIcon /> WhatsApp us</Button>
+        </div>
+        <details className="group relative lg:hidden">
+          <summary className="rounded-full border border-ink/20 px-4 py-2 text-sm font-semibold" aria-label="Menu">
+            <span className="group-open:hidden">Menu</span><span className="hidden group-open:inline">Close</span>
+          </summary>
+          <div className="absolute right-0 mt-3 w-64 rounded-2xl border border-line bg-white p-3 shadow-xl">
+            {nav.map(([l, h]) => (
+              <Link key={l} href={h} className="block rounded-lg px-3 py-2.5 text-sm hover:bg-mint">{l}</Link>
+            ))}
+            <Button href={wa()} className="mt-2 w-full"><WhatsAppIcon /> WhatsApp us</Button>
+          </div>
+        </details>
+      </nav>
+    </header>
+  );
+}
+
+export function Footer() {
+  const col = "space-y-2.5 text-sm text-white/70";
+  const h = "mb-4 text-sm font-semibold text-white";
+  return (
+    <footer className="bg-ink text-white">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div>
+          <p className="font-serif text-3xl">{site.name}</p>
+          <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/70">{site.tagline}. Writing for professionals in the UAE, Saudi Arabia and worldwide.</p>
+        </div>
+        <div>
+          <p className={h}>Services</p>
+          <ul className={col}>
+            <li><Link href="/#services" className="hover:text-white">ATS CV writing</Link></li>
+            <li><Link href="/#services" className="hover:text-white">LinkedIn optimisation</Link></li>
+            <li><Link href="/#services" className="hover:text-white">AI portfolio website</Link></li>
+            <li><Link href="/#packages" className="hover:text-white">Packages</Link></li>
+          </ul>
+        </div>
+        <div>
+          <p className={h}>Free tools</p>
+          <ul className={col}>
+            <li><Link href="/ats-checker" className="hover:text-white">ATS score checker</Link></li>
+            <li><Link href="/#gulf" className="hover:text-white">Gulf CV guide</Link></li>
+          </ul>
+        </div>
+        <div>
+          <p className={h}>Contact</p>
+          <ul className={col}>
+            <li><a href={wa()} className="hover:text-white">WhatsApp</a></li>
+            <li><a href={`mailto:${site.email}`} className="hover:text-white">{site.email}</a></li>
+            <li><a href="#" className="hover:text-white">Privacy</a></li>
+            <li><a href="#" className="hover:text-white">Terms</a></li>
+          </ul>
+        </div>
+      </div>
+      <div className="border-t border-white/10">
+        <p className="mx-auto max-w-6xl px-5 py-5 text-xs text-white/50">© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+      </div>
+    </footer>
+  );
+}
+
+export function FloatingWhatsApp() {
+  return (
+    <a href={wa()} aria-label="Chat on WhatsApp" className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-emerald px-5 py-3 text-sm font-semibold text-white shadow-lg hover:bg-ink md:hidden">
+      <WhatsAppIcon className="h-5 w-5" /> WhatsApp
+    </a>
+  );
+}
