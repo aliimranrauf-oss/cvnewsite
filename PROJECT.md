@@ -40,7 +40,8 @@ A global-looking service website selling **ATS CVs, LinkedIn optimisation and AI
 
 ## Phase 2 (left to do)
 - [ ] `/samples` (anonymised CVs and portfolio demos; needs your real or consented examples)
-- [ ] `/blog` (UAE CV format, Saudization, expat job search)
+- [x] `/blog` and `/blog/[slug]` (Supabase `blogs`, 3 starter posts until you publish your own; see `supabase/blog-reviews.sql`)
+- [x] Client reviews: `/reviews` (list + submit form, moderated via Supabase `reviews`), home page reviews carousel (hidden until a review is approved)
 - [ ] AI chatbot (Claude API, services-only system prompt, WhatsApp handoff)
 - [ ] Supabase: orders, client files, login
 - [ ] Client dashboard (drafts, revisions)

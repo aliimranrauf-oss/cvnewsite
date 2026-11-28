@@ -6,6 +6,8 @@ const nav = [
   ["Services", "/services"],
   ["Packages", "/#packages"],
   ["Free ATS checker", "/ats-checker"],
+  ["Blog", "/blog"],
+  ["Reviews", "/reviews"],
   ["About", "/about"],
   ["Contact", "/contact"],
 ];
@@ -18,7 +20,7 @@ export function Header() {
           <span aria-hidden className="grid h-8 w-8 place-items-center rounded-lg bg-emerald font-serif text-lg text-white">{site.name[0]}</span>
           {site.name}
         </Link>
-        <div className="hidden items-center gap-7 text-sm lg:flex">
+        <div className="hidden items-center gap-5 text-sm lg:flex xl:gap-7">
           {nav.map(([l, h]) => (
             <Link key={l} href={h} className="text-ink/70 transition-colors hover:text-emerald">{l}</Link>
           ))}
@@ -64,6 +66,7 @@ export function Footer() {
         <div>
           <p className={h}>Guides</p>
           <ul className={col}>
+            <li><Link href="/blog" className="hover:text-white">Blog</Link></li>
             <li><Link href="/ats-checker" className="hover:text-white">Free ATS checker</Link></li>
             <li><Link href="/cv-writing-dubai" className="hover:text-white">CV writing in Dubai</Link></li>
             <li><Link href="/cv-writing-abu-dhabi" className="hover:text-white">CV writing in Abu Dhabi</Link></li>
@@ -75,6 +78,7 @@ export function Footer() {
           <p className={h}>Company</p>
           <ul className={col}>
             <li><Link href="/about" className="hover:text-white">About</Link></li>
+            <li><Link href="/reviews" className="hover:text-white">Client reviews</Link></li>
             <li><Link href="/contact" className="hover:text-white">Contact</Link></li>
             <li><a href={wa()} className="hover:text-white">WhatsApp</a></li>
             <li><Link href="/privacy" className="hover:text-white">Privacy</Link></li>

@@ -2,6 +2,8 @@ import Link from "next/link";
 import HeroCV from "./HeroCV";
 import Button, { Check, WhatsAppIcon } from "../components/Button";
 import ScoreRing from "../components/ScoreRing";
+import ReviewsSection from "../components/ReviewsSection";
+import LatestPosts from "../components/LatestPosts";
 import { wa, packages } from "../lib/site";
 
 const gulf = [
@@ -24,6 +26,9 @@ const faqs = [
   ["How many revisions do I get?", "Each package lists its revision rounds. Starter includes one and Professional includes two."],
   ["Is my information kept private?", "Your CV and details are used only for your project and are not shared. See our privacy policy for details."],
 ];
+
+// Reviews and blog blocks read Supabase; refresh at most every 5 minutes.
+export const revalidate = 300;
 
 export default function Home() {
   return (
@@ -208,6 +213,9 @@ export default function Home() {
         </ol>
       </section>
 
+      {/* Client reviews (hidden until you approve one) */}
+      <ReviewsSection />
+
       {/* FAQ */}
       <section id="faq" className="border-t border-line bg-white">
         <div className="mx-auto grid max-w-6xl gap-12 px-5 py-24 lg:grid-cols-[1fr_1.6fr]">
@@ -226,6 +234,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Latest blog posts */}
+      <LatestPosts />
 
       {/* Final CTA */}
       <section className="mx-auto max-w-6xl px-5 py-24">
