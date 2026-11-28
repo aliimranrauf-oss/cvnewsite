@@ -1,5 +1,7 @@
 import "./globals.css";
 import { Newsreader, Plus_Jakarta_Sans } from "next/font/google";
+import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
 import { site } from "../lib/site";
 import { Header, Footer, FloatingWhatsApp } from "../components/SiteChrome";
 
@@ -7,10 +9,11 @@ const serif = Newsreader({ subsets: ["latin"], variable: "--font-newsreader", st
 const sans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta" });
 
 export const metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+  metadataBase: new URL(site.url),
   title: `${site.name} | ATS CVs, LinkedIn & AI Portfolios for UAE and Saudi careers`,
   description: "ATS-ready CV writing, LinkedIn optimisation and AI portfolio websites for professionals in the UAE and Saudi Arabia. 48-hour delivery.",
-  openGraph: { title: site.name, description: site.tagline, type: "website" },
+  openGraph: { title: site.name, description: site.tagline, type: "website", siteName: site.name },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }) {
@@ -21,6 +24,13 @@ export default function RootLayout({ children }) {
         {children}
         <Footer />
         <FloatingWhatsApp />
+        <Analytics />
+        {process.env.NEXT_PUBLIC_GA_ID && (
+          <>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`} strategy="afterInteractive" />
+            <Script id="ga" strategy="afterInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${process.env.NEXT_PUBLIC_GA_ID}');`}</Script>
+          </>
+        )}
       </body>
     </html>
   );

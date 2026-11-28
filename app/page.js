@@ -1,3 +1,4 @@
+import Link from "next/link";
 import HeroCV from "./HeroCV";
 import Button, { Check, WhatsAppIcon } from "../components/Button";
 import ScoreRing from "../components/ScoreRing";
@@ -58,7 +59,7 @@ export default function Home() {
 
         <div className="mt-14 grid gap-5 lg:grid-cols-6">
           <article className="rounded-3xl border border-line bg-white p-8 lg:col-span-4">
-            <h3 className="text-2xl font-semibold">ATS CV writing</h3>
+            <h3 className="text-2xl font-semibold"><Link href="/services/ats-cv-writing" className="hover:text-emerald hover:underline">ATS CV writing</Link></h3>
             <p className="mt-2 max-w-md leading-relaxed text-ink/70">A single-column CV built to pass applicant tracking systems and read well to the person who opens it.</p>
             <div className="mt-8 rounded-xl bg-paper p-5">
               <p className="text-sm text-ink/60">Keywords matched to the job ad</p>
@@ -71,7 +72,7 @@ export default function Home() {
           </article>
 
           <article className="rounded-3xl bg-ink p-8 text-white lg:col-span-2">
-            <h3 className="text-2xl font-semibold">LinkedIn optimisation</h3>
+            <h3 className="text-2xl font-semibold"><Link href="/services/linkedin-optimisation" className="hover:underline">LinkedIn optimisation</Link></h3>
             <p className="mt-2 leading-relaxed text-white/70">Headline, About section and keywords so recruiters in Dubai, Abu Dhabi and Riyadh find you.</p>
             <div className="mt-8 rounded-xl bg-white/10 p-4 text-sm">
               <div className="flex items-center gap-3">
@@ -83,7 +84,7 @@ export default function Home() {
           </article>
 
           <article className="rounded-3xl bg-mint p-8 lg:col-span-2">
-            <h3 className="text-2xl font-semibold">AI portfolio website</h3>
+            <h3 className="text-2xl font-semibold"><Link href="/services/ai-portfolio-website" className="hover:text-emerald hover:underline">AI portfolio website</Link></h3>
             <p className="mt-2 leading-relaxed text-ink/70">A personal site with your work, your story and an AI assistant that answers recruiter questions.</p>
             <div className="mt-8 overflow-hidden rounded-xl border border-emerald/15 bg-white">
               <div className="flex gap-1.5 border-b border-line px-3 py-2" aria-hidden>
