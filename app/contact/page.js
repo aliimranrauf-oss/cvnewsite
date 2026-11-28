@@ -16,7 +16,7 @@ export default function Page() {
       <div className="mt-12 grid gap-5 md:grid-cols-3">
         <div className="flex flex-col rounded-3xl bg-emerald p-7 text-white">
           <h2 className="text-xl font-semibold">WhatsApp</h2>
-          <p className="mt-2 flex-1 text-sm leading-relaxed text-white/75">Fastest reply. Send files and questions in one place.</p>
+          <p className="mt-2 flex-1 text-sm leading-relaxed text-white/75">Fastest reply. Send files and questions in one place.<br /><span className="mt-2 inline-block font-semibold text-white">{site.phoneDisplay}</span></p>
           <Button href={wa()} variant="light" className="mt-6"><WhatsAppIcon /> Open WhatsApp</Button>
         </div>
         <div className="flex flex-col rounded-3xl border border-line bg-white p-7">

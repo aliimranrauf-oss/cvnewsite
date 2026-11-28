@@ -24,7 +24,8 @@ A global-looking service website selling **ATS CVs, LinkedIn optimisation and AI
 
 ## Your to-do before launch (only you can do these)
 - [ ] Choose final brand name and domain (check domain price + renewal, social handles)
-- [ ] Edit `lib/site.js`: `name`, `legalName`, `whatsapp`, `email`, `country`, `governingLaw`, `booking`, `founder`, final AED prices in `packages`
+- [x] WhatsApp number set (+44 7456 063784) and About page shows Grace Michell (edit her bio in `lib/site.js`)
+- [ ] Edit `lib/site.js`: `name`, `legalName`, `email`, `country`, `governingLaw`, `booking`, final AED prices in `packages`
 - [ ] Set `NEXT_PUBLIC_SITE_URL` on Vercel to your real domain (sitemap, canonical and share links use it)
 - [ ] Replace the placeholder `R` logo/favicon once the brand name is final
 - [ ] Confirm the "48-hour delivery" promise is realistic

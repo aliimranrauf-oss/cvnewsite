@@ -33,7 +33,7 @@ export default function Page() {
 
       {f && (
         <section className="mt-16 rounded-3xl bg-mint p-8">
-          <h2 className="font-serif text-3xl">{f.name}</h2>
+          <h2 className="font-serif text-3xl"><span className="text-ink/55">Meet </span>{f.name}</h2>
           <p className="text-sm text-ink/60">{f.role}</p>
           <p className="mt-4 max-w-2xl leading-relaxed text-ink/75">{f.bio}</p>
         </section>
