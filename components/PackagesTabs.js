@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Check } from "./Button";
 import { gbp, wa } from "../lib/site";
 
-// Tabs for CV / LinkedIn / Complete / Biography. `dark` = used on the emerald home section.
+// Tabs for CV / LinkedIn / Complete / Biography. `dark` = used on the brand home section.
 export default function PackagesTabs({ groups, dark = false }) {
   const [id, setId] = useState(groups[0].id);
   const g = groups.find((x) => x.id === id);
@@ -15,8 +15,8 @@ export default function PackagesTabs({ groups, dark = false }) {
         {groups.map((x) => {
           const on = x.id === id;
           const cls = dark
-            ? on ? "border-white bg-white text-emerald" : "border-white/30 text-white hover:bg-white/10"
-            : on ? "border-emerald bg-emerald text-white" : "border-line bg-white text-ink/70 hover:border-emerald hover:text-emerald";
+            ? on ? "border-white bg-white text-brand" : "border-white/30 text-white hover:bg-white/10"
+            : on ? "border-brand bg-brand text-white" : "border-line bg-white text-ink/70 hover:border-brand hover:text-brand";
           return (
             <button key={x.id} role="tab" type="button" aria-selected={on} onClick={() => setId(x.id)}
               className={`shrink-0 rounded-full border px-5 py-3 text-sm font-semibold transition-colors ${cls}`}>
@@ -34,10 +34,10 @@ export default function PackagesTabs({ groups, dark = false }) {
             <p className="mt-4 flex items-baseline gap-1"><span className="font-serif text-5xl leading-none">{gbp(l.price)}</span></p>
             <p className="mt-4 text-sm leading-relaxed text-ink/65">{l.for}</p>
             <ul className="mt-6 flex-1 space-y-2.5 border-t border-line pt-5 text-sm">
-              {l.items.map((i) => <li key={i} className="flex gap-2.5"><Check className="mt-0.5 text-emerald" />{i}</li>)}
+              {l.items.map((i) => <li key={i} className="flex gap-2.5"><Check className="mt-0.5 text-brand" />{i}</li>)}
             </ul>
             <a href={wa(`Hi, I'd like the ${g.name} package, ${l.level} level (${gbp(l.price)}).`)} target="_blank" rel="noopener noreferrer"
-              className="mt-7 rounded-full bg-emerald px-6 py-3.5 text-center text-sm font-semibold text-white transition-colors hover:bg-ink">
+              className="mt-7 rounded-full bg-brand px-6 py-3.5 text-center text-sm font-semibold text-white transition-colors hover:bg-ink">
               Order {l.level}
             </a>
           </div>

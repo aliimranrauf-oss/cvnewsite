@@ -15,7 +15,7 @@ export default function Page() {
       <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/75">The fastest way is WhatsApp. Send your current CV and the kind of job you want, and we will tell you what we would change.</p>
 
       <div className="mt-12 grid gap-5 md:grid-cols-3">
-        <div className="flex flex-col rounded-3xl bg-emerald p-7 text-white">
+        <div className="flex flex-col rounded-3xl bg-brand p-7 text-white">
           <h2 className="text-xl font-semibold">WhatsApp</h2>
           <p className="mt-2 flex-1 text-sm leading-relaxed text-white/75">Fastest reply. Send files and questions in one place.<br /><span className="mt-2 inline-block font-semibold text-white">{site.phoneDisplay}</span></p>
           <Button href={wa()} variant="light" className="mt-6"><WhatsAppIcon /> Open WhatsApp</Button>
@@ -37,7 +37,7 @@ export default function Page() {
       <section id="order" className="mt-16 grid gap-10 lg:grid-cols-[1fr_1.3fr]">
         <div>
           <h2 className="font-serif text-3xl">Order or ask a question</h2>
-          <p className="mt-4 leading-relaxed text-ink/75">Fill in the form and we will reply by email or WhatsApp, usually within one working day. You can also write to us at <a href={`mailto:${site.email}`} className="font-semibold text-emerald hover:underline">{site.email}</a>.</p>
+          <p className="mt-4 leading-relaxed text-ink/75">Fill in the form and we will reply by email or WhatsApp, usually within one working day. You can also write to us at <a href={`mailto:${site.email}`} className="font-semibold text-brand hover:underline">{site.email}</a>.</p>
           <p className="mt-4 text-sm leading-relaxed text-ink/60">Sending the form does not commit you to anything. We will confirm the price and details with you before any payment.</p>
         </div>
         <div className="rounded-3xl border border-line bg-white p-6 sm:p-8"><ContactForm /></div>
@@ -50,7 +50,7 @@ export default function Page() {
         <li>Two or three job ads you like.</li>
         <li>Your notice period, or when you can start.</li>
       </ul>
-      <p className="mt-10 text-sm text-ink/60">Want a quick score first? <a href="/ats-checker" className="font-semibold text-emerald hover:underline">Try the free ATS checker.</a></p>
+      <p className="mt-10 text-sm text-ink/60">Want a quick score first? <a href="/ats-checker" className="font-semibold text-brand hover:underline">Try the free ATS checker.</a></p>
     </main>
   );
 }

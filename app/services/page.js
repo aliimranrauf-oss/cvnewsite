@@ -4,8 +4,8 @@ import PageHero from "../../components/PageHero";
 import { services } from "../../lib/content";
 
 export const metadata = {
-  title: "CV, LinkedIn and Academic CV Writing Services",
-  description: "Professional CV writing, LinkedIn profile writing, academic CVs and AI portfolio websites for UK job seekers. See what each service includes.",
+  title: "CV, Cover Letter, LinkedIn and Portfolio Services",
+  description: "Professional CV writing, LinkedIn profile writing, cover letters, academic CVs, portfolio websites and personal AI assistants for UK job seekers. See what each service includes.",
   alternates: { canonical: "/services" },
 };
 
@@ -21,7 +21,7 @@ export default function Page() {
             <Link key={s.slug} href={s.path} className={`group flex flex-col rounded-3xl p-7 transition-shadow hover:shadow-xl sm:p-8 ${i % 3 === 1 ? "bg-ink text-white" : i % 3 === 2 ? "bg-mint" : "border border-line bg-white"}`}>
               <h2 className="text-2xl font-semibold">{s.name}</h2>
               <p className={`mt-3 flex-1 leading-relaxed ${i % 3 === 1 ? "text-white/70" : "text-ink/70"}`}>{s.summary}</p>
-              <span className={`mt-8 text-sm font-semibold group-hover:underline ${i % 3 === 1 ? "text-white" : "text-emerald"}`}>Learn more</span>
+              <span className={`mt-8 text-sm font-semibold group-hover:underline ${i % 3 === 1 ? "text-white" : "text-brand"}`}>Learn more</span>
             </Link>
           ))}
         </div>

@@ -1,9 +1,10 @@
 import Link from "next/link";
 
 const styles = {
-  solid: "bg-emerald text-white hover:bg-ink",
-  light: "bg-white text-emerald hover:bg-mint",
-  outline: "border border-ink/20 text-ink hover:border-emerald hover:text-emerald",
+  solid: "bg-brand text-white hover:bg-ink",
+  light: "bg-white text-brand hover:bg-mint",
+  outline: "border border-ink/20 text-ink hover:border-brand hover:text-brand",
+  sky: "bg-sky text-ink hover:bg-white",
   outlineLight: "border border-white/40 text-white hover:bg-white/10",
 };
 

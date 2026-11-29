@@ -60,7 +60,7 @@ export default function ContentPage({ page: p }) {
             <div className="mt-6 divide-y divide-line border-y border-line">
               {p.faqs.map(([q, a]) => (
                 <details key={q} className="group py-5">
-                  <summary className="flex items-center justify-between gap-6 font-semibold">{q}<span aria-hidden className="text-xl text-emerald transition-transform group-open:rotate-45">+</span></summary>
+                  <summary className="flex items-center justify-between gap-6 font-semibold">{q}<span aria-hidden className="text-xl text-brand transition-transform group-open:rotate-45">+</span></summary>
                   <p className="mt-3 max-w-2xl leading-relaxed text-ink/70">{a}</p>
                 </details>
               ))}
@@ -72,15 +72,15 @@ export default function ContentPage({ page: p }) {
           <div className="rounded-3xl border border-line bg-white p-6">
             <h2 className="font-serif text-2xl">What is included</h2>
             <ul className="mt-4 space-y-3 text-sm">
-              {p.included.map((i) => <li key={i} className="flex gap-3"><Check className="mt-0.5 text-emerald" />{i}</li>)}
+              {p.included.map((i) => <li key={i} className="flex gap-3"><Check className="mt-0.5 text-brand" />{i}</li>)}
             </ul>
             <Button href={wa(p.cta.msg)} className="mt-6 w-full">{p.cta.label}</Button>
-            <Link href="/#packages" className="mt-3 block text-center text-sm font-semibold text-emerald hover:underline">See packages and prices</Link>
+            <Link href="/#packages" className="mt-3 block text-center text-sm font-semibold text-brand hover:underline">See packages and prices</Link>
           </div>
           <div className="rounded-3xl bg-mint p-6">
             <h2 className="font-semibold">Keep reading</h2>
             <ul className="mt-3 space-y-2 text-sm">
-              {p.related.map((r) => <li key={r.href}><Link href={r.href} className="text-emerald hover:underline">{r.label}</Link></li>)}
+              {p.related.map((r) => <li key={r.href}><Link href={r.href} className="text-brand hover:underline">{r.label}</Link></li>)}
             </ul>
           </div>
         </aside>

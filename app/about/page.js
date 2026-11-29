@@ -42,7 +42,7 @@ export default function Page() {
 
       <section className="mt-16">
         <h2 className="font-serif text-3xl sm:text-4xl">What we offer, and what is coming</h2>
-        <p className="mt-4 max-w-2xl leading-relaxed text-ink/75">Today we write ATS-friendly CVs and cover letters, optimise LinkedIn profiles and build AI-powered portfolio websites. Personal AI chatbot setup and more career services are coming soon. We work with clients around the world.</p>
+        <p className="mt-4 max-w-2xl leading-relaxed text-ink/75">Today we write ATS-friendly CVs and cover letters, optimise LinkedIn profiles and build personal portfolio websites. We also build personal AI assistants for websites, and more career services are coming soon. We work with clients around the world.</p>
       </section>
 
       <section className="mt-16 rounded-3xl border border-line bg-white p-8">

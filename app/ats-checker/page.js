@@ -32,7 +32,7 @@ export default function Page() {
             <dl className="mt-5 space-y-5">
               {checks.map(([t, d]) => (
                 <div key={t} className="flex gap-3">
-                  <Check className="mt-1 h-4 w-4 text-emerald" />
+                  <Check className="mt-1 h-4 w-4 text-brand" />
                   <div><dt className="font-semibold">{t}</dt><dd className="text-sm leading-relaxed text-ink/70">{d}</dd></div>
                 </div>
               ))}

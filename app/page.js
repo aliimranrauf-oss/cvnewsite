@@ -1,11 +1,10 @@
 import Link from "next/link";
-import HeroCV from "./HeroCV";
+import { Hero, ServicesStrip, TrustBar, Showcase } from "../components/HomeSections";
 import Button, { Check, WhatsAppIcon } from "../components/Button";
 import ScoreRing from "../components/ScoreRing";
 import PackagesTabs from "../components/PackagesTabs";
 import ReviewsSection from "../components/ReviewsSection";
 import LatestPosts from "../components/LatestPosts";
-import { services } from "../lib/content";
 import { wa, packageGroups, site } from "../lib/site";
 
 const why = [
@@ -23,10 +22,9 @@ const uk = [
   ["Availability, shown clearly", "Where it helps, we show your location, notice period and right to work so recruiters are not left guessing."],
 ];
 const steps = [
-  ["Tell us about you", "Share your current CV, target role and a few job ads."],
-  ["We write the first draft", `Delivered within ${site.turnaround} once we have everything we need.`],
-  ["You review and revise", "Request changes until it says what you want it to say."],
-  ["Apply with confidence", "Final files, plus tips for where and how to apply."],
+  ["Choose your service", "Pick the service or package that fits you, from CV and cover letter to LinkedIn and portfolio."],
+  ["Send your details", "Share your CV, target role and job ads on WhatsApp or through the order form."],
+  ["Our team gets to work", `Your first draft arrives within ${site.turnaround} of us having everything we need. Revisions are included.`],
 ];
 const faqs = [
   ["What is an ATS and why does my CV need to pass it?", "Most large employers use applicant tracking software that scans CVs for keywords and structure before a person sees them. A CV with tables, columns or missing keywords can be filtered out."],
@@ -44,26 +42,11 @@ export const revalidate = 300;
 export default function Home() {
   return (
     <main id="top">
-      {/* Hero */}
-      <section className="hero-bg relative overflow-hidden">
-        <div className="dot-grid pointer-events-none absolute inset-0" aria-hidden />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-12 sm:pb-20 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pt-24">
-          <div>
-            <h1 className="text-balance font-serif text-5xl leading-[1.03] tracking-tight sm:text-6xl xl:text-[5.25rem]">A CV that gets you the interview.</h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/70">Professional CV, cover letter and LinkedIn writing for UK job seekers. Written around the job you want, to the standard UK employers expect.</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Button href="/prices">View packages and prices</Button>
-              <Button href="/ats-checker" variant="outline">Check your CV free</Button>
-            </div>
-            <ul className="mt-8 flex flex-wrap gap-x-7 gap-y-2.5 text-sm text-ink/70">
-              {["Cover letter included", "Prices in GBP", "Replies on WhatsApp"].map((t) => (
-                <li key={t} className="flex items-center gap-2"><Check className="h-4 w-4 text-emerald" />{t}</li>
-              ))}
-            </ul>
-          </div>
-          <HeroCV />
-        </div>
-      </section>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }) }} />
+      <Hero />
+      <ServicesStrip />
+      <TrustBar />
+      <Showcase />
 
       {/* Why choose us */}
       <section className="border-y border-line bg-white">
@@ -73,27 +56,12 @@ export default function Home() {
           <div className="mt-10 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
             {why.map(([t, d]) => (
               <div key={t} className="rounded-3xl border border-line bg-paper p-6">
-                <span aria-hidden className="grid h-10 w-10 place-items-center rounded-full bg-mint text-emerald"><Check className="h-5 w-5" /></span>
+                <span aria-hidden className="grid h-10 w-10 place-items-center rounded-full bg-mint text-brand"><Check className="h-5 w-5" /></span>
                 <h3 className="mt-4 text-lg font-semibold">{t}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-ink/70">{d}</p>
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Services */}
-      <section id="services" className="mx-auto max-w-6xl px-5 py-16 sm:py-24">
-        <h2 className="max-w-2xl font-serif text-4xl leading-tight sm:text-5xl">Everything a recruiter sees, handled.</h2>
-        <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink/70">Your CV, your LinkedIn and the documents that go with them, written to say the same thing in the same voice.</p>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-          {services.map((s, i) => (
-            <Link key={s.slug} href={s.path} className={`group flex flex-col rounded-3xl p-7 transition-shadow hover:shadow-xl ${i === 1 ? "bg-ink text-white" : i === 2 ? "bg-mint" : "border border-line bg-white"}`}>
-              <h3 className="text-xl font-semibold">{s.name}</h3>
-              <p className={`mt-3 flex-1 text-sm leading-relaxed ${i === 1 ? "text-white/70" : "text-ink/70"}`}>{s.summary}</p>
-              <span className={`mt-7 text-sm font-semibold group-hover:underline ${i === 1 ? "text-white" : "text-emerald"}`}>Learn more</span>
-            </Link>
-          ))}
         </div>
       </section>
 
@@ -140,7 +108,7 @@ export default function Home() {
               {[["Format and structure", 82], ["Keyword match", 48], ["Results and impact", 55], ["Contact details", 70]].map(([l, v]) => (
                 <div key={l}>
                   <div className="flex justify-between"><span>{l}</span><span className="text-ink/55">{v}</span></div>
-                  <div className="mt-1 h-1.5 rounded-full bg-line"><div className="h-full rounded-full" style={{ width: `${v}%`, background: v >= 75 ? "#0b4d3a" : v >= 50 ? "#b8893b" : "#a4452c" }} /></div>
+                  <div className="mt-1 h-1.5 rounded-full bg-line"><div className="h-full rounded-full" style={{ width: `${v}%`, background: v >= 75 ? "#1560e8" : v >= 50 ? "#b8893b" : "#a4452c" }} /></div>
                 </div>
               ))}
             </div>
@@ -149,7 +117,7 @@ export default function Home() {
       </section>
 
       {/* Packages */}
-      <section id="packages" className="scroll-mt-20 bg-emerald text-white">
+      <section id="packages" className="scroll-mt-20 bg-brand text-white">
         <div className="mx-auto max-w-6xl px-5 py-16 sm:py-24">
           <h2 className="font-serif text-4xl sm:text-5xl">Simple packages, priced in GBP.</h2>
           <p className="mt-4 max-w-xl text-lg text-white/70">Choose a package, then the level that matches your experience. Each one lists exactly what you get.</p>
@@ -160,12 +128,12 @@ export default function Home() {
 
       {/* Process */}
       <section id="process" className="mx-auto max-w-6xl px-5 py-16 sm:py-24">
-        <h2 className="font-serif text-4xl sm:text-5xl">From first message to final file.</h2>
-        <ol className="relative mt-12 grid gap-10 sm:grid-cols-2 md:mt-16 md:grid-cols-4 md:gap-8">
+        <h2 className="font-serif text-4xl sm:text-5xl">How it works.</h2>
+        <ol className="relative mt-12 grid gap-10 sm:grid-cols-2 md:mt-16 md:grid-cols-3 md:gap-8">
           <div className="absolute left-5 top-5 hidden h-px w-[calc(100%-2.5rem)] bg-line md:block" aria-hidden />
           {steps.map(([t, d], i) => (
             <li key={t} className="relative">
-              <span className="relative grid h-10 w-10 place-items-center rounded-full bg-emerald font-serif text-lg text-white">{i + 1}</span>
+              <span className="relative grid h-10 w-10 place-items-center rounded-full bg-brand font-serif text-lg text-white">{i + 1}</span>
               <h3 className="mt-5 text-lg font-semibold">{t}</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-ink/70">{d}</p>
             </li>
@@ -187,7 +155,7 @@ export default function Home() {
           <div className="divide-y divide-line border-y border-line">
             {faqs.map(([q, a]) => (
               <details key={q} className="group py-5">
-                <summary className="flex cursor-pointer items-center justify-between gap-6 font-semibold">{q}<span aria-hidden className="text-xl text-emerald transition-transform group-open:rotate-45">+</span></summary>
+                <summary className="flex cursor-pointer items-center justify-between gap-6 font-semibold">{q}<span aria-hidden className="text-xl text-brand transition-transform group-open:rotate-45">+</span></summary>
                 <p className="mt-3 max-w-2xl leading-relaxed text-ink/70">{a}</p>
               </details>
             ))}
@@ -200,7 +168,7 @@ export default function Home() {
 
       {/* Final CTA */}
       <section className="mx-auto max-w-6xl px-5 py-16 sm:py-24">
-        <div className="rounded-[2rem] bg-emerald px-6 py-14 text-center text-white sm:px-12 sm:py-16">
+        <div className="rounded-[2rem] bg-brand px-6 py-14 text-center text-white sm:px-12 sm:py-16">
           <h2 className="mx-auto max-w-3xl font-serif text-4xl leading-tight sm:text-5xl">Send us your CV. We will tell you what is holding it back.</h2>
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
             <Button href="/ats-checker" variant="light">Check your CV free</Button>

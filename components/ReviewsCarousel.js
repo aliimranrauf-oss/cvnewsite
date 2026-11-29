@@ -20,7 +20,7 @@ export default function ReviewsCarousel({ reviews }) {
   }, [reviews.length]);
 
   const go = (dir) => track.current?.scrollBy({ left: dir * track.current.clientWidth * 0.9, behavior: "smooth" });
-  const arrow = "hidden h-11 w-11 place-items-center rounded-full border border-ink/20 transition-colors hover:border-emerald hover:text-emerald disabled:pointer-events-none disabled:opacity-30 md:grid";
+  const arrow = "hidden h-11 w-11 place-items-center rounded-full border border-ink/20 transition-colors hover:border-brand hover:text-brand disabled:pointer-events-none disabled:opacity-30 md:grid";
 
   return (
     <div>

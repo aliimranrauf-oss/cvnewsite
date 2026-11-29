@@ -2,44 +2,36 @@ import Link from "next/link";
 import Image from "next/image";
 import { site, wa } from "../lib/site";
 import Button, { WhatsAppIcon } from "./Button";
+import MobileNav from "./MobileNav";
 
 const nav = [
   ["Services", "/services"],
-  ["Prices", "/prices"],
-  ["Free ATS checker", "/ats-checker"],
-  ["Blog", "/blog"],
+  ["Pricing", "/prices"],
+  ["Portfolio Websites", "/services/portfolio-website"],
+  ["ATS Checker", "/ats-checker"],
   ["Reviews", "/reviews"],
   ["About", "/about"],
   ["Contact", "/contact"],
 ];
+const drawer = [...nav.slice(0, 5), ["Blog", "/blog"], ...nav.slice(5)];
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-paper/85 backdrop-blur-md">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-3.5" aria-label="Main">
-        <Link href="/" className="flex items-center gap-2.5 font-serif text-2xl font-medium tracking-tight">
-          <Image src="/logo-small.png" alt="" width={36} height={36} priority className="h-9 w-9" />
+    <header className="sticky top-0 z-30 border-b border-white/10 bg-ink text-white">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3" aria-label="Main">
+        <Link href="/" className="flex items-center gap-2.5 text-xl font-bold tracking-tight">
+          <Image src="/logo-small.png" alt="" width={40} height={40} priority className="h-10 w-10" />
           {site.name}
         </Link>
-        <div className="hidden items-center gap-5 text-sm lg:flex xl:gap-7">
+        <div className="hidden items-center gap-5 text-sm font-medium lg:flex xl:gap-7">
           {nav.map(([l, h]) => (
-            <Link key={l} href={h} className="text-ink/70 transition-colors hover:text-emerald">{l}</Link>
+            <Link key={l} href={h} className="text-white/75 transition-colors hover:text-white">{l}</Link>
           ))}
         </div>
-        <div className="hidden items-center gap-3 lg:flex">
-          <Button href={wa()} className="!py-2.5"><WhatsAppIcon /> WhatsApp us</Button>
+        <div className="hidden lg:block">
+          <Button href={wa()} variant="sky" className="!py-2.5"><WhatsAppIcon /> WhatsApp us</Button>
         </div>
-        <details className="group relative lg:hidden">
-          <summary className="rounded-full border border-ink/20 px-4 py-2 text-sm font-semibold" aria-label="Menu">
-            <span className="group-open:hidden">Menu</span><span className="hidden group-open:inline">Close</span>
-          </summary>
-          <div className="absolute right-0 mt-3 w-64 rounded-2xl border border-line bg-white p-3 shadow-xl">
-            {nav.map(([l, h]) => (
-              <Link key={l} href={h} className="block rounded-lg px-3 py-2.5 text-sm hover:bg-mint">{l}</Link>
-            ))}
-            <Button href={wa()} className="mt-2 w-full"><WhatsAppIcon /> WhatsApp us</Button>
-          </div>
-        </details>
+        <MobileNav links={drawer} waHref={wa()} />
       </nav>
     </header>
   );
@@ -60,9 +52,11 @@ export function Footer() {
           <p className={h}>Services</p>
           <ul className={col}>
             <li><Link href="/services/ats-cv-writing" className="hover:text-white">CV writing</Link></li>
+            <li><Link href="/services/cover-letter-writing" className="hover:text-white">Cover letter writing</Link></li>
             <li><Link href="/services/linkedin-optimisation" className="hover:text-white">LinkedIn profile writing</Link></li>
             <li><Link href="/services/academic-cv-writing" className="hover:text-white">Academic CV writing</Link></li>
-            <li><Link href="/services/ai-portfolio-website" className="hover:text-white">AI portfolio website</Link></li>
+            <li><Link href="/services/portfolio-website" className="hover:text-white">Portfolio website</Link></li>
+            <li><Link href="/services/ai-chatbot" className="hover:text-white">Personal AI assistant</Link></li>
             <li><Link href="/prices" className="hover:text-white">Prices</Link></li>
           </ul>
         </div>
@@ -99,7 +93,7 @@ export function Footer() {
 
 export function FloatingWhatsApp() {
   return (
-    <a href={wa()} aria-label="Chat on WhatsApp" className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-emerald px-5 py-3 text-sm font-semibold text-white shadow-lg hover:bg-ink md:hidden">
+    <a href={wa()} aria-label="Chat on WhatsApp" className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-brand px-5 py-3 text-sm font-semibold text-white shadow-lg hover:bg-ink md:hidden">
       <WhatsAppIcon className="h-5 w-5" /> WhatsApp
     </a>
   );

@@ -1,4 +1,4 @@
-export const scoreColor = (s) => (s >= 75 ? "#0b4d3a" : s >= 50 ? "#b8893b" : "#a4452c");
+export const scoreColor = (s) => (s >= 75 ? "#1560e8" : s >= 50 ? "#b8893b" : "#a4452c");
 
 // Pure SVG ring. Children render in the centre.
 export default function ScoreRing({ value, size = 112, stroke = 9, children }) {

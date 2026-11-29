@@ -15,9 +15,9 @@ export default async function Image() {
       <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", background: "#f7f8f5", padding: 72, color: "#10201a", gap: 64 }}>
         <img src={src} width={340} height={340} alt="" />
         <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
-          <div style={{ fontSize: 40, color: "#0b4d3a" }}>{site.domain}</div>
+          <div style={{ fontSize: 40, color: "#1560e8" }}>{site.domain}</div>
           <div style={{ fontSize: 76, lineHeight: 1.05, letterSpacing: -2, marginTop: 16 }}>Your CV is the first interview.</div>
-          <div style={{ fontSize: 32, marginTop: 24, color: "#10201a", opacity: 0.75 }}>ATS CVs, cover letters, LinkedIn and AI portfolio websites</div>
+          <div style={{ fontSize: 32, marginTop: 24, color: "#10201a", opacity: 0.75 }}>ATS CVs, cover letters, LinkedIn and portfolio websites</div>
           <div style={{ display: "flex", height: 10, width: 220, background: "#b8893b", borderRadius: 5, marginTop: 36 }} />
         </div>
       </div>

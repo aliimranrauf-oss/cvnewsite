@@ -4,13 +4,13 @@ import { useFormStatus } from "react-dom";
 import { submitReview } from "../app/reviews/actions";
 import { REVIEW_SERVICES } from "../lib/reviews";
 
-const input = "w-full rounded-xl border border-line bg-white px-4 py-3 text-base outline-none transition-colors focus:border-emerald";
+const input = "w-full rounded-xl border border-line bg-white px-4 py-3 text-base outline-none transition-colors focus:border-brand";
 const labels = ["", "Poor", "Fair", "Good", "Very good", "Excellent"];
 
 function Submit() {
   const { pending } = useFormStatus();
   return (
-    <button type="submit" disabled={pending} className="inline-flex w-full items-center justify-center rounded-full bg-emerald px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-ink disabled:opacity-60 sm:w-auto">
+    <button type="submit" disabled={pending} className="inline-flex w-full items-center justify-center rounded-full bg-brand px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-ink disabled:opacity-60 sm:w-auto">
       {pending ? "Submitting…" : "Submit review"}
     </button>
   );
@@ -20,7 +20,7 @@ function Field({ label, id, required, hint, children }) {
   return (
     <div>
       <label htmlFor={id} className="mb-1.5 block text-sm font-medium">
-        {label}{required && <span className="text-emerald"> *</span>}
+        {label}{required && <span className="text-brand"> *</span>}
         {hint && <span className="ml-1.5 font-normal text-ink/55">({hint})</span>}
       </label>
       {children}
@@ -37,7 +37,7 @@ export default function ReviewForm() {
   if (state.status === "success") {
     return (
       <div className="rounded-3xl bg-mint p-8 text-center" role="status">
-        <span aria-hidden className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-emerald text-white">
+        <span aria-hidden className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-brand text-white">
           <svg viewBox="0 0 20 20" fill="none" className="h-6 w-6"><path d="M4 10.5l4 4 8-9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </span>
         <h3 className="mt-4 font-serif text-2xl">Thank you!</h3>
@@ -56,12 +56,12 @@ export default function ReviewForm() {
       <input type="hidden" name="form_rendered_at" value={renderedAt} readOnly />
 
       <fieldset>
-        <legend className="mb-1.5 text-sm font-medium">Your rating<span className="text-emerald"> *</span></legend>
+        <legend className="mb-1.5 text-sm font-medium">Your rating<span className="text-brand"> *</span></legend>
         <div className="flex items-center gap-1">
           {[1, 2, 3, 4, 5].map((n) => (
             <label key={n} className="cursor-pointer p-1">
               <input type="radio" name="rating" value={n} required className="peer sr-only" onChange={() => setRating(n)} aria-label={`${n} out of 5`} />
-              <svg viewBox="0 0 24 24" className="h-9 w-9 rounded peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-emerald" fill={n <= rating ? "#b8893b" : "none"} stroke={n <= rating ? "#b8893b" : "#c9d1ca"} strokeWidth="1.5" aria-hidden>
+              <svg viewBox="0 0 24 24" className="h-9 w-9 rounded peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-brand" fill={n <= rating ? "#b8893b" : "none"} stroke={n <= rating ? "#b8893b" : "#c9d1ca"} strokeWidth="1.5" aria-hidden>
                 <path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.2 5.9-.8L12 3.5z" strokeLinejoin="round" />
               </svg>
             </label>

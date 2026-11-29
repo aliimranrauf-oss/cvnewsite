@@ -77,13 +77,13 @@ export default async function Page({ params }) {
       <JsonLd data={ld} />
       <article className="mx-auto max-w-3xl px-5 pb-16 pt-8 sm:pt-12">
         <nav aria-label="Breadcrumb" className="mb-6 text-sm text-ink/60">
-          <Link href="/blog" className="hover:text-emerald">Blog</Link>
+          <Link href="/blog" className="hover:text-brand">Blog</Link>
           <span className="mx-2" aria-hidden>/</span>
           <span className="text-ink">{post.category || "Guide"}</span>
         </nav>
 
         <header>
-          <span className="rounded-full bg-mint px-2.5 py-1 text-[11px] font-semibold text-emerald">{post.category || "Guide"}</span>
+          <span className="rounded-full bg-mint px-2.5 py-1 text-[11px] font-semibold text-brand">{post.category || "Guide"}</span>
           <h1 className="mt-4 text-balance font-serif text-4xl leading-[1.1] tracking-tight sm:text-5xl">{post.title}</h1>
           {post.excerpt && <p className="mt-4 text-lg leading-relaxed text-ink/70">{post.excerpt}</p>}
           <p className="mt-5 text-sm text-ink/60">
@@ -99,10 +99,10 @@ export default async function Page({ params }) {
 
         <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-line pt-6">
           <span className="text-sm font-semibold">Share</span>
-          <a href={share} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-ink/20 px-4 py-2.5 text-sm font-semibold hover:border-emerald hover:text-emerald"><WhatsAppIcon /> WhatsApp</a>
+          <a href={share} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-ink/20 px-4 py-2.5 text-sm font-semibold hover:border-brand hover:text-brand"><WhatsAppIcon /> WhatsApp</a>
         </div>
 
-        <aside className="mt-10 rounded-3xl bg-emerald p-7 text-center text-white sm:p-10">
+        <aside className="mt-10 rounded-3xl bg-brand p-7 text-center text-white sm:p-10">
           <h2 className="font-serif text-3xl leading-tight">Not sure how your CV measures up?</h2>
           <p className="mx-auto mt-3 max-w-lg leading-relaxed text-white/75">Get a free ATS score with the fixes that matter most, or message us and we will tell you what we would change.</p>
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">

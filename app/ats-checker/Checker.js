@@ -4,7 +4,7 @@ import ScoreRing, { scoreColor } from "../../components/ScoreRing";
 import Button, { Check, Cross, WhatsAppIcon } from "../../components/Button";
 import { wa } from "../../lib/site";
 
-const field = "w-full rounded-xl border border-line bg-white px-4 py-3 text-[15px] outline-none transition-colors placeholder:text-ink/35 focus:border-emerald";
+const field = "w-full rounded-xl border border-line bg-white px-4 py-3 text-[15px] outline-none transition-colors placeholder:text-ink/35 focus:border-brand";
 const label = "mb-1.5 block text-sm font-medium";
 const steps = ["Reading your CV", "Checking structure and format", "Matching keywords", "Writing your report"];
 
@@ -72,14 +72,14 @@ export default function Checker() {
   if (status === "done" && result) return <Report result={result} role={role} reset={reset} innerRef={resultRef} />;
 
   return (
-    <form onSubmit={submit} className="scroll-mt-24 space-y-6 rounded-3xl border border-line bg-white p-6 shadow-[0_30px_80px_-50px_rgba(11,77,58,0.4)] sm:p-8" noValidate>
+    <form onSubmit={submit} className="scroll-mt-24 space-y-6 rounded-3xl border border-line bg-white p-6 shadow-[0_30px_80px_-50px_rgba(21,96,232,0.4)] sm:p-8" noValidate>
       <div>
         <div className="mb-3 flex items-center justify-between">
           <span className="text-sm font-medium">Your CV</span>
           <div className="inline-flex rounded-full bg-mint p-1 text-xs font-medium" role="group" aria-label="CV input">
             {[["upload", "Upload file"], ["paste", "Paste text"]].map(([v, l]) => (
               <button type="button" key={v} aria-pressed={mode === v} onClick={() => setMode(v)}
-                className={`rounded-full px-3.5 py-1.5 transition-colors ${mode === v ? "bg-emerald text-white" : "text-emerald"}`}>{l}</button>
+                className={`rounded-full px-3.5 py-1.5 transition-colors ${mode === v ? "bg-brand text-white" : "text-brand"}`}>{l}</button>
             ))}
           </div>
         </div>
@@ -88,16 +88,16 @@ export default function Checker() {
             onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
             onDragLeave={() => setDrag(false)}
             onDrop={(e) => { e.preventDefault(); setDrag(false); pick(e.dataTransfer.files?.[0]); }}
-            className={`flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-10 text-center transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-emerald ${drag ? "border-emerald bg-mint" : "border-line bg-paper hover:border-emerald/60"}`}>
+            className={`flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-10 text-center transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-brand ${drag ? "border-brand bg-mint" : "border-line bg-paper hover:border-brand/60"}`}>
             <input type="file" accept=".pdf,.docx,.txt" className="sr-only" onChange={(e) => pick(e.target.files?.[0])} />
             {file ? (
               <>
-                <span className="flex items-center gap-2 font-semibold text-emerald"><Check />{file.name}</span>
+                <span className="flex items-center gap-2 font-semibold text-brand"><Check />{file.name}</span>
                 <span className="mt-1 text-sm text-ink/55">{(file.size / 1024).toFixed(0)} KB. Click to choose a different file.</span>
               </>
             ) : (
               <>
-                <svg aria-hidden viewBox="0 0 24 24" className="h-8 w-8 text-emerald" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3" /></svg>
+                <svg aria-hidden viewBox="0 0 24 24" className="h-8 w-8 text-brand" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3" /></svg>
                 <span className="mt-3 font-semibold">Drop your CV here, or click to browse</span>
                 <span className="mt-1 text-sm text-ink/55">PDF, DOCX or TXT, up to 4 MB</span>
               </>
@@ -136,14 +136,14 @@ export default function Checker() {
           </div>
         </div>
         <label className="mt-5 flex items-start gap-3 text-sm text-ink/70">
-          <input type="checkbox" name="consent" className="mt-1 h-4 w-4 accent-[#0b4d3a]" />
+          <input type="checkbox" name="consent" className="mt-1 h-4 w-4 accent-[#1560e8]" />
           <span>I agree that you may save my details and email me about my CV score and our services. I can opt out at any time.</span>
         </label>
       </div>
 
       {error && <p role="alert" className="flex items-start gap-2 rounded-xl bg-brick/10 px-4 py-3 text-sm text-brick"><Cross className="mt-0.5 h-4 w-4" />{error}</p>}
 
-      <button type="submit" disabled={status === "loading"} className="flex w-full items-center justify-center gap-3 rounded-full bg-emerald px-6 py-4 text-[15px] font-semibold text-white transition-colors hover:bg-ink disabled:cursor-wait disabled:bg-emerald/80">
+      <button type="submit" disabled={status === "loading"} className="flex w-full items-center justify-center gap-3 rounded-full bg-brand px-6 py-4 text-[15px] font-semibold text-white transition-colors hover:bg-ink disabled:cursor-wait disabled:bg-brand/80">
         {status === "loading" ? (
           <>
             <span aria-hidden className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
@@ -159,7 +159,7 @@ function Report({ result, role, reset, innerRef }) {
   const { score, summary, categories, fixes, keywordsFound, keywordsMissing, engine } = result;
   const verdict = score >= 75 ? "Strong" : score >= 50 ? "Passable" : "At risk";
   return (
-    <div ref={innerRef} className="scroll-mt-24 space-y-8 rounded-3xl border border-line bg-white p-6 shadow-[0_30px_80px_-50px_rgba(11,77,58,0.4)] sm:p-8">
+    <div ref={innerRef} className="scroll-mt-24 space-y-8 rounded-3xl border border-line bg-white p-6 shadow-[0_30px_80px_-50px_rgba(21,96,232,0.4)] sm:p-8">
       <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
         <ScoreRing value={score} size={132} stroke={11}>
           <span className="font-serif text-5xl leading-none" style={{ color: scoreColor(score) }}>{score}</span>
@@ -186,7 +186,7 @@ function Report({ result, role, reset, innerRef }) {
           <div>
             <p className="text-sm font-semibold">Keywords found</p>
             <div className="mt-3 flex flex-wrap gap-2 text-sm">
-              {keywordsFound.length ? keywordsFound.map((k) => <span key={k} className="flex items-center gap-1 rounded-full bg-mint px-3 py-1 text-emerald"><Check className="h-3.5 w-3.5" />{k}</span>) : <span className="text-ink/55">None matched.</span>}
+              {keywordsFound.length ? keywordsFound.map((k) => <span key={k} className="flex items-center gap-1 rounded-full bg-mint px-3 py-1 text-brand"><Check className="h-3.5 w-3.5" />{k}</span>) : <span className="text-ink/55">None matched.</span>}
             </div>
           </div>
           <div>
@@ -203,7 +203,7 @@ function Report({ result, role, reset, innerRef }) {
         <ol className="mt-5 space-y-5">
           {fixes.map((f, i) => (
             <li key={f.title} className="flex gap-4">
-              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-emerald text-sm font-semibold text-white">{i + 1}</span>
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand text-sm font-semibold text-white">{i + 1}</span>
               <div><p className="font-semibold">{f.title}</p><p className="mt-1 text-sm leading-relaxed text-ink/70">{f.detail}</p></div>
             </li>
           ))}
@@ -221,7 +221,7 @@ function Report({ result, role, reset, innerRef }) {
 
       <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-ink/50">
         <p>{engine === "claude" ? "Scored by AI review." : "Quick rules-based check."} An estimate, not a guarantee.</p>
-        <button onClick={reset} className="text-sm font-semibold text-emerald hover:underline">Check another CV</button>
+        <button onClick={reset} className="text-sm font-semibold text-brand hover:underline">Check another CV</button>
       </div>
     </div>
   );

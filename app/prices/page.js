@@ -34,7 +34,7 @@ export default function Page() {
           <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {how.map(([t, d], i) => (
               <li key={t}>
-                <span className="grid h-10 w-10 place-items-center rounded-full bg-emerald font-serif text-lg text-white">{i + 1}</span>
+                <span className="grid h-10 w-10 place-items-center rounded-full bg-brand font-serif text-lg text-white">{i + 1}</span>
                 <h3 className="mt-4 text-lg font-semibold">{t}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-ink/70">{d}</p>
               </li>

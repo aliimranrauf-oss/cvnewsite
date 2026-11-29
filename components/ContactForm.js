@@ -4,12 +4,12 @@ import { useFormStatus } from "react-dom";
 import { submitEnquiry } from "../app/contact/actions";
 import { ENQUIRY_TYPES, ENQUIRY_SERVICES, ENQUIRY_LEVELS, CONTACT_METHODS } from "../lib/enquiries";
 
-const input = "w-full rounded-xl border border-line bg-white px-4 py-3 text-base outline-none transition-colors focus:border-emerald";
+const input = "w-full rounded-xl border border-line bg-white px-4 py-3 text-base outline-none transition-colors focus:border-brand";
 
 function Submit() {
   const { pending } = useFormStatus();
   return (
-    <button type="submit" disabled={pending} className="inline-flex w-full items-center justify-center rounded-full bg-emerald px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-ink disabled:opacity-60 sm:w-auto">
+    <button type="submit" disabled={pending} className="inline-flex w-full items-center justify-center rounded-full bg-brand px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-ink disabled:opacity-60 sm:w-auto">
       {pending ? "Sending…" : "Send message"}
     </button>
   );
@@ -19,7 +19,7 @@ function Field({ label, id, required, hint, children }) {
   return (
     <div>
       <label htmlFor={id} className="mb-1.5 block text-sm font-medium">
-        {label}{required && <span className="text-emerald"> *</span>}
+        {label}{required && <span className="text-brand"> *</span>}
         {hint && <span className="ml-1.5 font-normal text-ink/55">({hint})</span>}
       </label>
       {children}
@@ -35,7 +35,7 @@ export default function ContactForm() {
   if (state.status === "success") {
     return (
       <div className="rounded-3xl bg-mint p-8 text-center" role="status">
-        <span aria-hidden className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-emerald text-white">
+        <span aria-hidden className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-brand text-white">
           <svg viewBox="0 0 20 20" fill="none" className="h-6 w-6"><path d="M4 10.5l4 4 8-9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </span>
         <h3 className="mt-4 font-serif text-2xl">Message sent</h3>
@@ -88,8 +88,8 @@ export default function ContactForm() {
       </Field>
 
       <label className="flex items-start gap-3 text-sm leading-relaxed text-ink/70">
-        <input type="checkbox" name="consent" required className="mt-1 h-4 w-4 accent-emerald" />
-        <span>I agree to my details being used to reply to this message, as described in the <a href="/privacy" className="font-semibold text-emerald hover:underline">Privacy Policy</a>.</span>
+        <input type="checkbox" name="consent" required className="mt-1 h-4 w-4 accent-brand" />
+        <span>I agree to my details being used to reply to this message, as described in the <a href="/privacy" className="font-semibold text-brand hover:underline">Privacy Policy</a>.</span>
       </label>
 
       {state.status === "error" && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">{state.message}</p>}

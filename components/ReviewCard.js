@@ -21,7 +21,7 @@ export default function ReviewCard({ review: r }) {
     <figure className="flex h-full flex-col rounded-3xl border border-line bg-white p-6">
       <div className="flex items-center justify-between gap-3">
         <StarRating rating={r.rating} />
-        {r.service && <span className="rounded-full bg-mint px-2.5 py-1 text-[11px] font-semibold text-emerald">{r.service}</span>}
+        {r.service && <span className="rounded-full bg-mint px-2.5 py-1 text-[11px] font-semibold text-brand">{r.service}</span>}
       </div>
       <blockquote className="mt-4 flex-1 leading-relaxed text-ink/85">&ldquo;{r.review}&rdquo;</blockquote>
       <figcaption className="mt-5 flex items-center gap-3 border-t border-line pt-4">
@@ -29,7 +29,7 @@ export default function ReviewCard({ review: r }) {
           // eslint-disable-next-line @next/next/no-img-element
           <img src={r.avatar_url} alt="" loading="lazy" className="h-10 w-10 shrink-0 rounded-full object-cover" />
         ) : (
-          <span aria-hidden className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-emerald text-xs font-semibold text-white">{initials(r.name)}</span>
+          <span aria-hidden className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand text-xs font-semibold text-white">{initials(r.name)}</span>
         )}
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold">{r.name}</p>
