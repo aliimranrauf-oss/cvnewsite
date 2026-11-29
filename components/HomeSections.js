@@ -60,11 +60,9 @@ export function Hero() {
         </div>
 
         {/* Right column: your photo if set, otherwise placeholder artwork */}
-        <div className="absolute inset-y-0 right-0 w-[55%] lg:relative lg:min-h-[540px] lg:w-auto">
+        <div className="relative lg:min-h-[540px]">
           <SlotImage src="/images/hero.webp" width={1200} height={1500} fetchPriority="high"
-            className="absolute bottom-0 right-0 h-full w-auto max-w-none object-contain object-bottom opacity-80 lg:left-0 lg:right-auto lg:opacity-100"
-            style={{ maskImage: "linear-gradient(to bottom, #000 82%, transparent)", WebkitMaskImage: "linear-gradient(to bottom, #000 82%, transparent)" }}
-            extra={<div aria-hidden className="absolute inset-0 bg-gradient-to-r from-ink via-ink/60 to-transparent lg:hidden" />}
+            className="hero-photo mx-auto block h-auto max-h-[330px] w-auto max-w-full object-contain object-bottom sm:max-h-[400px] lg:absolute lg:bottom-0 lg:left-0 lg:mx-0 lg:h-full lg:max-h-none lg:max-w-none"
             fallback={<CvSheet className="absolute left-2 top-16 hidden w-72 lg:block" style={{ transform: "rotate(-5deg)" }} />} />
           <div className="hidden lg:block">
             {floaters.map(([slug, t, d], i) => (

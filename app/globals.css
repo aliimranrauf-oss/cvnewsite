@@ -68,3 +68,15 @@ mark.kw { background: rgba(21, 96, 232, 0.12); color: inherit; border-radius: 3p
 }
 .orbit { border: 1.5px solid rgba(43, 179, 255, 0.35); border-radius: 9999px; }
 .glass { background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14); }
+
+/* Hero photo: feathered on all sides on mobile, bottom fade only on desktop */
+.hero-photo {
+  -webkit-mask-image: radial-gradient(ellipse 62% 72% at 50% 45%, #000 50%, transparent 98%);
+  mask-image: radial-gradient(ellipse 62% 72% at 50% 45%, #000 50%, transparent 98%);
+}
+@media (min-width: 1024px) {
+  .hero-photo {
+    -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent);
+    mask-image: linear-gradient(to bottom, #000 82%, transparent);
+  }
+}
