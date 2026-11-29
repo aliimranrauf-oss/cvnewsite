@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { site, wa } from "../lib/site";
 import Button, { WhatsAppIcon } from "./Button";
 
@@ -17,7 +18,7 @@ export function Header() {
     <header className="sticky top-0 z-30 border-b border-line bg-paper/85 backdrop-blur-md">
       <nav className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-3.5" aria-label="Main">
         <Link href="/" className="flex items-center gap-2.5 font-serif text-2xl font-medium tracking-tight">
-          <span aria-hidden className="grid h-8 w-8 place-items-center rounded-lg bg-emerald font-serif text-lg text-white">{site.name[0]}</span>
+          <Image src="/logo-small.png" alt="" width={36} height={36} priority className="h-9 w-9" />
           {site.name}
         </Link>
         <div className="hidden items-center gap-5 text-sm lg:flex xl:gap-7">
@@ -51,7 +52,7 @@ export function Footer() {
     <footer className="bg-ink text-white">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
         <div>
-          <p className="font-serif text-3xl">{site.name}</p>
+          <div className="flex items-center gap-3"><Image src="/logo-small.png" alt="" width={44} height={44} className="h-11 w-11" /><p className="font-serif text-3xl">{site.name}</p></div>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/70">{site.tagline}.</p>
           <p className="mt-4 text-sm"><a href={`mailto:${site.email}`} className="text-white/70 hover:text-white">{site.email}</a></p>
         </div>

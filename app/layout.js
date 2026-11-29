@@ -13,13 +13,14 @@ export const metadata = {
   title: `${site.name} | Professional CV, Cover Letter & LinkedIn Writing for UK Job Seekers`,
   description: "Professional CV writing, cover letters and LinkedIn profiles for UK job seekers. ATS-friendly, written around your target job, priced in GBP.",
   openGraph: { title: site.name, description: site.tagline, type: "website", siteName: site.name },
-  twitter: { card: "summary_large_image" },
+  twitter: { card: "summary_large_image", title: site.name, description: site.tagline },
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en-GB" className={`${serif.variable} ${sans.variable}`}>
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", name: site.name, url: site.url, logo: `${site.url}/logo.png`, email: site.email }) }} />
         <Header />
         {children}
         <Footer />

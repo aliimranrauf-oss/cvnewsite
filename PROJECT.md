@@ -29,7 +29,7 @@ A global-looking service website selling **ATS CVs, LinkedIn optimisation and AI
 - [x] WhatsApp number set (+44 7456 063784) and About page shows Grace Michell (edit her bio in `lib/site.js`)
 - [ ] Edit `lib/site.js`: `name`, `legalName`, `email`, `country`, `governingLaw`, `booking`, final AED prices in `packages`
 - [ ] Set `NEXT_PUBLIC_SITE_URL` on Vercel to your real domain (sitemap, canonical and share links use it)
-- [ ] Replace the placeholder `R` logo/favicon once the brand name is final
+- [ ] Logo and favicon done (public/logo.png, app/icon.png, app/favicon.ico, app/apple-icon.png)
 - [ ] Confirm the "48-hour delivery" promise is realistic
 - [ ] Add real testimonials/results once you have clients (none are shown now on purpose)
 - [ ] Add the Claude API key and Supabase variables on Vercel when ready (see `.env.example`)
