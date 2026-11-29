@@ -4,8 +4,8 @@ import Button, { Check, WhatsAppIcon } from "../../components/Button";
 import { packageGroups, wa, site } from "../../lib/site";
 
 export const metadata = {
-  title: "Prices: CV, cover letter and LinkedIn packages",
-  description: "Clear GBP prices for professional CV writing, cover letters, LinkedIn profiles and biographies, by experience level.",
+  title: "Prices: CV, LinkedIn, portfolio website and AI assistant",
+  description: "Clear GBP prices for professional CV writing, cover letters, LinkedIn profiles, personal portfolio websites and AI assistants.",
   alternates: { canonical: "/prices" },
 };
 
