@@ -36,7 +36,7 @@ A global-looking service website selling **ATS CVs, LinkedIn optimisation and AI
 - [ ] Submit `/sitemap.xml` in Google Search Console after launch
 
 ## Review before launch
-- **Legal pages are drafts.** `lib/legal.js` holds the text. I chose these defaults, so confirm or change them: refund 100% before work starts, 50% after start and before the first draft, none after the draft is delivered; checker leads kept up to 24 months; governing law is Pakistan. Ask a lawyer or accountant to review before you take payments.
+- **Legal pages are drafts.** `lib/legal.js` holds the text. I chose these defaults, so confirm or change them: refund 100% before work starts, 50% after start and before the first draft, none after the draft is delivered; checker leads kept up to 24 months; governing law is England and Wales. Ask a lawyer or accountant to review before you take payments.
 - **Claims to confirm are true for you:** "reply the same day" (FAQ, Contact), "48-hour delivery", the services and add-ons listed.
 - **SEO pages:** the market notes (Saudization, Emiratisation, degree/registration norms) are general. Read them once and adjust anything that does not match your experience.
 
@@ -49,7 +49,7 @@ A global-looking service website selling **ATS CVs, LinkedIn optimisation and AI
 - [ ] Client dashboard (drafts, revisions)
 - [ ] English/Arabic toggle with RTL
 - [ ] Email the ATS report to the visitor (e.g. Resend); replace in-memory rate limit with Upstash/Vercel KV
-- [ ] Payments guide: Payoneer account (Individual or Sole Proprietor, from Pakistan), start with Payment Links/Requests
+- [ ] Payments guide: Payoneer account (Individual or Sole Proprietor), start with Payment Links/Requests
 - [ ] Optional later: US LLC + EIN + US bank + Stripe for card checkout on site
 - [ ] Accountant check: NTN, filer status, tax on foreign income
 
@@ -76,3 +76,9 @@ Copy `.env.example` to `.env.local` for optional keys. Everything works without 
 
 ## Design tokens
 Ink `#10201a`, Paper `#f7f8f5`, Emerald `#0b4d3a`, Mint `#e3efe8`, Sand `#b8893b`, Brick `#a4452c` (low scores only). Fonts: Newsreader (headings), Plus Jakarta Sans (body).
+
+## Update (Oxford Resume rebrand)
+- Brand: **Oxford Resume**, domain `oxfordresume.com`, email `support@oxfordresume.com` (all set in `lib/site.js`).
+- `/disclaimer` page added (no affiliation with Oxford, no guaranteed results, AI content, not professional advice). Same text is in Terms and About; edit once in `lib/legal.js` (`disclaimers`).
+- Contact page now has an order/enquiry form. Run `supabase/enquiries.sql`, then view submissions in Supabase Table Editor, `enquiries`.
+- Coming soon: personal AI chatbot setup and more career services (mentioned in About and Terms).

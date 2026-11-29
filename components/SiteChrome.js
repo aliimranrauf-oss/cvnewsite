@@ -53,6 +53,7 @@ export function Footer() {
         <div>
           <p className="font-serif text-3xl">{site.name}</p>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/70">{site.tagline}.</p>
+          <p className="mt-4 text-sm"><a href={`mailto:${site.email}`} className="text-white/70 hover:text-white">{site.email}</a></p>
         </div>
         <div>
           <p className={h}>Services</p>
@@ -81,11 +82,15 @@ export function Footer() {
             <li><Link href="/privacy" className="hover:text-white">Privacy</Link></li>
             <li><Link href="/terms" className="hover:text-white">Terms</Link></li>
             <li><Link href="/refund" className="hover:text-white">Refunds</Link></li>
+            <li><Link href="/disclaimer" className="hover:text-white">Disclaimer</Link></li>
           </ul>
         </div>
       </div>
       <div className="border-t border-white/10">
-        <p className="mx-auto max-w-6xl px-5 py-5 text-xs text-white/50">© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+        <div className="mx-auto max-w-6xl space-y-2 px-5 py-5 text-xs leading-relaxed text-white/50">
+          <p>© {new Date().getFullYear()} {site.name} ({site.domain}). All rights reserved.</p>
+          <p>{site.name} is an independent business and is not affiliated with Oxford City Council, the University of Oxford or any government body. We do not guarantee interviews or job offers. Some content is created with the help of AI, so please review all documents before use. <Link href="/disclaimer" className="underline hover:text-white">Read the full disclaimer</Link>.</p>
+        </div>
       </div>
     </footer>
   );

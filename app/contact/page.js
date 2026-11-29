@@ -1,9 +1,10 @@
 import Button, { WhatsAppIcon } from "../../components/Button";
+import ContactForm from "../../components/ContactForm";
 import { site, wa } from "../../lib/site";
 
 export const metadata = {
   title: "Contact",
-  description: "Message us on WhatsApp, send an email or book a call about your CV, LinkedIn or portfolio.",
+  description: "Contact Oxford Resume: place an order or ask a question about your CV, cover letter, LinkedIn or portfolio website. Email support@oxfordresume.com or use WhatsApp.",
   alternates: { canonical: "/contact" },
 };
 
@@ -32,6 +33,15 @@ export default function Page() {
           </div>
         )}
       </div>
+
+      <section id="order" className="mt-16 grid gap-10 lg:grid-cols-[1fr_1.3fr]">
+        <div>
+          <h2 className="font-serif text-3xl">Order or ask a question</h2>
+          <p className="mt-4 leading-relaxed text-ink/75">Fill in the form and we will reply by email or WhatsApp, usually within one working day. You can also write to us at <a href={`mailto:${site.email}`} className="font-semibold text-emerald hover:underline">{site.email}</a>.</p>
+          <p className="mt-4 text-sm leading-relaxed text-ink/60">Sending the form does not commit you to anything. We will confirm the price and details with you before any payment.</p>
+        </div>
+        <div className="rounded-3xl border border-line bg-white p-6 sm:p-8"><ContactForm /></div>
+      </section>
 
       <h2 className="mt-16 font-serif text-3xl">What to send in your first message</h2>
       <ul className="mt-5 max-w-2xl list-disc space-y-2 pl-5 leading-relaxed text-ink/75">
