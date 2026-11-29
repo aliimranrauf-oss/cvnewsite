@@ -2,7 +2,7 @@ import Link from "next/link";
 import Button, { Check } from "./Button";
 import { ServiceIcon, Shield, User, Flag, Team } from "./Icons";
 import { services } from "../lib/content";
-import { images } from "../lib/site";
+import SlotImage from "./SlotImage";
 
 /* ---------- placeholder artwork (shown until you add images in lib/site.js) ---------- */
 function CvSheet({ className = "", style }) {
@@ -61,16 +61,11 @@ export function Hero() {
 
         {/* Right column: your photo if set, otherwise placeholder artwork */}
         <div className="absolute inset-y-0 right-0 w-[55%] lg:relative lg:min-h-[540px] lg:w-auto">
-          {images.hero ? (
-            <>
-              <img src={images.hero} alt="" width={1200} height={1500} fetchPriority="high"
-                className="absolute bottom-0 right-0 h-full w-auto max-w-none object-contain object-bottom opacity-80 lg:left-0 lg:right-auto lg:opacity-100"
-                style={{ maskImage: "linear-gradient(to bottom, #000 82%, transparent)", WebkitMaskImage: "linear-gradient(to bottom, #000 82%, transparent)" }} />
-              <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-ink via-ink/60 to-transparent lg:hidden" />
-            </>
-          ) : (
-            <CvSheet className="absolute left-2 top-16 hidden w-72 lg:block" style={{ transform: "rotate(-5deg)" }} />
-          )}
+          <SlotImage src="/images/hero.webp" width={1200} height={1500} fetchPriority="high"
+            className="absolute bottom-0 right-0 h-full w-auto max-w-none object-contain object-bottom opacity-80 lg:left-0 lg:right-auto lg:opacity-100"
+            style={{ maskImage: "linear-gradient(to bottom, #000 82%, transparent)", WebkitMaskImage: "linear-gradient(to bottom, #000 82%, transparent)" }}
+            extra={<div aria-hidden className="absolute inset-0 bg-gradient-to-r from-ink via-ink/60 to-transparent lg:hidden" />}
+            fallback={<CvSheet className="absolute left-2 top-16 hidden w-72 lg:block" style={{ transform: "rotate(-5deg)" }} />} />
           <div className="hidden lg:block">
             {floaters.map(([slug, t, d], i) => (
               <div key={slug} className="absolute flex w-60 items-center gap-3 rounded-2xl bg-white/95 p-3.5 text-ink shadow-xl"
@@ -131,14 +126,13 @@ export function Showcase() {
     <section className="hero-dark text-white">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 sm:py-24 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
         <div className="order-2 lg:order-1">
-          {images.showcase ? (
-            <img src={images.showcase} alt="Examples of a CV, a portfolio website and a LinkedIn profile" width={1600} height={1100} loading="lazy" className="h-auto w-full" />
-          ) : (
-            <div aria-hidden className="relative h-64 sm:h-[22rem]">
-              <CvSheet className="absolute left-2 top-4 w-48 sm:left-6 sm:w-60" style={{ transform: "perspective(900px) rotateY(18deg) rotateZ(-4deg)" }} />
-              <BrowserMock className="absolute right-0 top-14 w-56 sm:right-4 sm:top-16 sm:w-80" style={{ transform: "perspective(900px) rotateY(-16deg) rotateZ(3deg)" }} />
-            </div>
-          )}
+          <SlotImage src="/images/showcase.webp" alt="Examples of a CV, a portfolio website and a LinkedIn profile" width={1600} height={1100} loading="lazy" className="h-auto w-full"
+            fallback={
+              <div aria-hidden className="relative h-64 sm:h-[22rem]">
+                <CvSheet className="absolute left-2 top-4 w-48 sm:left-6 sm:w-60" style={{ transform: "perspective(900px) rotateY(18deg) rotateZ(-4deg)" }} />
+                <BrowserMock className="absolute right-0 top-14 w-56 sm:right-4 sm:top-16 sm:w-80" style={{ transform: "perspective(900px) rotateY(-16deg) rotateZ(3deg)" }} />
+              </div>
+            } />
         </div>
         <div className="order-1 lg:order-2">
           <p className="glass inline-block rounded-full px-4 py-1.5 text-xs font-medium sm:text-sm">One team, every document</p>
