@@ -4,6 +4,7 @@ import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { site } from "../lib/site";
 import { Header, Footer, FloatingWhatsApp } from "../components/SiteChrome";
+import ChatWidget from "../components/ChatWidget";
 
 const sans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta" });
 
@@ -24,6 +25,7 @@ export default function RootLayout({ children }) {
         {children}
         <Footer />
         <FloatingWhatsApp />
+        <ChatWidget />
         <Analytics />
         {process.env.NEXT_PUBLIC_GA_ID && (
           <>
