@@ -4,12 +4,12 @@ import { useFormStatus } from "react-dom";
 import { submitEnquiry } from "../app/contact/actions";
 import { ENQUIRY_TYPES, ENQUIRY_SERVICES, ENQUIRY_LEVELS, CONTACT_METHODS } from "../lib/enquiries";
 
-const input = "w-full rounded-xl border border-line bg-white px-4 py-3 text-base outline-none transition-colors focus:border-brand";
+const input = "block w-full min-w-0 max-w-full rounded-xl border border-line bg-white px-4 py-3 text-base text-ink outline-none transition-colors placeholder:text-ink/40 focus:border-brand focus:ring-2 focus:ring-brand/15";
 
 function Submit() {
   const { pending } = useFormStatus();
   return (
-    <button type="submit" disabled={pending} className="inline-flex w-full items-center justify-center rounded-full bg-brand px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-ink disabled:opacity-60 sm:w-auto">
+    <button type="submit" disabled={pending} className="inline-flex w-full items-center justify-center rounded-full bg-brand px-8 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-ink disabled:opacity-60 sm:w-auto sm:min-w-44">
       {pending ? "Sending…" : "Send message"}
     </button>
   );
@@ -17,7 +17,7 @@ function Submit() {
 
 function Field({ label, id, required, hint, children }) {
   return (
-    <div>
+    <div className="min-w-0">
       <label htmlFor={id} className="mb-1.5 block text-sm font-medium">
         {label}{required && <span className="text-brand"> *</span>}
         {hint && <span className="ml-1.5 font-normal text-ink/55">({hint})</span>}
@@ -45,7 +45,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form action={action} className="space-y-5">
+    <form action={action} className="relative space-y-5">
       {/* Honeypot: hidden from real people */}
       <div aria-hidden style={{ position: "absolute", left: "-9999px", width: 1, height: 1, overflow: "hidden" }}>
         <label htmlFor="hp_field_7x1">Leave this empty</label>
@@ -53,7 +53,7 @@ export default function ContactForm() {
       </div>
       <input type="hidden" name="form_rendered_at" value={renderedAt} readOnly />
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
         <Field label="I want to" id="type" required>
           <select id="type" name="type" required defaultValue={ENQUIRY_TYPES[0]} className={input}>
             {ENQUIRY_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
