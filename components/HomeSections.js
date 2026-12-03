@@ -3,6 +3,7 @@ import Button, { Check } from "./Button";
 import { ServiceIcon, Shield, User, Flag, Team } from "./Icons";
 import { services } from "../lib/content";
 import SlotImage from "./SlotImage";
+import HeroHeadline from "./HeroHeadline";
 
 /* ---------- placeholder artwork (shown until you add images in lib/site.js) ---------- */
 function CvSheet({ className = "", style }) {
@@ -42,36 +43,46 @@ const floaters = [
 export function Hero() {
   return (
     <section className="hero-dark relative overflow-hidden text-white">
-      <div aria-hidden className="orbit pointer-events-none absolute -right-40 top-0 hidden h-[640px] w-[640px] lg:block" />
+      <div aria-hidden className="orbit orbit-spin pointer-events-none absolute -right-40 top-0 hidden h-[640px] w-[640px] lg:block"><i className="absolute left-1/2 top-0 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky shadow-[0_0_18px_6px_rgba(43,179,255,0.6)]" /></div>
+      <div aria-hidden className="glow-pulse pointer-events-none absolute right-[8%] top-[18%] hidden h-72 w-72 rounded-full bg-sky/20 blur-3xl lg:block" />
       <div className="relative mx-auto grid max-w-6xl gap-8 px-5 pb-32 pt-10 sm:pt-14 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:pb-44 lg:pt-20">
         <div className="relative z-10">
-          <p className="glass inline-block rounded-full px-4 py-1.5 text-xs font-medium sm:text-sm">Professional career and personal branding services</p>
-          <h1 className="mt-5 text-balance text-[2.5rem] font-extrabold leading-[1.05] tracking-tight sm:text-6xl xl:text-7xl">
-            Make Your Next Career Move <span className="text-sky">Count.</span>
-          </h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
+          <p className="glass fade-up inline-block rounded-full px-4 py-1.5 text-xs font-medium sm:text-sm">Professional career and personal branding services</p>
+          <HeroHeadline />
+          <p className="fade-up mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg" style={{ animationDelay: "0.25s" }}>
             Expertly written CVs, tailored cover letters, LinkedIn profile optimisation and personal portfolio websites, created by a dedicated professional team.
           </p>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+          <div className="fade-up mt-7 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "0.4s" }}>
             <Button href="#services" variant="sky" className="!py-3.5 sm:min-w-52">Explore Our Services</Button>
             <Button href="/prices" variant="outlineLight" className="!py-3.5 sm:min-w-44">View Packages</Button>
           </div>
-          <p className="mt-6 text-sm text-white/70">Real professionals. Personal attention. Work built around you.</p>
+          <p className="fade-up mt-6 text-sm text-white/70" style={{ animationDelay: "0.55s" }}>Real professionals. Personal attention. Work built around you.</p>
         </div>
 
         {/* Right column: your photo if set, otherwise placeholder artwork */}
         <div className="relative lg:min-h-[540px]">
+          <div className="hero-pop contents">
           <SlotImage src="/images/hero.webp" width={1200} height={1500} fetchPriority="high"
             className="hero-photo mx-auto block h-auto max-h-[330px] w-auto max-w-full object-contain object-bottom sm:max-h-[400px] lg:absolute lg:bottom-0 lg:left-0 lg:mx-0 lg:h-full lg:max-h-none lg:max-w-none"
-            fallback={<CvSheet className="absolute left-2 top-16 hidden w-72 lg:block" style={{ transform: "rotate(-5deg)" }} />} />
+            fallback={<div className="float-a absolute left-2 top-16 hidden w-72 lg:block"><CvSheet style={{ transform: "rotate(-5deg)" }} /></div>} />
+          </div>
           <div className="hidden lg:block">
             {floaters.map(([slug, t, d], i) => (
-              <div key={slug} className="absolute flex w-60 items-center gap-3 rounded-2xl bg-white/95 p-3.5 text-ink shadow-xl"
-                style={{ top: 20 + i * 108, right: [8, -8, -16, 4][i], transform: `rotate(${[-3, 2, -2, 3][i]}deg)` }}>
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-mint text-brand"><ServiceIcon slug={slug} className="h-6 w-6" /></span>
-                <span><span className="block text-sm font-bold leading-tight">{t}</span><span className="block text-xs text-ink/65">{d}</span></span>
+              <div key={slug} className="absolute w-60" style={{ top: 20 + i * 108, right: [8, -8, -16, 4][i], transform: `rotate(${[-3, 2, -2, 3][i]}deg)` }}>
+                <div className="card-in" style={{ animationDelay: `${0.6 + i * 0.18}s` }}>
+                  <div className={`${["float-a", "float-b", "float-a", "float-b"][i]} flex items-center gap-3 rounded-2xl bg-white/95 p-3.5 text-ink shadow-xl`} style={{ animationDelay: `${i * 0.7}s` }}>
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-mint text-brand"><ServiceIcon slug={slug} className="h-6 w-6" /></span>
+                    <span><span className="block text-sm font-bold leading-tight">{t}</span><span className="block text-xs text-ink/65">{d}</span></span>
+                  </div>
+                </div>
               </div>
             ))}
+            <div className="card-in absolute bottom-24 left-0" style={{ animationDelay: "1.5s" }}>
+              <div className="float-b flex items-center gap-2.5 rounded-full bg-white/95 py-2 pl-2 pr-4 text-ink shadow-xl">
+                <span className="relative grid h-8 w-8 place-items-center rounded-full bg-brand text-white"><Check className="h-4 w-4" /><span className="absolute inset-0 animate-ping rounded-full bg-brand/40" /></span>
+                <span className="text-xs font-bold leading-tight">ATS Score 92<span className="block font-medium text-ink/60">Ready to send</span></span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -133,7 +144,7 @@ export function Showcase() {
             } />
         </div>
         <div className="order-1 lg:order-2">
-          <p className="glass inline-block rounded-full px-4 py-1.5 text-xs font-medium sm:text-sm">One team, every document</p>
+          <p className="glass fade-up inline-block rounded-full px-4 py-1.5 text-xs font-medium sm:text-sm">One team, every document</p>
           <h2 className="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl">Create. Grow. <span className="text-sky">Achieve.</span></h2>
           <p className="mt-4 max-w-lg text-lg leading-relaxed text-white/80">From professionally written CVs to custom portfolio websites, our team creates what you need to stand out and move forward with confidence.</p>
           <ul className="mt-6 space-y-3 text-[15px]">
