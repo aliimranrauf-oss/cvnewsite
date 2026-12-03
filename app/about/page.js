@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Button from "../../components/Button";
+import SlotImage from "../../components/SlotImage";
 import { Check } from "../../components/Button";
 import { site, wa } from "../../lib/site";
 import { disclaimers } from "../../lib/legal";
@@ -39,13 +40,41 @@ const liPoints = [
   ["Consistency", "Recruiters often compare your CV and LinkedIn. We make sure dates, titles and achievements match."],
 ];
 
-function Section({ id, eyebrow, title, children, tone = "plain" }) {
-  const wrap = tone === "mint" ? "rounded-3xl bg-mint p-6 sm:p-10" : "";
+// Image slot: fixed 4:3 box so the layout never jumps. Drop your file into /public/images/ with the name below.
+// Recommended size 1200 x 900 px (4:3), .webp or .jpg, under 200 KB.
+function ImageSlot({ src, alt }) {
   return (
-    <section id={id} className={`mt-14 scroll-mt-24 sm:mt-20 ${wrap}`}>
+    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-line bg-white shadow-sm">
+      <SlotImage src={src} alt={alt} width={1200} height={900} loading="lazy" className="absolute inset-0 h-full w-full object-cover"
+        fallback={
+          <div aria-hidden className="absolute inset-0 grid place-items-center bg-gradient-to-br from-mint to-white">
+            <svg viewBox="0 0 48 48" fill="none" className="h-12 w-12 text-brand/40"><rect x="6" y="9" width="36" height="30" rx="5" stroke="currentColor" strokeWidth="2.5" /><circle cx="17" cy="20" r="3.5" stroke="currentColor" strokeWidth="2.5" /><path d="M8 35l10-9 7 6 6-5 9 8" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </div>
+        } />
+    </div>
+  );
+}
+
+function Section({ id, eyebrow, title, children, tone = "plain", image, flip = false }) {
+  const wrap = tone === "mint" ? "rounded-3xl bg-mint p-5 sm:p-10" : "";
+  const text = (
+    <div className="min-w-0">
       {eyebrow && <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-brand">{eyebrow}</p>}
       <h2 className="text-balance font-serif text-3xl leading-tight sm:text-4xl">{title}</h2>
-      <div className="mt-5 max-w-3xl space-y-4 leading-relaxed text-ink/75">{children}</div>
+      <div className="mt-5 space-y-4 leading-relaxed text-ink/75">{children}</div>
+    </div>
+  );
+  return (
+    <section id={id} className={`mt-14 scroll-mt-24 sm:mt-20 ${wrap}`}>
+      {image ? (
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:gap-12">
+          {/* Mobile: image first, then text. Desktop: side by side, alternating, image stays in view while reading. */}
+          <div className={`min-w-0 lg:sticky lg:top-24 ${flip ? "lg:order-2" : "lg:order-1"}`}><ImageSlot {...image} /></div>
+          <div className={`min-w-0 ${flip ? "lg:order-1" : "lg:order-2"}`}>{text}</div>
+        </div>
+      ) : (
+        <div className="max-w-3xl">{text}</div>
+      )}
     </section>
   );
 }
@@ -79,7 +108,7 @@ export default function Page() {
       </div>
 
       {/* CV */}
-      <Section id="cv" eyebrow="ATS-friendly CVs" title="Why our CVs work">
+      <Section id="cv" eyebrow="ATS-friendly CVs" title="Why our CVs work" image={{ src: "/images/about-cv.webp", alt: "Example of an ATS-friendly CV written by Oxford Resume" }}>
         <p>Most employers use an applicant tracking system to collect and sort applications. If your CV has complicated tables, text boxes or unusual headings, the system can misread it, and your best achievements may never be seen. A good CV has to be built for the software first and the human second.</p>
         <ul className="space-y-3">
           {atsPoints.map((p) => (
@@ -91,16 +120,16 @@ export default function Page() {
       </Section>
 
       {/* Cover letter */}
-      <Section id="cover-letter" eyebrow="Cover letters" title="Why a cover letter still matters">
+      <Section id="cover-letter" eyebrow="Cover letters" title="Why a cover letter still matters" flip image={{ src: "/images/about-cover-letter.webp", alt: "Example of a professional cover letter" }}>
         <p>A cover letter is your chance to say what a CV cannot: why this role, why this company, and why now. Many UK employers still read them, and a short, specific letter can set you apart from candidates who send nothing or a generic paragraph.</p>
         <p>Our cover letters are written for the specific job, in a natural and confident tone. They connect your strongest achievements to what the employer asks for, and they stay to one page. Where your package includes it, you also get a thank-you note and an interview follow-up email, so you stay professional after the interview as well as before it.</p>
         <ReadMore href="/services/cover-letter-writing">See our cover letter service</ReadMore>
       </Section>
 
       {/* LinkedIn */}
-      <Section id="linkedin" eyebrow="LinkedIn and SEO" title="LinkedIn optimisation: be found by recruiters" tone="mint">
+      <Section id="linkedin" eyebrow="LinkedIn and SEO" title="LinkedIn optimisation: be found by recruiters" tone="mint" image={{ src: "/images/about-linkedin.webp", alt: "Example of an optimised LinkedIn profile" }}>
         <p>Recruiters search LinkedIn the way you search Google. They type a job title, a skill or a location, and LinkedIn ranks profiles by how well they match. This is search engine optimisation (SEO) for your career. If your profile does not use the right words in the right places, you can be qualified and still invisible.</p>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-3">
           {liPoints.map(([t, d]) => (
             <div key={t} className="rounded-2xl bg-white p-5">
               <h3 className="font-semibold">{t}</h3>
@@ -113,7 +142,7 @@ export default function Page() {
       </Section>
 
       {/* Portfolio */}
-      <Section id="portfolio" eyebrow="Personal portfolio websites" title="Why we offer a personal portfolio website, and why recruiters like it">
+      <Section id="portfolio" eyebrow="Personal portfolio websites" title="Why we offer a personal portfolio website, and why recruiters like it" flip image={{ src: "/images/about-portfolio.webp", alt: "Example of a personal portfolio website home page" }}>
         <p>A CV is a summary. A personal website is proof. It gives you one professional place to show your work, your story and your contact details, and it is fully under your control, unlike a social profile.</p>
         <p>For recruiters and hiring managers, it saves time. Instead of searching for scattered links and attachments, they can see your experience, projects, results and references in a single page, in under a minute. That makes it easier to shortlist you quickly, and easier to remember you.</p>
         <ul className="space-y-3">
@@ -127,7 +156,7 @@ export default function Page() {
       </Section>
 
       {/* AI assistant */}
-      <Section id="ai-assistant" eyebrow="Personal AI assistant" title="Why an AI assistant matters, and how a chatbot works for you 24/7">
+      <Section id="ai-assistant" eyebrow="Personal AI assistant" title="Why an AI assistant matters, and how a chatbot works for you 24/7" image={{ src: "/images/about-ai-assistant.webp", alt: "Personal AI assistant chat window on a website" }}>
         <p>Opportunities do not arrive only during office hours. A recruiter in another time zone, a client browsing late at night, or a hiring manager checking your site on a weekend may all have questions. If no one answers, they usually move on.</p>
         <p>A personal AI assistant on your website answers for you at any time of day. It is trained on the information you give us, such as your experience, services, availability and frequently asked questions, so visitors get quick, relevant replies instead of waiting for an email.</p>
         <ul className="space-y-3">
