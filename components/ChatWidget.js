@@ -6,7 +6,7 @@ import { WhatsAppIcon } from "./Button";
 
 const STORE = "oxr-chat-v1";
 const MAX_LEN = 800;
-const CHIPS = ["How much is a CV?", "LinkedIn profile help", "Portfolio website", "How does ordering work?"];
+const CHIPS = ["How much is a CV?", "AI chatbot for my business", "Portfolio website", "How does ordering work?"];
 const TAGS = /\[\[(LEAD|WHATSAPP|EMAIL|FORM)\]\]/g;
 
 // Strip action tags from text and report which ones were present.
@@ -197,7 +197,7 @@ export default function ChatWidget() {
         <div className="fixed bottom-[5.25rem] right-5 z-40 flex flex-col items-end gap-2 md:bottom-5">
           {nudge && (
             <div className="relative max-w-[220px] rounded-2xl bg-white px-4 py-3 text-sm font-medium text-ink shadow-xl ring-1 ring-line">
-              Questions about CVs or prices? Ask me.
+              Questions about CVs, chatbots or prices? Ask me.
               <button onClick={() => setNudge(false)} aria-label="Dismiss" className="absolute -right-2 -top-2 grid h-6 w-6 place-items-center rounded-full bg-ink text-xs text-white">×</button>
             </div>
           )}
@@ -233,7 +233,7 @@ export default function ChatWidget() {
           {/* Messages */}
           <div className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-4" aria-live="polite">
             <div className="max-w-[88%] rounded-2xl rounded-tl-md bg-white px-4 py-3 text-sm leading-relaxed text-ink shadow-sm ring-1 ring-line">
-              Hi, I&apos;m the {site.name} AI assistant. I can help with our CV, cover letter, LinkedIn and portfolio website services, prices and how ordering works. What would you like to know?
+              Hi, I&apos;m the {site.name} AI assistant. I can help with our CV, cover letter, LinkedIn and portfolio website services, AI chatbots for businesses, prices and how ordering works. What would you like to know?
             </div>
             {msgs.length === 0 && (
               <div className="flex flex-wrap gap-2 pt-1">

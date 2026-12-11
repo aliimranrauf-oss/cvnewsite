@@ -192,7 +192,7 @@ export default function Page() {
 
       <section className="mt-14 sm:mt-20">
         <h2 className="font-serif text-3xl sm:text-4xl">What we offer, and what is coming</h2>
-        <p className="mt-4 max-w-3xl leading-relaxed text-ink/75">Today we write ATS-friendly CVs and cover letters, optimise LinkedIn profiles and build personal portfolio websites. We also build personal AI assistants for websites, and more career services are coming soon. We work with clients around the world. See our <Link href="/prices" className="font-semibold text-brand hover:underline">prices</Link> for packages in GBP.</p>
+        <p className="mt-4 max-w-3xl leading-relaxed text-ink/75">Today we write ATS-friendly CVs and cover letters, optimise LinkedIn profiles and build personal portfolio websites. We also build personal AI assistants for websites and AI chatbots for businesses that reply to customers 24/7 with an admin dashboard, and more career services are coming soon. We work with clients around the world. See our <Link href="/prices" className="font-semibold text-brand hover:underline">prices</Link> for packages in GBP.</p>
       </section>
 
       {/* Disclaimers */}

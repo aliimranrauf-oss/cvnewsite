@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { Hero, ServicesStrip, TrustBar, Showcase } from "../components/HomeSections";
+import { Hero, ServicesStrip, TrustBar, Showcase, BusinessChatbotPromo } from "../components/HomeSections";
 import Button, { Check, WhatsAppIcon } from "../components/Button";
 import ScoreRing from "../components/ScoreRing";
 import PackagesTabs from "../components/PackagesTabs";
 import ReviewsSection from "../components/ReviewsSection";
 import LatestPosts from "../components/LatestPosts";
-import { wa, packageGroups, site } from "../lib/site";
+import { wa, packageGroups, site, gbp, prices } from "../lib/site";
 
 const why = [
   ["Simple ordering", "Send your CV and a few job ads on WhatsApp. It takes a few minutes, and we ask for anything we are missing."],
@@ -30,6 +30,7 @@ const faqs = [
   ["What is an ATS and why does my CV need to pass it?", "Most large employers use applicant tracking software that scans CVs for keywords and structure before a person sees them. A CV with tables, columns or missing keywords can be filtered out."],
   ["Is the free ATS checker really free?", "Yes. Upload your CV, add the job you are targeting and get a score with the fixes that matter most. We ask for your email so we can send the report and follow up once."],
   ["Is the cover letter really included?", "Yes. CV and Complete packages include a cover letter and a thank-you note. CV packages also include an interview follow-up email."],
+  ["Do you build AI chatbots for businesses?", `Yes. Our AI chatbot for business replies to your customers 24/7 and comes with an admin dashboard where you switch services on or off, edit prices and set opening hours live. It suits real estate, clinics, restaurants and any business that answers the same questions every day. It is ${gbp(prices.business)} for the chatbot, dashboard and installation.`],
   ["Who will write my CV?", "Every CV is written and checked by a real person, working from your details and the job ads you send. It is not a template with your name dropped in."],
   ["How do I pay?", "We send a secure payment link on WhatsApp or email. Prices are shown in GBP and payable before we start."],
   ["How many revisions do I get?", "Each package includes revisions to the content and wording within the original scope. Tell us what to change and we will update it."],
@@ -47,6 +48,7 @@ export default function Home() {
       <ServicesStrip />
       <TrustBar />
       <Showcase />
+      <BusinessChatbotPromo />
 
       {/* Why choose us */}
       <section className="border-y border-line bg-white">

@@ -7,13 +7,14 @@ import MobileNav from "./MobileNav";
 const nav = [
   ["Services", "/services"],
   ["Pricing", "/prices"],
-  ["Portfolio Websites", "/services/portfolio-website"],
+  ["Business Chatbot", "/services/ai-chatbot-for-business"],
+  ["Portfolio", "/services/portfolio-website"],
   ["ATS Checker", "/ats-checker"],
   ["Reviews", "/reviews"],
   ["About", "/about"],
   ["Contact", "/contact"],
 ];
-const drawer = [...nav.slice(0, 5), ["Blog", "/blog"], ...nav.slice(5)];
+const drawer = [...nav.slice(0, 6), ["Blog", "/blog"], ...nav.slice(6)];
 
 export function Header() {
   return (
@@ -56,6 +57,7 @@ export function Footer() {
             <li><Link href="/services/linkedin-optimisation" className="hover:text-white">LinkedIn profile writing</Link></li>
             <li><Link href="/services/academic-cv-writing" className="hover:text-white">Academic CV writing</Link></li>
             <li><Link href="/services/portfolio-website" className="hover:text-white">Portfolio website</Link></li>
+            <li><Link href="/services/ai-chatbot-for-business" className="hover:text-white">AI chatbot for business</Link></li>
             <li><Link href="/services/ai-chatbot" className="hover:text-white">Personal AI assistant</Link></li>
             <li><Link href="/prices" className="hover:text-white">Prices</Link></li>
           </ul>

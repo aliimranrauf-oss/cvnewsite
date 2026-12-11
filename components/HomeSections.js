@@ -2,6 +2,7 @@ import Link from "next/link";
 import Button, { Check } from "./Button";
 import { ServiceIcon, Shield, User, Flag, Team } from "./Icons";
 import { services } from "../lib/content";
+import { prices, gbp, wa } from "../lib/site";
 import SlotImage from "./SlotImage";
 import HeroHeadline from "./HeroHeadline";
 
@@ -37,7 +38,7 @@ const floaters = [
   ["ats-cv-writing", "ATS-friendly CV", "Written for your target job"],
   ["linkedin-optimisation", "LinkedIn Profile", "Stand out to recruiters"],
   ["portfolio-website", "Portfolio Website", "Showcase your work"],
-  ["ai-chatbot", "Personal AI Assistant", "Answers visitor questions"],
+  ["ai-chatbot-for-business", "AI Chatbot for Business", "Replies to customers 24/7"],
 ];
 
 export function Hero() {
@@ -47,10 +48,10 @@ export function Hero() {
       <div aria-hidden className="glow-pulse pointer-events-none absolute right-[8%] top-[18%] hidden h-72 w-72 rounded-full bg-sky/20 blur-3xl lg:block" />
       <div className="relative mx-auto grid max-w-6xl gap-8 px-5 pb-32 pt-10 sm:pt-14 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:pb-44 lg:pt-20">
         <div className="relative z-10">
-          <p className="glass fade-up inline-block rounded-full px-4 py-1.5 text-xs font-medium sm:text-sm">Professional career and personal branding services</p>
+          <p className="glass fade-up inline-block rounded-full px-4 py-1.5 text-xs font-medium sm:text-sm">Career services and AI chatbots for business</p>
           <HeroHeadline />
           <p className="fade-up mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg" style={{ animationDelay: "0.25s" }}>
-            Expertly written CVs, tailored cover letters, LinkedIn profile optimisation and personal portfolio websites, created by a dedicated professional team.
+            Expertly written CVs, tailored cover letters, LinkedIn profile optimisation and personal portfolio websites, plus AI chatbots that answer your business customers 24/7, created by a dedicated professional team.
           </p>
           <div className="fade-up mt-7 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "0.4s" }}>
             <Button href="#services" variant="sky" className="!py-3.5 sm:min-w-52">Explore Our Services</Button>
@@ -96,13 +97,14 @@ const short = {
   "cover-letter-writing": ["Cover Letter", "Tailored to every role you apply for"],
   "linkedin-optimisation": ["LinkedIn", "Boost your professional presence"],
   "portfolio-website": ["Portfolio Website", "Showcase your skills and projects"],
-  "ai-chatbot": ["AI Assistant", "Answers visitor questions for you"],
+  "ai-chatbot-for-business": ["Business AI Chatbot", "24/7 replies with a live admin dashboard"],
+  "ai-chatbot": ["Personal AI Assistant", "Answers visitor questions for you"],
   "academic-cv-writing": ["Academic CV", "For research and lecturing roles"],
 };
 export function ServicesStrip() {
   return (
     <section id="services" aria-label="Our services" className="relative z-10 mx-auto -mt-24 max-w-6xl scroll-mt-24 px-4 sm:px-5 lg:-mt-28">
-      <div className="grid grid-cols-3 gap-1 rounded-3xl border border-line bg-white p-2 shadow-[0_30px_70px_-30px_rgba(10,20,48,0.45)] lg:grid-cols-6 lg:p-3">
+      <div className="grid grid-cols-3 gap-1 rounded-3xl border border-line bg-white p-2 shadow-[0_30px_70px_-30px_rgba(10,20,48,0.45)] lg:grid-cols-7 lg:p-3">
         {services.map((s) => (
           <Link key={s.slug} href={s.path} className="group flex flex-col items-center rounded-2xl px-2 py-4 text-center transition-colors hover:bg-mint sm:px-3 sm:py-5">
             <span className="text-brand"><ServiceIcon slug={s.slug} className="h-8 w-8" /></span>
@@ -153,6 +155,44 @@ export function Showcase() {
             ))}
           </ul>
           <div className="mt-8"><Button href="/prices" variant="sky" className="w-full !py-3.5 sm:w-auto">View packages and prices</Button></div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- business chatbot promo ---------- */
+export function BusinessChatbotPromo() {
+  const points = [
+    ["Replies 24/7", "Answers prices, services and opening hours day and night, in your business voice."],
+    ["Admin dashboard", "Switch services on or off, edit prices and set your timings live. The chatbot follows instantly."],
+    ["Captures leads", "Takes names and phone numbers and hands serious enquiries to your team."],
+  ];
+  return (
+    <section className="mx-auto max-w-6xl px-5 py-16 sm:py-24">
+      <div className="grid items-center gap-10 overflow-hidden rounded-[2rem] bg-ink p-7 text-white sm:p-12 lg:grid-cols-[1.2fr_1fr]">
+        <div>
+          <p className="glass inline-block rounded-full px-4 py-1.5 text-xs font-medium sm:text-sm">New: for real estate, clinics, restaurants and any business</p>
+          <h2 className="mt-4 font-serif text-4xl leading-tight sm:text-5xl">An AI chatbot for your business, working 24/7.</h2>
+          <ul className="mt-6 space-y-4">
+            {points.map(([t, d]) => (
+              <li key={t} className="flex gap-3"><span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-sky text-ink"><Check className="h-4 w-4" /></span><span><span className="font-semibold">{t}.</span> <span className="text-white/75">{d}</span></span></li>
+            ))}
+          </ul>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Button href="/services/ai-chatbot-for-business#demo" variant="sky">Try the live demo</Button>
+            <Button href={wa("Hi, I want an AI chatbot for my business.")} variant="outlineLight">Order on WhatsApp</Button>
+          </div>
+        </div>
+        <div className="rounded-2xl bg-white p-6 text-ink">
+          <p className="text-xs text-ink/55">Complete package</p>
+          <p className="mt-1 font-serif text-6xl leading-none">{gbp(prices.business)}</p>
+          <p className="mt-3 text-sm leading-relaxed text-ink/70">Custom chatbot, admin dashboard and installation on your website.</p>
+          <div className="mt-5 space-y-2.5 border-t border-line pt-5 text-sm">
+            {["Services on or off in one tap", "Live price editing", "Opening hours and timings", "WhatsApp and email hand-off"].map((x) => (
+              <div key={x} className="flex items-center gap-2.5"><Check className="text-brand" />{x}</div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

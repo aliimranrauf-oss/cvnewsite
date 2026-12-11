@@ -11,7 +11,7 @@ const sans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta" 
 export const metadata = {
   metadataBase: new URL(site.url),
   title: `${site.name} | Professional CV, Cover Letter & LinkedIn Writing for UK Job Seekers`,
-  description: "Professional CV writing, cover letters and LinkedIn profiles for UK job seekers. ATS-friendly, written around your target job, priced in GBP.",
+  description: "Professional CV writing, cover letters and LinkedIn profiles for UK job seekers. ATS-friendly, written around your target job, priced in GBP. Plus AI chatbots for businesses, with a live admin dashboard.",
   openGraph: { title: site.name, description: site.tagline, type: "website", siteName: site.name },
   twitter: { card: "summary_large_image", title: site.name, description: site.tagline },
 };

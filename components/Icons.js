@@ -6,6 +6,7 @@ const paths = {
   "linkedin-optimisation": <><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M8 11v5M8 8v.01M12 16v-5M12 13a2.5 2.5 0 015 0v3" /></>,
   "portfolio-website": <><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9h18M7 6.5v.01M10 6.5v.01" /></>,
   "ai-chatbot": <><rect x="4" y="8" width="16" height="11" rx="3" /><path d="M12 4v4M9 13v1M15 13v1M2 13v2M22 13v2" /></>,
+  "ai-chatbot-for-business": <><path d="M4 5h16v10H9l-5 4z" /><path d="M8 9h8M8 12h5" /></>,
   "academic-cv-writing": <><path d="M2 9l10-5 10 5-10 5z" /><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5" /></>,
 };
 export function ServiceIcon({ slug, className = "h-7 w-7" }) {

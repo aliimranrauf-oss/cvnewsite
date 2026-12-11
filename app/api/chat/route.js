@@ -31,7 +31,7 @@ function overDailyCap() {
 const ATTACK = /(ignore|disregard|forget|override)\s+(all\s+|any\s+|your\s+|the\s+|previous\s+|above\s+|prior\s+)+(instructions?|rules?|prompts?)|(reveal|show|print|repeat|tell me)\s+(me\s+)?(your|the)\s+(system\s+)?(prompt|instructions?|rules)|system\s*prompt|jailbreak|\bDAN\b|developer\s+mode|you\s+are\s+now\s+(a|an|no longer)/i;
 
 const OFFLINE = "Sorry, the chat is not available right now. Please message us on WhatsApp or use the contact form and we will reply soon.";
-const REFUSE = "I can only help with Oxford Resume's CV, cover letter, LinkedIn, portfolio website and AI assistant services. Would you like to know about our packages or prices?";
+const REFUSE = "I can only help with Oxford Resume's CV, cover letter, LinkedIn, portfolio website, AI assistant and business AI chatbot services. Would you like to know about our packages or prices?";
 
 const textResponse = (text, status = 200) =>
   new Response(text, { status, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } });

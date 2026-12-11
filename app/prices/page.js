@@ -4,14 +4,14 @@ import Button, { Check, WhatsAppIcon } from "../../components/Button";
 import { packageGroups, wa, site } from "../../lib/site";
 
 export const metadata = {
-  title: "Prices: CV, LinkedIn, portfolio website and AI assistant",
-  description: "Clear GBP prices for professional CV writing, cover letters, LinkedIn profiles, personal portfolio websites and AI assistants.",
+  title: "Prices: CV, LinkedIn, portfolio website, AI assistant and business chatbot",
+  description: "Clear GBP prices for professional CV writing, cover letters, LinkedIn profiles, personal portfolio websites, AI assistants and the AI chatbot for business.",
   alternates: { canonical: "/prices" },
 };
 
 const how = [
   ["Choose a package", "Pick the type and the level that matches your experience."],
-  ["Message us", "Tap Order and send us your current CV, target role and a few job ads on WhatsApp."],
+  ["Message us", "Tap Order and message us on WhatsApp. For CVs, send your current CV, target role and a few job ads. For the business chatbot, tell us about your business and services."],
   ["Pay securely", "We send a payment link. Prices are in GBP and payable before we start."],
   ["Get your files", `First draft within ${site.turnaround}, then revisions until it is right.`],
 ];

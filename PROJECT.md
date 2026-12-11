@@ -1,3 +1,9 @@
+> **Update (Business AI Chatbot + price change):**
+> - New flagship product: **AI Chatbot for Business** (`/services/ai-chatbot-for-business`), £1,599, with a live interactive demo (admin dashboard + chatbot, `components/BusinessDemo.js`). Also on the home page, nav, footer, prices and in the chatbot's knowledge.
+> - **All earlier prices were doubled.** Prices live in `lib/site.js` (`packageGroups` and the `prices` object). FAQs, service pages and the chatbot read from there, so edit prices in one place only.
+> - The site chatbot persona (`lib/chatbot-persona.js`) now serves both job seekers and business owners.
+> - To change the business price: edit `prices.business` in `lib/site.js`.
+
 > **Update (UK pivot):** the site now targets UK job seekers and prices are in GBP. Gulf landing pages were removed. Packages and prices live in `lib/site.js` (`packageGroups`, placeholders, set your own). Service copy is in `lib/content.js`. Blog and reviews read Supabase tables `blogs` and `reviews` (`supabase/blog-reviews.sql`).
 
 # Project: Gulf Career Services Website
