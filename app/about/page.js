@@ -2,12 +2,12 @@ import Link from "next/link";
 import Button from "../../components/Button";
 import SlotImage from "../../components/SlotImage";
 import { Check } from "../../components/Button";
-import { site, wa } from "../../lib/site";
+import { site, wa, gbp, prices } from "../../lib/site";
 import { disclaimers } from "../../lib/legal";
 
 export const metadata = {
   title: "About",
-  description: "Why Oxford Resume is a trusted career builder for the UK and worldwide: ATS-friendly CVs, cover letters, LinkedIn SEO, personal portfolio websites and a 24/7 AI assistant.",
+  description: "About Oxford Resume: two services under one roof. Career services for job seekers (ATS-friendly CVs, cover letters, LinkedIn, portfolio websites) and AI chatbots for businesses that reply to customers 24/7.",
   alternates: { canonical: "/about" },
 };
 
@@ -39,6 +39,15 @@ const liPoints = [
   ["Skills and experience", "Skills ordered to match what recruiters actually search for, and experience that mirrors your CV."],
   ["Consistency", "Recruiters often compare your CV and LinkedIn. We make sure dates, titles and achievements match."],
 ];
+
+
+const bizPoints = [
+  ["Replies 24/7", "Answers customer questions about prices, services and opening hours at any hour, including when your team is closed."],
+  ["Speaks as your business", "Set up with its own name and tone, using only information you approve."],
+  ["Admin dashboard", "Switch services on or off, edit prices live and set your timings. The chatbot uses every change straight away."],
+  ["Captures leads", "Collects names and phone numbers and hands serious enquiries to your team by WhatsApp or email."],
+];
+const bizWho = ["Real estate agencies", "Clinics and dental practices", "Restaurants and cafés", "Salons and spas", "Hotels and guesthouses", "Gyms and studios", "Schools and training centres", "Shops and online stores"];
 
 // Image slot: fixed 4:3 box so the layout never jumps. Drop your file into /public/images/ with the name below.
 // Recommended size 1200 x 900 px (4:3), .webp or .jpg, under 200 KB.
@@ -89,9 +98,30 @@ export default function Page() {
     <main className="mx-auto w-full max-w-5xl overflow-x-hidden px-5 py-12 sm:py-16 lg:py-20">
       {/* Intro */}
       <header className="max-w-3xl">
-        <h1 className="text-balance font-serif text-4xl leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">We help job seekers get shortlisted.</h1>
-        <p className="mt-6 text-base leading-relaxed text-ink/75 sm:text-lg">{site.name} writes professional CVs, cover letters and LinkedIn profiles, and builds personal portfolio websites and AI assistants, for job seekers in the UK and around the world, from graduates to senior leaders.</p>
+        <h1 className="text-balance font-serif text-4xl leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">Career services for people. AI chatbots for business.</h1>
+        <p className="mt-6 text-base leading-relaxed text-ink/75 sm:text-lg">{site.name} does two separate things. We help job seekers get shortlisted with professional CVs, cover letters, LinkedIn profiles and portfolio websites. And we build AI chatbots for businesses that answer customers 24/7, with an admin dashboard you control.</p>
       </header>
+
+      {/* Two separate services */}
+      <div className="mt-10 grid gap-4 sm:grid-cols-2 sm:gap-5">
+        <a href="#career" className="group rounded-3xl border border-line bg-white p-6 transition-shadow hover:shadow-xl sm:p-7">
+          <p className="text-sm font-semibold uppercase tracking-wider text-brand">Service 1</p>
+          <h2 className="mt-2 font-serif text-2xl sm:text-3xl">Career services</h2>
+          <p className="mt-2 text-sm leading-relaxed text-ink/70">CVs, cover letters, LinkedIn profiles, biographies and portfolio websites for job seekers and professionals.</p>
+          <span className="mt-5 inline-block text-sm font-semibold text-brand group-hover:underline">Read more →</span>
+        </a>
+        <a href="#business-chatbot" className="group rounded-3xl bg-ink p-6 text-white transition-shadow hover:shadow-xl sm:p-7">
+          <p className="text-sm font-semibold uppercase tracking-wider text-sky">Service 2</p>
+          <h2 className="mt-2 font-serif text-2xl sm:text-3xl">AI chatbots for business</h2>
+          <p className="mt-2 text-sm leading-relaxed text-white/75">A 24/7 customer chatbot with a live admin dashboard, for real estate, clinics, restaurants and any business.</p>
+          <span className="mt-5 inline-block text-sm font-semibold text-sky group-hover:underline">Read more →</span>
+        </a>
+      </div>
+
+      <div id="career" className="mt-14 scroll-mt-24 sm:mt-20">
+        <p className="text-sm font-semibold uppercase tracking-wider text-brand">Service 1</p>
+        <p className="mt-1 font-serif text-3xl sm:text-4xl">Career services</p>
+      </div>
 
       {/* Why us */}
       <Section id="why" eyebrow="Why Oxford Resume" title="A career builder made for the UK and global job seekers">
@@ -156,7 +186,7 @@ export default function Page() {
       </Section>
 
       {/* AI assistant */}
-      <Section id="ai-assistant" eyebrow="Personal AI assistant" title="Why an AI assistant matters, and how a chatbot works for you 24/7" image={{ src: "/images/about-ai-assistant.webp", alt: "Personal AI assistant chat window on a website" }}>
+      <Section id="ai-assistant" eyebrow="Add-on for portfolio websites: personal AI assistant" title="A personal AI assistant for your portfolio website" image={{ src: "/images/about-ai-assistant.webp", alt: "Personal AI assistant chat window on a website" }}>
         <p>Opportunities do not arrive only during office hours. A recruiter in another time zone, a client browsing late at night, or a hiring manager checking your site on a weekend may all have questions. If no one answers, they usually move on.</p>
         <p>A personal AI assistant on your website answers for you at any time of day. It is trained on the information you give us, such as your experience, services, availability and frequently asked questions, so visitors get quick, relevant replies instead of waiting for an email.</p>
         <ul className="space-y-3">
@@ -166,8 +196,42 @@ export default function Page() {
           <li className="flex items-start gap-3"><Check className="mt-1 h-5 w-5 text-brand" /><span><strong className="text-ink">Makes you stand out.</strong> Few candidates have one, which shows you are modern and confident with technology.</span></li>
         </ul>
         <p>An AI assistant gives helpful general answers based on what you provide. It does not replace you, and it is not a person, so important decisions still happen in a real conversation with you.</p>
-        <ReadMore href="/services/ai-chatbot">See our AI assistant service</ReadMore>
+        <ReadMore href="/services/ai-chatbot">See our personal AI assistant</ReadMore>
       </Section>
+
+      {/* ============ SERVICE 2: BUSINESS CHATBOT (separate from career services) ============ */}
+      <section id="business-chatbot" className="mt-16 scroll-mt-24 overflow-hidden rounded-[2rem] bg-ink p-6 text-white sm:mt-24 sm:p-10 lg:p-12">
+        <p className="text-sm font-semibold uppercase tracking-wider text-sky">Service 2</p>
+        <h2 className="mt-2 max-w-3xl text-balance font-serif text-3xl leading-tight sm:text-5xl">AI chatbots for businesses, working 24/7</h2>
+        <p className="mt-5 max-w-3xl text-base leading-relaxed text-white/80 sm:text-lg">This is a separate service from our CV and career work. We build a custom AI chatbot for your business website that answers customers any time of day, in your business voice, and gives you an admin dashboard to run it yourself. It is not only for portfolios: it is made for businesses with customers asking questions every day.</p>
+
+        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          {bizPoints.map(([t, d]) => (
+            <div key={t} className="rounded-2xl bg-white/10 p-5">
+              <h3 className="font-semibold">{t}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-white/75">{d}</p>
+            </div>
+          ))}
+        </div>
+
+        <h3 className="mt-10 text-lg font-semibold">Who it is for</h3>
+        <ul className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+          {bizWho.map((w) => <li key={w} className="flex items-center gap-2 rounded-xl border border-white/20 px-3 py-2.5 text-sm"><Check className="h-4 w-4 text-sky" />{w}</li>)}
+        </ul>
+
+        <div className="mt-10 flex flex-col gap-5 rounded-2xl bg-white p-6 text-ink sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-xs text-ink/55">AI Chatbot for Business</p>
+            <p className="font-serif text-5xl leading-none">{gbp(prices.business)}</p>
+            <p className="mt-2 text-sm text-ink/70">Custom chatbot, admin dashboard and installation on your website.</p>
+          </div>
+          <div className="flex flex-col gap-3 sm:min-w-56">
+            <Button href="/services/ai-chatbot-for-business#demo">Try the live demo</Button>
+            <Button href={wa("Hi, I want an AI chatbot for my business.")} variant="outline">Order on WhatsApp</Button>
+          </div>
+        </div>
+        <p className="mt-5 text-sm text-white/70">Our chatbots are AI assistants, not people. They answer from the information you approve and pass anything else to your team. <Link href="/services/ai-chatbot-for-business" className="font-semibold text-sky underline">Full details</Link></p>
+      </section>
 
       {/* How we work */}
       <section className="mt-14 sm:mt-20">
@@ -191,8 +255,18 @@ export default function Page() {
       )}
 
       <section className="mt-14 sm:mt-20">
-        <h2 className="font-serif text-3xl sm:text-4xl">What we offer, and what is coming</h2>
-        <p className="mt-4 max-w-3xl leading-relaxed text-ink/75">Today we write ATS-friendly CVs and cover letters, optimise LinkedIn profiles and build personal portfolio websites. We also build personal AI assistants for websites and AI chatbots for businesses that reply to customers 24/7 with an admin dashboard, and more career services are coming soon. We work with clients around the world. See our <Link href="/prices" className="font-semibold text-brand hover:underline">prices</Link> for packages in GBP.</p>
+        <h2 className="font-serif text-3xl sm:text-4xl">What we offer</h2>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 sm:gap-5">
+          <div className="rounded-3xl border border-line bg-white p-6">
+            <h3 className="font-semibold">Career services</h3>
+            <p className="mt-2 text-sm leading-relaxed text-ink/70">ATS-friendly CVs, cover letters, LinkedIn profiles, biographies, academic CVs and personal portfolio websites, with an optional personal AI assistant. More career services are coming soon.</p>
+          </div>
+          <div className="rounded-3xl bg-ink p-6 text-white">
+            <h3 className="font-semibold">AI chatbots for business</h3>
+            <p className="mt-2 text-sm leading-relaxed text-white/75">A 24/7 customer chatbot with an admin dashboard to switch services on or off, edit prices and set opening hours.</p>
+          </div>
+        </div>
+        <p className="mt-5 max-w-3xl leading-relaxed text-ink/75">We work with clients around the world. See our <Link href="/prices" className="font-semibold text-brand hover:underline">prices</Link> for packages in GBP.</p>
       </section>
 
       {/* Disclaimers */}
@@ -207,6 +281,7 @@ export default function Page() {
 
       <div className="mt-14 flex flex-col gap-3 sm:mt-16 sm:flex-row sm:flex-wrap">
         <Button href="/ats-checker">Check your CV free</Button>
+        <Button href="/services/ai-chatbot-for-business" variant="outline">See the business chatbot</Button>
         <Button href={wa("Hi, I have a question.")} variant="outline">Message us on WhatsApp</Button>
       </div>
     </main>
