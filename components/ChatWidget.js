@@ -6,7 +6,7 @@ import { WhatsAppIcon } from "./Button";
 
 const STORE = "oxr-chat-v1";
 const MAX_LEN = 800;
-const CHIPS = ["How much is a CV?", "AI chatbot for my business", "Portfolio website", "How does ordering work?"];
+const CHIPS = ["How much is a CV?", "AI call agent for my business", "AI chatbot for my business", "How does ordering work?"];
 const TAGS = /\[\[(LEAD|WHATSAPP|EMAIL|FORM)\]\]/g;
 
 // Strip action tags from text and report which ones were present.
@@ -233,7 +233,7 @@ export default function ChatWidget() {
           {/* Messages */}
           <div className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-4" aria-live="polite">
             <div className="max-w-[88%] rounded-2xl rounded-tl-md bg-white px-4 py-3 text-sm leading-relaxed text-ink shadow-sm ring-1 ring-line">
-              Hi, I&apos;m the {site.name} AI assistant. I can help with our CV, cover letter, LinkedIn and portfolio website services, AI chatbots for businesses, prices and how ordering works. What would you like to know?
+              Hi, I&apos;m the {site.name} AI assistant. I can help with our CV, cover letter, LinkedIn and portfolio website services, an AI call agent and AI chatbots for businesses, prices and how ordering works. What would you like to know?
             </div>
             {msgs.length === 0 && (
               <div className="flex flex-wrap gap-2 pt-1">

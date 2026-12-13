@@ -2,7 +2,8 @@ import Link from "next/link";
 import Button, { Check } from "./Button";
 import { ServiceIcon, Shield, User, Flag, Team } from "./Icons";
 import { services } from "../lib/content";
-import { prices, gbp, wa } from "../lib/site";
+import { gbp, wa } from "../lib/site";
+import { ukFrom } from "../lib/voice";
 import SlotImage from "./SlotImage";
 import HeroHeadline from "./HeroHeadline";
 
@@ -97,6 +98,7 @@ const short = {
   "cover-letter-writing": ["Cover Letter", "Tailored to every role you apply for"],
   "linkedin-optimisation": ["LinkedIn", "Boost your professional presence"],
   "portfolio-website": ["Portfolio Website", "Showcase your skills and projects"],
+  "ai-call-agent": ["AI Call Agent", "Answers your phone 24/7"],
   "ai-chatbot-for-business": ["Business AI Chatbot", "24/7 replies with a live admin dashboard"],
   "ai-chatbot": ["Personal AI Assistant", "Answers visitor questions for you"],
   "academic-cv-writing": ["Academic CV", "For research and lecturing roles"],
@@ -104,7 +106,7 @@ const short = {
 export function ServicesStrip() {
   return (
     <section id="services" aria-label="Our services" className="relative z-10 mx-auto -mt-24 max-w-6xl scroll-mt-24 px-4 sm:px-5 lg:-mt-28">
-      <div className="grid grid-cols-3 gap-1 rounded-3xl border border-line bg-white p-2 shadow-[0_30px_70px_-30px_rgba(10,20,48,0.45)] lg:grid-cols-7 lg:p-3">
+      <div className="grid grid-cols-3 gap-1 rounded-3xl border border-line bg-white p-2 shadow-[0_30px_70px_-30px_rgba(10,20,48,0.45)] lg:grid-cols-8 lg:p-3">
         {services.map((s) => (
           <Link key={s.slug} href={s.path} className="group flex flex-col items-center rounded-2xl px-2 py-4 text-center transition-colors hover:bg-mint sm:px-3 sm:py-5">
             <span className="text-brand"><ServiceIcon slug={s.slug} className="h-8 w-8" /></span>
@@ -172,7 +174,7 @@ export function BusinessChatbotPromo() {
     <section className="mx-auto max-w-6xl px-5 py-16 sm:py-24">
       <div className="grid items-center gap-10 overflow-hidden rounded-[2rem] bg-ink p-7 text-white sm:p-12 lg:grid-cols-[1.2fr_1fr]">
         <div>
-          <p className="glass inline-block rounded-full px-4 py-1.5 text-xs font-medium sm:text-sm">New: for real estate, clinics, restaurants and any business</p>
+          <p className="glass inline-block rounded-full px-4 py-1.5 text-xs font-medium sm:text-sm">For real estate, clinics, restaurants and any business</p>
           <h2 className="mt-4 font-serif text-4xl leading-tight sm:text-5xl">An AI chatbot for your business, working 24/7.</h2>
           <ul className="mt-6 space-y-4">
             {points.map(([t, d]) => (
@@ -185,12 +187,52 @@ export function BusinessChatbotPromo() {
           </div>
         </div>
         <div className="rounded-2xl bg-white p-6 text-ink">
-          <p className="text-xs text-ink/55">Complete package</p>
-          <p className="mt-1 font-serif text-6xl leading-none">{gbp(prices.business)}</p>
-          <p className="mt-3 text-sm leading-relaxed text-ink/70">Custom chatbot, admin dashboard and installation on your website.</p>
+          <p className="text-xs text-ink/55">Monthly plan, from</p>
+          <p className="mt-1 font-serif text-6xl leading-none">{gbp(ukFrom.chatMonthly)}<span className="text-xl text-ink/60"> /month</span></p>
+          <p className="mt-3 text-sm leading-relaxed text-ink/70">Plus a one-time setup from {gbp(ukFrom.chatSetup)}. Custom chatbot, admin dashboard and installation on your website.</p>
           <div className="mt-5 space-y-2.5 border-t border-line pt-5 text-sm">
             {["Services on or off in one tap", "Live price editing", "Opening hours and timings", "WhatsApp and email hand-off"].map((x) => (
               <div key={x} className="flex items-center gap-2.5"><Check className="text-brand" />{x}</div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- AI call agent promo ---------- */
+export function VoiceAgentPromo() {
+  const points = [
+    ["Answers every call, 24/7", "No missed calls while you are busy, closed or on another line."],
+    ["English and Arabic", "Speaks the caller's language, in your business voice. Other languages on request."],
+    ["We edit it for you", "Change prices, hours or rules by call, WhatsApp or form. We update the persona."],
+  ];
+  const niches = [["Real estate", "/ai-receptionist-real-estate"], ["Clinics and dentists", "/ai-receptionist-clinics-dentists"], ["Home services", "/ai-receptionist-home-services"], ["Salons and restaurants", "/ai-receptionist-salons-restaurants"]];
+  return (
+    <section className="mx-auto max-w-6xl px-5 pt-16 sm:pt-24">
+      <div className="grid items-center gap-10 overflow-hidden rounded-[2rem] border border-line bg-white p-7 sm:p-12 lg:grid-cols-[1.2fr_1fr]">
+        <div>
+          <p className="inline-block rounded-full bg-mint px-4 py-1.5 text-xs font-semibold text-brand sm:text-sm">New: AI call agent and voice receptionist</p>
+          <h2 className="mt-4 font-serif text-4xl leading-tight sm:text-5xl">An AI receptionist that answers your phone.</h2>
+          <ul className="mt-6 space-y-4">
+            {points.map(([t, d]) => (
+              <li key={t} className="flex gap-3"><span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand text-white"><Check className="h-4 w-4" /></span><span><span className="font-semibold">{t}.</span> <span className="text-ink/70">{d}</span></span></li>
+            ))}
+          </ul>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Button href="/services/ai-call-agent#demo">Try the call demo</Button>
+            <Button href="/services/ai-call-agent#pricing" variant="outline">See plans and prices</Button>
+          </div>
+          <p className="mt-6 text-sm text-ink/60">Built for: {niches.map(([l, h], i) => <span key={h}>{i > 0 && " · "}<Link href={h} className="font-semibold text-brand hover:underline">{l}</Link></span>)}</p>
+        </div>
+        <div className="rounded-2xl bg-ink p-6 text-white">
+          <p className="text-xs text-white/60">Monthly plan, from</p>
+          <p className="mt-1 font-serif text-6xl leading-none">{gbp(ukFrom.voiceMonthly)}<span className="text-xl text-white/60"> /month</span></p>
+          <p className="mt-3 text-sm leading-relaxed text-white/70">Plus a one-time setup from {gbp(ukFrom.voiceSetup)}. Fixed prices for the UK, USA, Australia, UAE and KSA.</p>
+          <div className="mt-5 space-y-2.5 border-t border-white/15 pt-5 text-sm">
+            {["Inbound calls, 24/7", "Call minutes included", "Lead details sent to you instantly", "30 days notice, no long contract"].map((x) => (
+              <div key={x} className="flex items-center gap-2.5"><Check className="text-sky" />{x}</div>
             ))}
           </div>
         </div>

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import Button, { Check, WhatsAppIcon } from "../../../components/Button";
 import BusinessDemo from "../../../components/BusinessDemo";
+import RegionPricing from "../../../components/RegionPricing";
+import { chatbotPlan, ukFrom } from "../../../lib/voice";
 import { JsonLd, pageMeta } from "../../../components/ContentPage";
 import { services } from "../../../lib/content";
 import { site, wa, gbp, prices } from "../../../lib/site";
@@ -19,7 +21,7 @@ const steps = [
 export default function Page() {
   const url = `${site.url}${p.path}`;
   const ld = [
-    { "@context": "https://schema.org", "@type": "Service", name: p.h1, description: p.metaDesc, url, provider: { "@type": "Organization", name: site.name, url: site.url }, offers: { "@type": "Offer", price: String(prices.business), priceCurrency: "GBP" } },
+    { "@context": "https://schema.org", "@type": "Service", name: p.h1, description: p.metaDesc, url, provider: { "@type": "Organization", name: site.name, url: site.url }, offers: { "@type": "Offer", price: String(ukFrom.chatMonthly), priceCurrency: "GBP", description: `Monthly plan. One-time setup from £${ukFrom.chatSetup}.` } },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: p.faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
   ];
   return (
@@ -36,7 +38,7 @@ export default function Page() {
             <Button href="#demo" variant="sky" className="!py-3.5">Try the live demo</Button>
             <Button href={wa(p.cta.msg)} variant="outlineLight" className="!py-3.5"><WhatsAppIcon /> {p.cta.label}</Button>
           </div>
-          <p className="mt-6 text-sm text-white/70">Complete package <span className="font-semibold text-white">{gbp(prices.business)}</span>: chatbot, admin dashboard and installation.</p>
+          <p className="mt-6 text-sm text-white/70">From <span className="font-semibold text-white">{gbp(ukFrom.chatSetup)}</span> setup and <span className="font-semibold text-white">{gbp(ukFrom.chatMonthly)}</span> a month in the UK. Fixed prices for USA, Australia, UAE and KSA below.</p>
         </div>
       </section>
 
@@ -78,20 +80,13 @@ export default function Page() {
       </section>
 
       {/* Price + included */}
-      <section className="mx-auto max-w-6xl px-5 py-14 sm:py-20">
-        <div className="grid gap-8 overflow-hidden rounded-[2rem] bg-ink p-7 text-white sm:p-12 lg:grid-cols-[1fr_1.1fr]">
-          <div>
-            <p className="text-sm font-semibold text-sky">AI Chatbot for Business</p>
-            <p className="mt-3 font-serif text-6xl leading-none">{gbp(prices.business)}</p>
-            <p className="mt-4 max-w-sm leading-relaxed text-white/70">One price for the custom chatbot, the admin dashboard and installation on your website. Paid before work starts, by payment link.</p>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <Button href={wa(`Hi, I'd like the AI Chatbot for Business package (${gbp(prices.business)}).`)} variant="sky"><WhatsAppIcon /> Order on WhatsApp</Button>
-              <Button href="/contact" variant="outlineLight">Use the order form</Button>
-            </div>
-          </div>
-          <ul className="space-y-3 text-[15px]">
-            {p.included.map((i) => <li key={i} className="flex gap-3"><span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-sky text-ink"><Check className="h-4 w-4" /></span>{i}</li>)}
-          </ul>
+      <section id="pricing" className="scroll-mt-20 mx-auto max-w-6xl px-5 py-14 sm:py-20">
+        <h2 className="font-serif text-3xl sm:text-4xl">Setup fee plus a simple monthly plan</h2>
+        <p className="mt-3 max-w-2xl text-lg leading-relaxed text-ink/70">We build and style your chatbot once, then keep it running and up to date every month. Up to {chatbotPlan.chats.toLocaleString("en-GB")} chats a month are included, and you can ask us to change its persona by call, WhatsApp or form.</p>
+        <div className="mt-8"><RegionPricing kind="chatbot" /></div>
+        <div className="mt-10 flex flex-wrap gap-3">
+          <Button href="/contact" variant="outline">Use the order form</Button>
+          <Button href="/services/ai-call-agent" variant="outline">Add an AI call agent</Button>
         </div>
       </section>
 

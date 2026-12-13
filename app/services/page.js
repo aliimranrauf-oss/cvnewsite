@@ -5,7 +5,7 @@ import { services } from "../../lib/content";
 
 export const metadata = {
   title: "CV, Cover Letter, LinkedIn and Portfolio Services",
-  description: "Professional CV writing, LinkedIn profile writing, cover letters, academic CVs, portfolio websites and personal AI assistants for UK job seekers. See what each service includes.",
+  description: "CV writing, LinkedIn, cover letters, portfolio websites and personal AI assistants for UK job seekers, plus an AI call agent and website chatbot for businesses in the UK, USA, Australia, UAE and KSA.",
   alternates: { canonical: "/services" },
 };
 

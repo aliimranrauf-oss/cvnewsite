@@ -7,14 +7,14 @@ import MobileNav from "./MobileNav";
 const nav = [
   ["Services", "/services"],
   ["Pricing", "/prices"],
+  ["AI Call Agent", "/services/ai-call-agent"],
   ["Business Chatbot", "/services/ai-chatbot-for-business"],
-  ["Portfolio", "/services/portfolio-website"],
   ["ATS Checker", "/ats-checker"],
   ["Reviews", "/reviews"],
   ["About", "/about"],
   ["Contact", "/contact"],
 ];
-const drawer = [...nav.slice(0, 6), ["Blog", "/blog"], ...nav.slice(6)];
+const drawer = [...nav.slice(0, 4), ["Portfolio", "/services/portfolio-website"], ...nav.slice(4, 6), ["Blog", "/blog"], ...nav.slice(6)];
 
 export function Header() {
   return (
@@ -57,6 +57,7 @@ export function Footer() {
             <li><Link href="/services/linkedin-optimisation" className="hover:text-white">LinkedIn profile writing</Link></li>
             <li><Link href="/services/academic-cv-writing" className="hover:text-white">Academic CV writing</Link></li>
             <li><Link href="/services/portfolio-website" className="hover:text-white">Portfolio website</Link></li>
+            <li><Link href="/services/ai-call-agent" className="hover:text-white">AI call agent</Link></li>
             <li><Link href="/services/ai-chatbot-for-business" className="hover:text-white">AI chatbot for business</Link></li>
             <li><Link href="/services/ai-chatbot" className="hover:text-white">Personal AI assistant</Link></li>
             <li><Link href="/prices" className="hover:text-white">Prices</Link></li>
@@ -67,6 +68,10 @@ export function Footer() {
           <ul className={col}>
             <li><Link href="/blog" className="hover:text-white">Blog</Link></li>
             <li><Link href="/ats-checker" className="hover:text-white">Free ATS checker</Link></li>
+            <li><Link href="/ai-receptionist-real-estate" className="hover:text-white">AI receptionist: real estate</Link></li>
+            <li><Link href="/ai-receptionist-clinics-dentists" className="hover:text-white">AI receptionist: clinics</Link></li>
+            <li><Link href="/ai-receptionist-home-services" className="hover:text-white">AI receptionist: home services</Link></li>
+            <li><Link href="/ai-receptionist-salons-restaurants" className="hover:text-white">AI receptionist: salons and restaurants</Link></li>
           </ul>
         </div>
         <div>
