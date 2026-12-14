@@ -8,7 +8,7 @@ import { disclaimers } from "../../lib/legal";
 
 export const metadata = {
   title: "About",
-  description: "About Oxford Resume: career services for job seekers (ATS-friendly CVs, cover letters, LinkedIn, portfolio websites) and AI services for businesses: an AI call agent and voice receptionist and a 24/7 website chatbot, for the UK, USA, Australia, UAE and KSA.",
+  description: "About Oxford Resume: career services for job seekers (ATS-friendly CVs, cover letters, LinkedIn, portfolio websites) and AI services for businesses: an AI receptionist and a 24/7 website chatbot, for the UK, USA, Australia, UAE and KSA.",
   alternates: { canonical: "/about" },
 };
 
@@ -43,7 +43,7 @@ const liPoints = [
 
 
 const bizPoints = [
-  ["AI call agent", "Answers your inbound calls 24/7 in English or Arabic, takes the caller's details and sends you the lead. Setup fee plus a monthly plan."],
+  ["AI receptionist", "Talks to your website visitors 24/7 in English or Arabic, takes their details and sends you the lead. Setup fee plus a monthly plan."],
   ["Persona edited by us", "Tell us a new price, hours or rule by call, WhatsApp or form and we update the persona for you."],
   ["Replies 24/7", "Answers customer questions about prices, services and opening hours at any hour, including when your team is closed."],
   ["Speaks as your business", "Set up with its own name and tone, using only information you approve."],
@@ -101,8 +101,8 @@ export default function Page() {
     <main className="mx-auto w-full max-w-5xl overflow-x-hidden px-5 py-12 sm:py-16 lg:py-20">
       {/* Intro */}
       <header className="max-w-3xl">
-        <h1 className="text-balance font-serif text-4xl leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">Career services for people. AI call agents and chatbots for business.</h1>
-        <p className="mt-6 text-base leading-relaxed text-ink/75 sm:text-lg">{site.name} does two separate things. We help job seekers get shortlisted with professional CVs, cover letters, LinkedIn profiles and portfolio websites. And we build AI for businesses: an AI call agent that answers your phone and a chatbot that answers your website visitors, both 24/7 and in your business voice. We write and edit the persona for you, so you never touch the technical side.</p>
+        <h1 className="text-balance font-serif text-4xl leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">Career services for people. AI receptionists and chatbots for business.</h1>
+        <p className="mt-6 text-base leading-relaxed text-ink/75 sm:text-lg">{site.name} does two separate things. We help job seekers get shortlisted with professional CVs, cover letters, LinkedIn profiles and portfolio websites. And we build AI for businesses: an AI receptionist that answers your phone and a chatbot that answers your website visitors, both 24/7 and in your business voice. We write and edit the persona for you, so you never touch the technical side.</p>
       </header>
 
       {/* Two separate services */}
@@ -115,8 +115,8 @@ export default function Page() {
         </a>
         <a href="#business-chatbot" className="group rounded-3xl bg-ink p-6 text-white transition-shadow hover:shadow-xl sm:p-7">
           <p className="text-sm font-semibold uppercase tracking-wider text-sky">Service 2</p>
-          <h2 className="mt-2 font-serif text-2xl sm:text-3xl">AI call agents and chatbots for business</h2>
-          <p className="mt-2 text-sm leading-relaxed text-white/75">An AI call agent and voice receptionist plus a 24/7 website chatbot, for real estate, clinics, home services, salons, restaurants and any business.</p>
+          <h2 className="mt-2 font-serif text-2xl sm:text-3xl">AI receptionists and chatbots for business</h2>
+          <p className="mt-2 text-sm leading-relaxed text-white/75">An AI receptionist plus a 24/7 website chatbot, for real estate, clinics, home services, salons, restaurants and any business.</p>
           <span className="mt-5 inline-block text-sm font-semibold text-sky group-hover:underline">Read more →</span>
         </a>
       </div>
@@ -205,7 +205,7 @@ export default function Page() {
       {/* ============ SERVICE 2: BUSINESS CHATBOT (separate from career services) ============ */}
       <section id="business-chatbot" className="mt-16 scroll-mt-24 overflow-hidden rounded-[2rem] bg-ink p-6 text-white sm:mt-24 sm:p-10 lg:p-12">
         <p className="text-sm font-semibold uppercase tracking-wider text-sky">Service 2</p>
-        <h2 className="mt-2 max-w-3xl text-balance font-serif text-3xl leading-tight sm:text-5xl">AI call agents and chatbots for businesses, working 24/7</h2>
+        <h2 className="mt-2 max-w-3xl text-balance font-serif text-3xl leading-tight sm:text-5xl">AI receptionists and chatbots for businesses, working 24/7</h2>
         <p className="mt-5 max-w-3xl text-base leading-relaxed text-white/80 sm:text-lg">This is a separate service from our CV and career work. We build a custom AI chatbot for your business website that answers customers any time of day, in your business voice, and gives you an admin dashboard to run it yourself. It is not only for portfolios: it is made for businesses with customers asking questions every day.</p>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -226,15 +226,15 @@ export default function Page() {
           <div>
             <p className="text-xs text-ink/55">Monthly plans plus a one-time setup</p>
             <p className="font-serif text-4xl leading-none sm:text-5xl">From {gbp(ukFrom.voiceMonthly)}<span className="text-xl text-ink/60"> /month</span></p>
-            <p className="mt-2 text-sm text-ink/70">AI call agent from {gbp(ukFrom.voiceMonthly)} a month and {gbp(ukFrom.voiceSetup)} setup. Business chatbot from {gbp(ukFrom.chatMonthly)} a month and {gbp(ukFrom.chatSetup)} setup. Fixed prices for USA, Australia, UAE and KSA on the pricing page.</p>
+            <p className="mt-2 text-sm text-ink/70">AI receptionist from {gbp(ukFrom.voiceMonthly)} a month and {gbp(ukFrom.voiceSetup)} setup. Business chatbot from {gbp(ukFrom.chatMonthly)} a month and {gbp(ukFrom.chatSetup)} setup. Fixed prices for USA, Australia, UAE and KSA on the pricing page.</p>
           </div>
           <div className="flex flex-col gap-3 sm:min-w-56">
-            <Button href="/services/ai-call-agent#demo">Try the call demo</Button>
+            <Button href="/services/ai-receptionist#demo">Try the voice demo</Button>
             <Button href="/services/ai-chatbot-for-business#demo" variant="outline">Try the chatbot demo</Button>
-            <Button href={wa("Hi, I want an AI call agent or chatbot for my business.")} variant="outline">Order on WhatsApp</Button>
+            <Button href={wa("Hi, I want an AI receptionist or chatbot for my business.")} variant="outline">Order on WhatsApp</Button>
           </div>
         </div>
-        <p className="mt-5 text-sm text-white/70">Our call agents and chatbots are AI, not people. They answer from the information you approve and pass anything else to your team. The call agent handles inbound calls only, speaks English and Arabic, and you change what it says by call, WhatsApp or form. <Link href="/services/ai-chatbot-for-business" className="font-semibold text-sky underline">Full details</Link></p>
+        <p className="mt-5 text-sm text-white/70">Our AI receptionists and chatbots are AI, not people. They answer from the information you approve and pass anything else to your team. The AI receptionist talks to visitors on your website, speaks English and Arabic, and you change what it says by call, WhatsApp or form. <Link href="/services/ai-chatbot-for-business" className="font-semibold text-sky underline">Full details</Link></p>
       </section>
 
       {/* How we work */}
@@ -266,8 +266,8 @@ export default function Page() {
             <p className="mt-2 text-sm leading-relaxed text-ink/70">ATS-friendly CVs, cover letters, LinkedIn profiles, biographies, academic CVs and personal portfolio websites, with an optional personal AI assistant. More career services are coming soon.</p>
           </div>
           <div className="rounded-3xl bg-ink p-6 text-white">
-            <h3 className="font-semibold">AI call agent and chatbots for business</h3>
-            <p className="mt-2 text-sm leading-relaxed text-white/75">An AI call agent that answers your phone 24/7 in English and Arabic, and a website chatbot with an admin dashboard. Setup fee plus a monthly plan.</p>
+            <h3 className="font-semibold">AI receptionist and chatbots for business</h3>
+            <p className="mt-2 text-sm leading-relaxed text-white/75">An AI receptionist that talks to your website visitors 24/7 in English and Arabic, and a website chatbot with an admin dashboard. Setup fee plus a monthly plan.</p>
           </div>
         </div>
         <p className="mt-5 max-w-3xl leading-relaxed text-ink/75">We work with clients around the world. See our <Link href="/prices" className="font-semibold text-brand hover:underline">prices</Link> for packages in GBP.</p>

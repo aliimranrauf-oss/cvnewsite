@@ -4,8 +4,8 @@ import useRegion from "./useRegion";
 import { REGIONS, money } from "../lib/voice";
 
 /* ------------------------------------------------------------------
-   Simulated call demo. Runs fully in the browser (no real call, no cost).
-   It shows how an AI call agent answers in English or Arabic, and how a
+   Simulated voice demo. Runs fully in the browser (no real conversation, no cost).
+   It shows how an AI receptionist answers in English or Arabic, and how a
    persona edit (name, a price, closing time) changes the next answer.
    The real agent uses AI voice and understands natural speech.
 ------------------------------------------------------------------- */
@@ -46,7 +46,7 @@ const BIZ = {
         a: (c) => `We are open ${fmt(c.openH)} to ${fmt(c.closeH)}.${c.status.en}`,
         r: (c) => `نعمل من ${fmtAr(c.openH)} إلى ${fmtAr(c.closeH)}.${c.status.ar}` },
       { en: "I have severe chest pain", ar: "أشعر بألم شديد في الصدر",
-        a: () => "That sounds serious. I can't give medical advice. Please call your local emergency number right now.",
+        a: () => "That sounds serious. I can't give medical advice. Please contact your local emergency services right now.",
         r: () => "يبدو هذا خطيراً. لا أستطيع تقديم نصائح طبية. يرجى الاتصال برقم الطوارئ المحلي فوراً." },
       { en: "Do you accept my insurance?", ar: "هل تقبلون التأمين الخاص بي؟",
         a: () => "I don't have that information. May I take your details so the team can answer you?",
@@ -58,7 +58,7 @@ const BIZ = {
     item: "Call-out fee", itemAr: "رسوم الزيارة", price: 60, open: 8, close: 18,
     qs: [
       { en: "My boiler stopped, can someone come today?", ar: "توقف السخان، هل يمكن لأحد الحضور اليوم؟", lead: true,
-        a: () => "I'm sorry to hear that. I'm the AI assistant. I'll take your name, address and number and flag this as urgent so the team can call you back as soon as possible.",
+        a: () => "I'm sorry to hear that. I'm the AI receptionist. I'll take your name, address and number and flag this as urgent so the team can contact you as soon as possible.",
         r: () => "يؤسفني سماع ذلك. أنا المساعد الذكي. سأسجّل اسمك وعنوانك ورقمك وأضع علامة عاجل ليتصل بك الفريق في أقرب وقت." },
       { en: "How much is the call-out fee?", ar: "كم رسوم الزيارة؟",
         a: (c) => `The call-out fee is ${c.p(c.price)}. The team gives a quote after seeing the job.`,
@@ -85,15 +85,15 @@ const BIZ = {
         a: () => "Walk-ins are welcome when there is space, but booking is best. Shall I take a booking request?",
         r: () => "نرحّب بالزبائن بدون حجز عند توفر مكان، لكن الحجز المسبق أفضل. هل أسجّل طلب حجز؟" },
       { en: "Can I pay a deposit by card here?", ar: "هل يمكنني دفع عربون بالبطاقة هنا؟",
-        a: () => "I can't take card details on the phone. The team will send you a secure payment link.",
+        a: () => "I can't take card details in this conversation. The team will send you a secure payment link.",
         r: () => "لا أستطيع أخذ بيانات البطاقة عبر الهاتف. سيرسل لك الفريق رابط دفع آمن." },
     ],
   },
 };
 
 const GREET = {
-  en: (b, a) => `Hello, thanks for calling ${b}. I'm ${a}, the AI assistant. How can I help?`,
-  ar: (b, a) => `مرحباً، شكراً لاتصالك بـ ${b}. أنا ${a}، المساعد الذكي. كيف يمكنني مساعدتك؟`,
+  en: (b, a) => `Hello, welcome to ${b}. I'm ${a}, the AI receptionist. How can I help?`,
+  ar: (b, a) => `مرحباً، أهلاً بك في ${b}. أنا ${a}، موظف الاستقبال الذكي. كيف يمكنني مساعدتك؟`,
 };
 
 function Wave({ on }) {
@@ -142,7 +142,7 @@ export default function VoiceDemo({ initial = "property" }) {
   }, [live]);
   useEffect(() => { endRef.current?.scrollIntoView({ block: "nearest" }); }, [log, busy]);
 
-  // Changing business or language ends the current call so the transcript never mixes languages.
+  // Changing business or language ends the current conversation so the transcript never mixes languages.
   useEffect(() => { hang(); setLog([]); setLead(null); setSecs(0); }, [biz, lang]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const say = (text) => {
@@ -206,7 +206,7 @@ export default function VoiceDemo({ initial = "property" }) {
           <h3 className="font-semibold">Your persona sheet</h3>
           <span className="rounded-full bg-mint px-3 py-1 text-xs font-semibold text-brand">We edit it for you</span>
         </div>
-        <p className="mt-2 text-sm leading-relaxed text-ink/65">In real life you tell us by call, WhatsApp or form, and we update it. Try a change here, then start a call.</p>
+        <p className="mt-2 text-sm leading-relaxed text-ink/65">In real life you tell us by call, WhatsApp or form, and we update it. Try a change here, then start the demo.</p>
 
         <div className="mt-5">
           <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink/50">Business type</p>
@@ -218,7 +218,7 @@ export default function VoiceDemo({ initial = "property" }) {
         </div>
 
         <div className="mt-5">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink/50">Caller language</p>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink/50">Visitor language</p>
           <div className="inline-flex rounded-full border border-line p-1">
             {[["en", "English"], ["ar", "العربية"]].map(([k, l]) => (
               <button key={k} type="button" onClick={() => setLang(k)} className={`rounded-full px-4 py-1.5 text-sm font-semibold ${lang === k ? "bg-ink text-white" : "text-ink/70"}`}>{l}</button>
@@ -252,18 +252,18 @@ export default function VoiceDemo({ initial = "property" }) {
         </div>
       </div>
 
-      {/* Phone */}
+      {/* Demo panel */}
       <div className="flex flex-col overflow-hidden rounded-3xl bg-ink text-white">
         <div className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-4">
           <div>
             <p className="font-semibold">{ar ? b.nameAr : b.name}</p>
-            <p className="text-xs text-white/60">{live ? `${agentName} (AI) · ${mm}:${ss}` : "Simulated demo, not a real call"}</p>
+            <p className="text-xs text-white/60">{live ? `${agentName} (AI) · ${mm}:${ss}` : "Simulated demo, not a real conversation"}</p>
           </div>
           <Wave on={live && busy} />
         </div>
 
         <div className="min-h-[260px] flex-1 space-y-3 overflow-y-auto px-5 py-4" style={{ maxHeight: 360 }} aria-live="polite">
-          {!live && log.length === 0 && <p className="pt-10 text-center text-sm text-white/60">Press “Start call”, then tap what a caller might say.</p>}
+          {!live && log.length === 0 && <p className="pt-10 text-center text-sm text-white/60">Press “Start demo”, then tap what a visitor might say.</p>}
           {log.map((m, i) => (
             <div key={i} className={`flex ${m.who === "caller" ? "justify-end" : "justify-start"}`}>
               <p dir={ar ? "rtl" : "ltr"} className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${m.who === "caller" ? "bg-sky text-ink" : "bg-white/10"}`}>{m.text}</p>
@@ -274,7 +274,7 @@ export default function VoiceDemo({ initial = "property" }) {
             <div className="rounded-2xl border border-white/15 bg-white p-4 text-ink">
               <p className="text-xs font-semibold uppercase tracking-wider text-brand">Sent to your WhatsApp · {lead.time}</p>
               <p className="mt-1 text-sm font-semibold">New request: {lead.kind}</p>
-              <p className="text-sm text-ink/65">Caller name, number and a short summary arrive here after every call.</p>
+              <p className="text-sm text-ink/65">Visitor name, number and a short summary arrive here after every conversation.</p>
             </div>
           )}
           <div ref={endRef} />
@@ -288,10 +288,10 @@ export default function VoiceDemo({ initial = "property" }) {
                   <button key={q.en} type="button" disabled={busy} onClick={() => ask(q)} dir={ar ? "rtl" : "ltr"} className="rounded-full border border-white/25 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-white/10 disabled:opacity-50 sm:text-sm">{ar ? q.ar : q.en}</button>
                 ))}
               </div>
-              <button type="button" onClick={hang} className="mt-4 w-full rounded-full bg-brick px-6 py-3 text-sm font-semibold text-white">End call</button>
+              <button type="button" onClick={hang} className="mt-4 w-full rounded-full bg-brick px-6 py-3 text-sm font-semibold text-white">End demo</button>
             </>
           ) : (
-            <button type="button" onClick={start} className="w-full rounded-full bg-sky px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-white">Start simulated call</button>
+            <button type="button" onClick={start} className="w-full rounded-full bg-sky px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-white">Start voice demo</button>
           )}
           <label className="mt-3 flex items-center gap-2 text-xs text-white/65">
             <input type="checkbox" checked={speak} onChange={(e) => { setSpeak(e.target.checked); if (!e.target.checked) stopSpeech(); }} />

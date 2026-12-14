@@ -1,11 +1,14 @@
-> **Update (AI Call Agent + monthly business AI):**
-> - New service **AI Call Agent & Voice Receptionist** (`/services/ai-call-agent`), inbound calls only, English and Arabic, setup fee plus monthly plan, persona edited by us (call, WhatsApp or form). Simulated demo: `components/VoiceDemo.js`.
-> - **All prices for this service and the business chatbot live in `lib/voice.js`** (GBP, USD, AUD, AED, SAR, fixed, no live conversion). The business chatbot is now setup + monthly (no longer a one-off).
-> - Four industry pages from `lib/voice.js` (`niches`): `/ai-receptionist-real-estate`, `-clinics-dentists`, `-home-services`, `-salons-restaurants`. Rendered by `app/[slug]/page.js` and `components/NichePage.js`. They are in the sitemap automatically.
-> - Currency switcher: `components/RegionPricing.js` + `components/useRegion.js` (guesses from time zone, remembered in the browser).
-> - Legal: new disclaimers, Terms section, Refund section and Privacy section for the call agent and chatbot (`lib/legal.js`). Have a lawyer review them.
-> - Website chatbot persona and knowledge updated (`lib/chatbot-persona.js`, `lib/chat-knowledge.js` reads `voiceKnowledge()` from `lib/voice.js`).
-> - **Not connected yet:** Vapi (voice) and the real client chatbot. The demo is a simulation. See the two PDFs in the root for the Vapi setup and webhook.
+> **Update (AI Receptionist, website voice):**
+> - The voice service is now called **AI Receptionist** (page `/services/ai-receptionist`; the old `/services/ai-call-agent` redirects). It lives on the client's **website** and talks to visitors by voice, like a chatbot that talks. No phone numbers. Phone answering can be quoted separately.
+> - English and Arabic, setup fee plus monthly plan, persona edited by us (call, WhatsApp or form). Simulated demo: `components/VoiceDemo.js`.
+> - **All prices for this service and the business chatbot live in `lib/voice.js`** (GBP, USD, AUD, AED, SAR, fixed, no live conversion). The business chatbot is setup + monthly (no longer a one-off).
+> - Four industry pages from `lib/voice.js` (`niches`): `/ai-receptionist-real-estate`, `-clinics-dentists`, `-home-services`, `-salons-restaurants`. Rendered by `app/[slug]/page.js` and `components/NichePage.js`.
+> - **Hero images:** every service page uses `components/ServiceHero.js`. Upload `1200 x 1500 px` (4:5) WebP files to `public/images/heroes/`, named after the page slug (for example `ai-receptionist.webp`, `cv-writing.webp`). A missing file shows soft artwork instead.
+> - The ATS Checker link was removed from the navbar (the page and the footer link still exist).
+> - Currency switcher: `components/RegionPricing.js` + `components/useRegion.js`.
+> - Legal: disclaimers, Terms, Refund and Privacy sections for the AI receptionist and chatbot (`lib/legal.js`). Have a lawyer review them.
+> - Website chatbot persona and knowledge: `lib/chatbot-persona.js`, `lib/chat-knowledge.js` (reads `voiceKnowledge()` from `lib/voice.js`).
+> - **Not connected yet:** Vapi (voice) and the real client chatbot. The demo is a simulation. See the two PDFs in the root.
 
 > **Update (Business AI Chatbot + price change):**
 > - New flagship product: **AI Chatbot for Business** (`/services/ai-chatbot-for-business`), £1,599, with a live interactive demo (admin dashboard + chatbot, `components/BusinessDemo.js`). Also on the home page, nav, footer, prices and in the chatbot's knowledge.

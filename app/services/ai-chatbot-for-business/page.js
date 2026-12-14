@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Button, { Check, WhatsAppIcon } from "../../../components/Button";
 import BusinessDemo from "../../../components/BusinessDemo";
+import ServiceHero from "../../../components/ServiceHero";
 import RegionPricing from "../../../components/RegionPricing";
 import { chatbotPlan, ukFrom } from "../../../lib/voice";
 import { JsonLd, pageMeta } from "../../../components/ContentPage";
@@ -29,18 +30,11 @@ export default function Page() {
       <JsonLd data={ld} />
 
       {/* Hero */}
-      <section className="hero-dark relative overflow-hidden text-white">
-        <div className="relative mx-auto max-w-6xl px-5 pb-16 pt-14 sm:pb-24 lg:pt-20">
-          <p className="glass inline-block rounded-full px-4 py-1.5 text-xs font-medium sm:text-sm">For any business · replies 24/7</p>
-          <h1 className="mt-5 max-w-3xl font-serif text-4xl leading-[1.08] tracking-tight sm:text-6xl">{p.h1}</h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/80">{p.intro}</p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <Button href="#demo" variant="sky" className="!py-3.5">Try the live demo</Button>
-            <Button href={wa(p.cta.msg)} variant="outlineLight" className="!py-3.5"><WhatsAppIcon /> {p.cta.label}</Button>
-          </div>
-          <p className="mt-6 text-sm text-white/70">From <span className="font-semibold text-white">{gbp(ukFrom.chatSetup)}</span> setup and <span className="font-semibold text-white">{gbp(ukFrom.chatMonthly)}</span> a month in the UK. Fixed prices for USA, Australia, UAE and KSA below.</p>
-        </div>
-      </section>
+      <ServiceHero image={p.slug} icon={p.slug} eyebrow="For any business · replies 24/7" title={p.h1} intro={p.intro}
+        note={<>From <span className="font-semibold text-white">{gbp(ukFrom.chatSetup)}</span> setup and <span className="font-semibold text-white">{gbp(ukFrom.chatMonthly)}</span> a month in the UK. Fixed prices for USA, Australia, UAE and KSA below.</>}>
+        <Button href="#demo" variant="sky" className="!py-3.5">Try the live demo</Button>
+        <Button href={wa(p.cta.msg)} variant="outlineLight" className="!py-3.5"><WhatsAppIcon /> {p.cta.label}</Button>
+      </ServiceHero>
 
       {/* Who */}
       <section className="mx-auto max-w-6xl px-5 py-12 sm:py-16">
@@ -86,7 +80,7 @@ export default function Page() {
         <div className="mt-8"><RegionPricing kind="chatbot" /></div>
         <div className="mt-10 flex flex-wrap gap-3">
           <Button href="/contact" variant="outline">Use the order form</Button>
-          <Button href="/services/ai-call-agent" variant="outline">Add an AI call agent</Button>
+          <Button href="/services/ai-receptionist" variant="outline">Add an AI receptionist</Button>
         </div>
       </section>
 

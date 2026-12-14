@@ -4,7 +4,7 @@ import { site, wa } from "../../lib/site";
 
 export const metadata = {
   title: "Contact",
-  description: "Contact Oxford Resume: place an order or ask a question about your CV, cover letter, LinkedIn, portfolio website or AI call agent or AI chatbot for business. Email support@oxfordresume.com or use WhatsApp.",
+  description: "Contact Oxford Resume: place an order or ask a question about your CV, cover letter, LinkedIn, portfolio website or AI receptionist or AI chatbot for business. Email support@oxfordresume.com or use WhatsApp.",
   alternates: { canonical: "/contact" },
 };
 
@@ -25,13 +25,13 @@ export default function Page() {
       <section id="order" className="mt-10 grid scroll-mt-24 grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
         <div className="lg:sticky lg:top-24">
           <h2 className="font-serif text-3xl sm:text-4xl">Order or ask a question</h2>
-          <p className="mt-4 leading-relaxed text-ink/75">Tell us what you need: a CV, LinkedIn profile, portfolio website, an AI call agent for your phone, or an AI chatbot for your business. Sending the form does not commit you to anything. We will confirm the price and details with you before any payment.</p>
+          <p className="mt-4 leading-relaxed text-ink/75">Tell us what you need: a CV, LinkedIn profile, portfolio website, an AI receptionist for your website, or an AI chatbot for your business. Sending the form does not commit you to anything. We will confirm the price and details with you before any payment.</p>
 
           <div className="mt-8 hidden rounded-3xl bg-mint p-6 lg:block">
             <h3 className="font-semibold">What to send in your first message</h3>
             <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink/75">
               <li>For a CV: your current CV, the job title you are targeting and two or three job ads.</li>
-              <li>For a business chatbot or AI call agent: your business type, country, services, prices, opening hours and the questions customers ask most.</li>
+              <li>For a business chatbot or AI receptionist: your business type, country, services, prices, opening hours and the questions customers ask most.</li>
               <li>Your deadline, or when you would like to start.</li>
             </ul>
           </div>
@@ -69,7 +69,7 @@ export default function Page() {
         <h2 className="font-serif text-2xl sm:text-3xl">What to send in your first message</h2>
         <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-ink/75">
           <li>For a CV: your current CV, the job title you are targeting and two or three job ads.</li>
-          <li>For a business chatbot or AI call agent: your business type, country, services, prices, opening hours and the questions customers ask most.</li>
+          <li>For a business chatbot or AI receptionist: your business type, country, services, prices, opening hours and the questions customers ask most.</li>
           <li>Your deadline, or when you would like to start.</li>
         </ul>
       </section>

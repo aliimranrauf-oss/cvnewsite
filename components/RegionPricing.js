@@ -55,11 +55,11 @@ export default function RegionPricing({ kind = "voice", dark = false }) {
       {(kind === "voice" || kind === "both") && (
         <div className="mt-8">
           <div className="grid gap-5 md:grid-cols-3">
-            {voicePlans.map((p) => <Card key={p.id} plan={p} region={region} kind="AI Call Agent" popular={p.popular} />)}
+            {voicePlans.map((p) => <Card key={p.id} plan={p} region={region} kind="AI Receptionist" popular={p.popular} />)}
           </div>
           <p className={`mt-5 text-sm leading-relaxed ${note}`}>
-            Extra phone line or branch: {money(region, voiceAddons[0].setup[region])} setup + {money(region, voiceAddons[0].monthly[region])} a month.
-            Pay 12 months in advance and take {voiceMeta.prepayDiscount}% off the monthly fee. {voiceMeta.notice} notice to cancel. Inbound calls only.
+            Extra website or branch: {money(region, voiceAddons[0].setup[region])} setup + {money(region, voiceAddons[0].monthly[region])} a month.
+            Pay 12 months in advance and take {voiceMeta.prepayDiscount}% off the monthly fee. {voiceMeta.notice} notice to cancel. Talks to visitors on your website.
           </p>
         </div>
       )}
@@ -70,10 +70,10 @@ export default function RegionPricing({ kind = "voice", dark = false }) {
           <div className="mt-4 grid gap-5 md:grid-cols-2 xl:max-w-3xl">
             <Card plan={{ ...chatbotPlan, name: "AI Chatbot for Business" }} region={region} kind="monthly" />
             <div className="rounded-3xl bg-mint p-6 text-ink sm:p-7">
-              <h3 className="text-xl font-semibold">Bundle with a call agent</h3>
-              <p className="mt-3 text-sm leading-relaxed text-ink/75">Take any AI Call Agent plan and the chatbot setup fee drops by {bundle.chatbotSetupDiscount}%, from {money(region, chatbotPlan.setup[region])} to {money(region, bundleSetup(region))}. The monthly fee stays the same.</p>
+              <h3 className="text-xl font-semibold">Bundle with a AI receptionist</h3>
+              <p className="mt-3 text-sm leading-relaxed text-ink/75">Take any AI Receptionist plan and the chatbot setup fee drops by {bundle.chatbotSetupDiscount}%, from {money(region, chatbotPlan.setup[region])} to {money(region, bundleSetup(region))}. The monthly fee stays the same.</p>
               <ul className="mt-5 space-y-2.5 text-sm">
-                {["One persona for both: edit it once", "Calls and chats in one place for your team", "Answers stay consistent on the phone and on your website"].map((x) => <li key={x} className="flex gap-2.5"><Check className="mt-0.5 text-brand" />{x}</li>)}
+                {["One persona for both: edit it once", "Voice and chat leads in one place for your team", "Answers stay consistent in voice and in chat"].map((x) => <li key={x} className="flex gap-2.5"><Check className="mt-0.5 text-brand" />{x}</li>)}
               </ul>
             </div>
           </div>

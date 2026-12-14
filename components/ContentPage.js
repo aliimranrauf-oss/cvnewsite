@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Button, { Check, WhatsAppIcon } from "./Button";
+import ServiceHero from "./ServiceHero";
 import { site, wa } from "../lib/site";
 
 export function JsonLd({ data }) {
@@ -24,17 +25,10 @@ export default function ContentPage({ page: p }) {
   return (
     <main>
       <JsonLd data={ld} />
-      <section className="hero-bg relative overflow-hidden border-b border-line">
-        <div className="dot-grid pointer-events-none absolute inset-0" aria-hidden />
-        <div className="relative mx-auto max-w-6xl px-5 pb-14 pt-14 lg:pt-20">
-          <h1 className="max-w-3xl font-serif text-4xl leading-[1.08] tracking-tight sm:text-6xl">{p.h1}</h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/70">{p.intro}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button href={wa(p.cta.msg)}><WhatsAppIcon /> {p.cta.label}</Button>
-            <Button href="/ats-checker" variant="outline">Check your CV free</Button>
-          </div>
-        </div>
-      </section>
+      <ServiceHero image={p.slug} icon={p.slug} eyebrow={`${site.name} · career services`} title={p.h1} intro={p.intro}>
+        <Button href={wa(p.cta.msg)} variant="sky" className="!py-3.5"><WhatsAppIcon /> {p.cta.label}</Button>
+        <Button href="/ats-checker" variant="outlineLight" className="!py-3.5">Check your CV free</Button>
+      </ServiceHero>
 
       <div className="mx-auto grid max-w-6xl gap-14 px-5 py-16 lg:grid-cols-[1.6fr_1fr]">
         <div className="space-y-14">

@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import NichePage from "../../components/NichePage";
 import { niches } from "../../lib/voice";
 
-// Industry landing pages for the AI call agent and chatbot (data in lib/voice.js).
+// Industry landing pages for the AI receptionist and chatbot (data in lib/voice.js).
 // Any other path returns 404.
 export const dynamicParams = false;
 export const generateStaticParams = () => niches.map((n) => ({ slug: n.slug }));

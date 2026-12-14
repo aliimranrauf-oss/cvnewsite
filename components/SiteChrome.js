@@ -7,9 +7,8 @@ import MobileNav from "./MobileNav";
 const nav = [
   ["Services", "/services"],
   ["Pricing", "/prices"],
-  ["AI Call Agent", "/services/ai-call-agent"],
+  ["AI Receptionist", "/services/ai-receptionist"],
   ["Business Chatbot", "/services/ai-chatbot-for-business"],
-  ["ATS Checker", "/ats-checker"],
   ["Reviews", "/reviews"],
   ["About", "/about"],
   ["Contact", "/contact"],
@@ -20,16 +19,16 @@ export function Header() {
   return (
     <header className="sticky top-0 z-30 border-b border-white/10 bg-ink text-white">
       <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3" aria-label="Main">
-        <Link href="/" className="flex items-center gap-2.5 text-xl font-bold tracking-tight">
+        <Link href="/" className="flex shrink-0 items-center gap-2.5 whitespace-nowrap text-xl font-bold tracking-tight">
           <Image src="/logo-small.png" alt="" width={40} height={40} priority className="h-10 w-10" />
           {site.name}
         </Link>
-        <div className="hidden items-center gap-5 text-sm font-medium lg:flex xl:gap-7">
+        <div className="hidden items-center gap-5 whitespace-nowrap text-sm font-medium xl:flex 2xl:gap-7">
           {nav.map(([l, h]) => (
             <Link key={l} href={h} className="text-white/75 transition-colors hover:text-white">{l}</Link>
           ))}
         </div>
-        <div className="hidden lg:block">
+        <div className="hidden shrink-0 whitespace-nowrap xl:block">
           <Button href={wa()} variant="sky" className="!py-2.5"><WhatsAppIcon /> WhatsApp us</Button>
         </div>
         <MobileNav links={drawer} waHref={wa()} />
@@ -57,7 +56,7 @@ export function Footer() {
             <li><Link href="/services/linkedin-optimisation" className="hover:text-white">LinkedIn profile writing</Link></li>
             <li><Link href="/services/academic-cv-writing" className="hover:text-white">Academic CV writing</Link></li>
             <li><Link href="/services/portfolio-website" className="hover:text-white">Portfolio website</Link></li>
-            <li><Link href="/services/ai-call-agent" className="hover:text-white">AI call agent</Link></li>
+            <li><Link href="/services/ai-receptionist" className="hover:text-white">AI receptionist</Link></li>
             <li><Link href="/services/ai-chatbot-for-business" className="hover:text-white">AI chatbot for business</Link></li>
             <li><Link href="/services/ai-chatbot" className="hover:text-white">Personal AI assistant</Link></li>
             <li><Link href="/prices" className="hover:text-white">Prices</Link></li>

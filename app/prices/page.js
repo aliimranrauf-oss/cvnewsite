@@ -6,15 +6,15 @@ import RegionPricing from "../../components/RegionPricing";
 import { packageGroups, wa, site } from "../../lib/site";
 
 export const metadata = {
-  title: "Prices: CV, LinkedIn, Portfolio, AI Call Agent and Business Chatbot",
-  description: "Clear prices for CV writing, LinkedIn, portfolio websites and personal AI assistants in GBP, plus fixed monthly plans for the AI call agent and business chatbot in GBP, USD, AUD, AED and SAR.",
+  title: "Prices: CV, LinkedIn, Portfolio, AI Receptionist and Business Chatbot",
+  description: "Clear prices for CV writing, LinkedIn, portfolio websites and personal AI assistants in GBP, plus fixed monthly plans for the AI receptionist and business chatbot in GBP, USD, AUD, AED and SAR.",
   alternates: { canonical: "/prices" },
 };
 
 const how = [
   ["Choose a package", "Pick the type and the level that matches your experience."],
   ["Message us", "Tap Order and message us on WhatsApp. For CVs, send your current CV, target role and a few job ads. For the business chatbot, tell us about your business and services."],
-  ["Pay securely", "We send a payment link. Career packages are in GBP. AI call agent and chatbot plans are in your local currency. Setup fees are payable before we start, then monthly."],
+  ["Pay securely", "We send a payment link. Career packages are in GBP. AI receptionist and chatbot plans are in your local currency. Setup fees are payable before we start, then monthly."],
   ["Get your files", `First draft within ${site.turnaround}, then revisions until it is right.`],
 ];
 
@@ -33,8 +33,8 @@ export default function Page() {
       <section id="business" className="scroll-mt-20 border-t border-line bg-mint/50">
         <div className="mx-auto max-w-6xl px-5 py-14 sm:py-20">
           <p className="text-sm font-semibold uppercase tracking-wider text-brand">For businesses</p>
-          <h2 className="mt-2 font-serif text-3xl sm:text-4xl">AI call agent and business chatbot: setup plus monthly</h2>
-          <p className="mt-3 max-w-2xl text-lg leading-relaxed text-ink/70">Inbound calls answered 24/7 in English and Arabic, and a website chatbot with an admin dashboard. Fixed prices for the UK, USA, Australia, UAE and Saudi Arabia. <Link href="/services/ai-call-agent" className="font-semibold text-brand hover:underline">See the call agent and demo</Link>.</p>
+          <h2 className="mt-2 font-serif text-3xl sm:text-4xl">AI receptionist and business chatbot: setup plus monthly</h2>
+          <p className="mt-3 max-w-2xl text-lg leading-relaxed text-ink/70">An AI receptionist that talks to your website visitors 24/7 in English and Arabic, and a website chatbot with an admin dashboard. Fixed prices for the UK, USA, Australia, UAE and Saudi Arabia. <Link href="/services/ai-receptionist" className="font-semibold text-brand hover:underline">See the AI receptionist and demo</Link>.</p>
           <div className="mt-8"><RegionPricing kind="both" /></div>
         </div>
       </section>
