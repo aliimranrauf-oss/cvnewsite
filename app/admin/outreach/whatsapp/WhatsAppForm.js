@@ -1,6 +1,7 @@
 "use client";
 import { useActionState } from "react";
 import { logWhatsApp } from "../actions";
+import { SubmitButton } from "../Buttons";
 
 const field = "w-full rounded-xl border border-line bg-white px-3 py-2 text-sm focus:border-brand focus:outline-none";
 const lab = "mb-1 block text-xs font-semibold uppercase tracking-wide text-ink/60";
@@ -24,7 +25,7 @@ export default function WhatsAppForm({ companyId, companyName, number, templates
         <label className="flex items-center gap-2"><input type="radio" name="direction" value="inbound" /> Log reply received (stops follow-ups)</label>
       </fieldset>
       {state?.error && <p className="text-sm text-brick">{state.error}</p>}
-      <button disabled={pending} className="rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-ink disabled:opacity-50">{pending ? "Saving…" : "Save"}</button>
+      <SubmitButton variant="primary" size="md" pendingText="Saving…" doneText="Saved">Save</SubmitButton>
     </form>
   );
 }

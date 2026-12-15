@@ -1,7 +1,8 @@
 import { getSettings } from "../../../../lib/outreach/logic";
 import { gmailConfigured } from "../../../../lib/outreach/gmail";
 import { saveSettings } from "../actions";
-import { card, input, btn, label } from "../ui";
+import { card, input, label } from "../ui";
+import { SubmitButton } from "../Buttons";
 
 export default async function Settings() {
   const s = await getSettings();
@@ -20,7 +21,7 @@ export default async function Settings() {
           {f("Max follow-ups", "max_followups", s.max_followups, "After the last one the lead closes automatically", "number")}
           {f("Daily email limit warning", "daily_send_limit", s.daily_send_limit, null, "number")}
         </div>
-        <button className={btn}>Save settings</button>
+        <SubmitButton variant="primary" size="md" doneText="Settings saved">Save settings</SubmitButton>
       </form>
       <div className={card}>
         <h2 className="font-bold">Gmail connection</h2>

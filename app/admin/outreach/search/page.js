@@ -2,7 +2,8 @@ import Link from "next/link";
 import { select, inList, q } from "../../../../lib/outreach/db";
 import { getSettings, findMatches, fmtDate } from "../../../../lib/outreach/logic";
 import { classifyQuery } from "../../../../lib/outreach/normalize";
-import { Badge, card, btn } from "../ui";
+import { Badge, card } from "../ui";
+import { NavButton } from "../Buttons";
 
 export default async function Search({ searchParams }) {
   const { q: raw = "" } = await searchParams;
@@ -16,8 +17,10 @@ export default async function Search({ searchParams }) {
       companies = m.map((x) => x.company);
     }
   }
-  const msgs = companies.length ? await select("ot_messages", `company_id=${inList(companies.map((c) => c.id))}&order=sent_at.desc&limit=300`) : [];
-  const contacts = companies.length ? await select("ot_contacts", `company_id=${inList(companies.map((c) => c.id))}`) : [];
+  const ids = inList(companies.map((c) => c.id));
+  const [msgs, contacts] = companies.length
+    ? await Promise.all([select("ot_messages", `select=id,company_id,direction,subject,body,sent_at&company_id=${ids}&order=sent_at.desc&limit=300`), select("ot_contacts", `company_id=${ids}`)])
+    : [[], []];
 
   return (
     <div className="space-y-4">
@@ -27,7 +30,7 @@ export default async function Search({ searchParams }) {
         <div className={card}>
           <p className="font-semibold">Not contacted yet</p>
           <p className="mb-3 text-sm text-ink/70">Nothing in your list matches “{raw}”.</p>
-          <Link href="/admin/outreach/add" className={btn}>Add it</Link>
+          <NavButton href="/admin/outreach/add" variant="primary" size="md">Add it</NavButton>
         </div>
       )}
       {companies.map((c) => (

@@ -1,6 +1,7 @@
 "use client";
 import { useState, useTransition } from "react";
 import { previewImport, confirmImport } from "../actions";
+import { Btn } from "../Buttons";
 
 const tone = { new: "text-emerald-700", duplicate: "text-amber-700", invalid: "text-brick" };
 
@@ -19,7 +20,7 @@ export default function ImportForm() {
     <div className="space-y-4">
       <input type="file" accept=".csv,text/csv" onChange={onFile} className="text-sm" />
       <textarea value={text} onChange={(e) => { setText(e.target.value); setRows(null); }} rows={5} placeholder={"name,website,email,whatsapp\nAcme Ltd,acme.com,hello@acme.com,0300 1234567"} className="w-full rounded-xl border border-line bg-white p-3 font-mono text-xs" />
-      <button disabled={!text.trim() || pending} onClick={preview} className="rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-ink disabled:opacity-50">{pending && !rows ? "Checking…" : "Preview"}</button>
+      <Btn type="button" disabled={!text.trim()} busy={pending && !rows} busyText="Checking…" onClick={preview}>Preview</Btn>
       {msg && <p className="text-sm font-semibold text-emerald-700">{msg}</p>}
       {rows && (
         <div className="space-y-3">
@@ -32,7 +33,7 @@ export default function ImportForm() {
               ))}</tbody>
             </table>
           </div>
-          <button disabled={!count("new") || pending} onClick={confirm} className="rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-ink disabled:opacity-50">{pending ? "Saving…" : `Save ${Math.min(count("new"), 300)} new leads`}</button>
+          <Btn type="button" disabled={!count("new")} busy={pending} busyText="Saving…" onClick={confirm}>{`Save ${Math.min(count("new"), 300)} new leads`}</Btn>
           {count("new") > 300 && <p className="text-xs text-ink/60">Max 300 per import. Upload the file again afterwards for the rest (saved rows will show as duplicates).</p>}
         </div>
       )}

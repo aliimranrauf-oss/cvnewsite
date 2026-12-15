@@ -19,7 +19,7 @@ export default function CopyTemplate({ templates, company, domain }) {
     <div className="flex flex-wrap items-center gap-2">
       <select value={id} onChange={(e) => setId(e.target.value)} className={cls}>{templates.map((x) => <option key={x.id} value={x.id}>{x.name} ({x.channel})</option>)}</select>
       <input value={person} onChange={(e) => setPerson(e.target.value)} placeholder="Their first name" className={cls} />
-      <button type="button" onClick={copy} className="rounded-full border border-line bg-white px-3 py-1.5 text-xs font-semibold hover:bg-mint">{done ? "Copied ✓" : "Copy filled template"}</button>
+      <button type="button" onClick={copy} className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition-all duration-150 active:scale-95 ${done ? "border-emerald-600 bg-emerald-600 text-white" : "border-line bg-white hover:bg-mint active:bg-brand active:text-white"}`}>{done ? "Copied ✓" : "Copy filled template"}</button>
     </div>
   );
 }

@@ -1,9 +1,10 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { select, q } from "../../../../../lib/outreach/db";
 import { today, fmtDate, fmtDateTime, STATUSES } from "../../../../../lib/outreach/logic";
 import { setStatus, setFollowupDate, saveNotes, setTemperature, markSent, markReplied, closeLead, deleteCompany, markOpened } from "../../actions";
-import { Badge, ChannelTag, card, input, btn, btnGhost, label } from "../../ui";
+import { buildDrafts } from "../../../../../lib/outreach/drafts";
+import { Badge, ChannelTag, card, input, label } from "../../ui";
+import { SubmitButton, NavButton, FollowUpChannel } from "../../Buttons";
 import CopyTemplate from "./CopyTemplate";
 
 export default async function Company({ params }) {
@@ -13,9 +14,13 @@ export default async function Company({ params }) {
   const [contacts, messages, templates] = await Promise.all([
     select("ot_contacts", `company_id=eq.${c.id}&order=created_at.asc`),
     select("ot_messages", `company_id=eq.${c.id}&order=sent_at.desc&limit=500`),
-    select("ot_templates", "order=name.asc"),
+    select("ot_templates", "select=id,name,channel,subject,body&order=name.asc"),
   ]);
   const wa = contacts.find((x) => x.type === "whatsapp");
+  const em = contacts.find((x) => x.type === "email");
+  const followup = c.last_contacted_at != null;
+  const lastMail = messages.find((m) => m.channel === "email");
+  const drafts = buildDrafts({ templates, company: c.name, domain: c.domain, followup, n: c.followup_count + 1, lastEmailSubject: lastMail?.subject });
   const hid = <input type="hidden" name="id" value={c.id} />;
   const sel = (n, opts, cur) => <select name={n} defaultValue={cur || ""} className={`${input} !w-auto`}>{opts.map((o) => <option key={o} value={o}>{o ? o.replace(/_/g, " ") : "—"}</option>)}</select>;
 
@@ -28,20 +33,28 @@ export default async function Company({ params }) {
             <p className="text-sm text-ink/60">{c.domain ? <a href={`https://${c.domain}`} target="_blank" rel="noopener noreferrer" className="text-brand hover:underline">{c.domain}</a> : "no website"} · added {fmtDate(c.created_at)} · follow-ups sent: {c.followup_count}</p>
             <p className="mt-1 text-sm">{contacts.map((x) => <span key={x.id} className="mr-3"><ChannelTag channel={x.type} /> {x.value}</span>)}</p>
           </div>
-          {c.unread_reply && <form action={markOpened}>{hid}<button className={btnGhost}>Mark reply as seen</button></form>}
+          {c.unread_reply && <form action={markOpened}>{hid}<SubmitButton doneText="Seen">Mark reply as seen</SubmitButton></form>}
         </div>
 
         <div className="mt-4 flex flex-wrap items-end gap-4 border-t border-line pt-4">
-          <form action={setStatus} className="flex items-end gap-2">{hid}<div><span className={label}>Status</span>{sel("status", STATUSES, c.status)}</div><button className={btnGhost}>Save</button></form>
-          <form action={setTemperature} className="flex items-end gap-2">{hid}<div><span className={label}>Temperature</span>{sel("temperature", ["", "hot", "warm", "cold"], c.temperature)}</div><button className={btnGhost}>Save</button></form>
-          <form action={setFollowupDate} className="flex items-end gap-2">{hid}<div><span className={label}>Next follow-up</span><input type="date" name="date" defaultValue={c.next_followup_at || ""} min={today()} className={`${input} !w-auto`} /></div><button className={btnGhost}>Save</button></form>
+          <form action={setStatus} className="flex items-end gap-2">{hid}<div><span className={label}>Status</span>{sel("status", STATUSES, c.status)}</div><SubmitButton doneText="Saved">Save</SubmitButton></form>
+          <form action={setTemperature} className="flex items-end gap-2">{hid}<div><span className={label}>Temperature</span>{sel("temperature", ["", "hot", "warm", "cold"], c.temperature)}</div><SubmitButton doneText="Saved">Save</SubmitButton></form>
+          <form action={setFollowupDate} className="flex items-end gap-2">{hid}<div><span className={label}>Next follow-up</span><input type="date" name="date" defaultValue={c.next_followup_at || ""} min={today()} className={`${input} !w-auto`} /></div><SubmitButton doneText="Saved">Save</SubmitButton></form>
         </div>
 
-        <div className="mt-4 flex flex-wrap gap-2">
-          <Link href={`/admin/outreach/whatsapp?company=${c.id}${wa ? `&number=${encodeURIComponent(wa.value)}` : ""}`} className={btn}>Log WhatsApp message</Link>
-          <form action={markSent}>{hid}<input type="hidden" name="channel" value="email" /><button className={btnGhost}>Mark email sent</button></form>
-          <form action={markReplied}>{hid}<button className={btnGhost}>Mark replied</button></form>
-          <form action={closeLead}>{hid}<button className={btnGhost}>Close lead</button></form>
+        <div className="mt-4 rounded-xl border border-line bg-paper p-3">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink/60">{followup ? `Send follow-up #${c.followup_count + 1}` : "Send first message"}</p>
+          <div className="flex flex-wrap items-center gap-2">
+            <FollowUpChannel channel="email" contact={em?.value} draft={drafts.email} companyId={c.id} action={markSent} label={followup ? "Follow up by Email" : "Email this lead"} />
+            <FollowUpChannel channel="whatsapp" contact={wa?.value} draft={drafts.whatsapp} companyId={c.id} action={markSent} label={followup ? "Follow up by WhatsApp" : "WhatsApp this lead"} />
+            <NavButton href={`/admin/outreach/whatsapp?company=${c.id}${wa ? `&number=${encodeURIComponent(wa.value)}` : ""}`}>Log WhatsApp by hand</NavButton>
+          </div>
+          <p className="mt-2 text-[11px] text-ink/50">Opens Gmail / WhatsApp with the message already written. After you send it, press the amber button so the next follow-up date moves forward.</p>
+        </div>
+
+        <div className="mt-3 flex flex-wrap gap-2">
+          <form action={markReplied}>{hid}<SubmitButton variant="ok" doneText="Replied">Mark replied</SubmitButton></form>
+          <form action={closeLead}>{hid}<SubmitButton doneText="Closed">Close lead</SubmitButton></form>
         </div>
       </div>
 
@@ -53,7 +66,7 @@ export default async function Company({ params }) {
       <form action={saveNotes} className={card}>{hid}
         <label className={label}>Notes</label>
         <textarea name="notes" rows={3} defaultValue={c.notes || ""} className={input} />
-        <button className={`${btnGhost} mt-2`}>Save notes</button>
+        <SubmitButton className="mt-2" doneText="Saved">Save notes</SubmitButton>
       </form>
 
       <div className={card}>
@@ -74,9 +87,9 @@ export default async function Company({ params }) {
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-4 text-sm">
-        <form action={setStatus}>{hid}<input type="hidden" name="status" value="do_not_contact" /><button className="font-semibold text-brick hover:underline">Mark Do not contact</button></form>
-        <form action={deleteCompany}>{hid}<button className="text-ink/50 hover:text-brick hover:underline">Delete company and history</button></form>
+      <div className="flex flex-wrap items-center gap-3 text-sm">
+        <form action={setStatus}>{hid}<input type="hidden" name="status" value="do_not_contact" /><SubmitButton variant="danger" confirmText="Mark this company as Do not contact? Follow-ups will stop.">Mark Do not contact</SubmitButton></form>
+        <form action={deleteCompany}>{hid}<SubmitButton variant="ghost" confirmText="Delete this company and ALL its message history? This cannot be undone." pendingText="Deleting…" doneText="Deleted">Delete company and history</SubmitButton></form>
       </div>
     </div>
   );

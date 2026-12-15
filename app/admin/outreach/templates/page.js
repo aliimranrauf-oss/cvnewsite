@@ -1,6 +1,7 @@
 import { select } from "../../../../lib/outreach/db";
 import { saveTemplate, deleteTemplate } from "../actions";
-import { card, input, btn, btnGhost, label } from "../ui";
+import { card, input, label } from "../ui";
+import { SubmitButton } from "../Buttons";
 
 function Form({ t }) {
   return (
@@ -12,7 +13,7 @@ function Form({ t }) {
         <div><span className={label}>Subject (email)</span><input name="subject" defaultValue={t?.subject || ""} className={input} /></div>
       </div>
       <div><span className={label}>Body — use {"{{name}}"} and {"{{company}}"}</span><textarea name="body" required rows={t ? 5 : 6} defaultValue={t?.body} className={input} /></div>
-      <button className={t ? btnGhost : btn}>{t ? "Save changes" : "Add template"}</button>
+      <SubmitButton variant={t ? "ghost" : "primary"} size={t ? "sm" : "md"} doneText={t ? "Saved" : "Added"}>{t ? "Save changes" : "Add template"}</SubmitButton>
     </form>
   );
 }
@@ -35,8 +36,9 @@ export default async function Templates() {
       {templates.map((t) => { const st = stat(t.id); return (
         <details key={t.id} className={card}>
           <summary className="flex flex-wrap items-center justify-between gap-2"><span className="font-semibold">{t.name} <span className="text-xs font-normal text-ink/60">({t.channel})</span></span><span className="text-xs text-ink/60">sent {st.sent} · replies {st.replies}{st.sent ? ` · ${Math.round((st.replies / st.sent) * 100)}%` : ""}</span></summary>
-          <div className="mt-4 space-y-3"><Form t={t} /><form action={deleteTemplate}><input type="hidden" name="id" value={t.id} /><button className="text-xs text-brick hover:underline">Delete template</button></form></div>
+          <div className="mt-4 space-y-3"><Form t={t} /><form action={deleteTemplate}><input type="hidden" name="id" value={t.id} /><SubmitButton variant="danger" confirmText="Delete this template?" pendingText="Deleting…" doneText="Deleted">Delete template</SubmitButton></form></div>
         </details>); })}
+      <p className="rounded-xl bg-mint p-3 text-xs text-ink/70">Tip: name follow-up templates “Follow up 1”, “Follow up 2”… The Today screen picks them automatically for the 1st, 2nd… follow-up. Use {"{{name}}"} and {"{{company}}"} inside the text.</p>
       <p className="text-xs text-ink/60">Template stats count WhatsApp messages logged with the template selected. Emails sent from Gmail are not linked to a template.</p>
     </div>
   );

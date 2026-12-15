@@ -1,13 +1,12 @@
 import { select } from "../../../../lib/outreach/db";
-import { dateIn, addDays, today, fmtDate } from "../../../../lib/outreach/logic";
-import { getSettings } from "../../../../lib/outreach/logic";
-import { card, Stat, btn } from "../ui";
+import { dateIn, addDays, today, fmtDate, getSettings } from "../../../../lib/outreach/logic";
+import { card } from "../ui";
 
 export default async function Stats() {
   const t = today();
   const s = await getSettings();
-  const since = new Date(Date.now() - 36 * 864e5).toISOString();
-  const msgs = await select("ot_messages", `select=company_id,channel,direction,sent_at&sent_at=gte.${since}&order=sent_at.desc&limit=20000`);
+  const since = new Date(Date.now() - 16 * 864e5).toISOString();
+  const msgs = await select("ot_messages", `select=company_id,channel,direction,sent_at&sent_at=gte.${since}&order=sent_at.desc&limit=8000`);
   const days = Array.from({ length: 14 }, (_, i) => addDays(t, -i));
   const row = (day) => { const m = msgs.filter((x) => dateIn(x.sent_at) === day); return { emails: m.filter((x) => x.channel === "email" && x.direction === "outbound").length, wa: m.filter((x) => x.channel === "whatsapp" && x.direction === "outbound").length, replies: m.filter((x) => x.direction === "inbound").length }; };
   const week = (from) => { let e = 0, w = 0, r = 0; for (let i = from; i < from + 7; i++) { const x = row(addDays(t, -i)); e += x.emails; w += x.wa; r += x.replies; } return { e, w, r, rate: e + w ? Math.round((r / (e + w)) * 100) : 0 }; };
@@ -18,7 +17,7 @@ export default async function Stats() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold">Stats</h1>
-        <a href="/api/outreach/export" className={btn}>Download CSV backup</a>
+        <a href="/api/outreach/export" className="inline-flex items-center rounded-full border border-brand bg-brand px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:bg-ink active:scale-95 active:bg-navy">⬇ Download CSV backup</a>
       </div>
       {(exportAge === null || exportAge >= 7) && <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-800">Weekly backup reminder: {exportAge === null ? "you have never exported." : `last export was ${exportAge} days ago.`} Download the CSV above.</p>}
       <div className="grid gap-3 sm:grid-cols-2">

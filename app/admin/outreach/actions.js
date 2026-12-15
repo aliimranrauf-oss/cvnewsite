@@ -51,13 +51,18 @@ export async function notInterested(fd) { await requireAdmin(); await touch(str(
 export async function closeLead(fd) { await requireAdmin(); await touch(str(fd, "id", 60), { status: "closed", next_followup_at: null }); refresh(); }
 export async function deleteCompany(fd) { await requireAdmin(); await remove("ot_companies", `id=eq.${q(str(fd, "id", 60))}`); refresh(); redirect("/admin/outreach"); }
 
-/** "Sent follow-up" / "Mark email sent": logs a manual send and moves the follow-up date forward. */
+/** "Mark sent": logs a manual send (email or WhatsApp) and moves the follow-up date forward. */
 export async function markSent(fd) {
   await requireAdmin();
-  const c = await getCompany(str(fd, "id", 60)); if (!c) return;
-  const s = await getSettings();
-  const channel = str(fd, "channel", 10) || c.last_channel || "email";
-  await recordOutbound(c, s, { channel: channel === "whatsapp" ? "whatsapp" : "email", body: "(marked as sent manually)", source: "manual", followup: c.last_contacted_at != null });
+  const id = str(fd, "id", 60);
+  const [c, s, contacts] = await Promise.all([getCompany(id), getSettings(), select("ot_contacts", `company_id=eq.${q(id)}`)]);
+  if (!c || c.status === "do_not_contact") return;
+  const channel = (str(fd, "channel", 10) || c.last_channel || "email") === "whatsapp" ? "whatsapp" : "email";
+  const contact = contacts.find((x) => x.type === channel);
+  await recordOutbound(c, s, {
+    channel, subject: str(fd, "subject", 300) || null, body: str(fd, "body", 10000) || "(marked as sent manually)",
+    source: "manual", contactId: contact?.id || null, followup: c.last_contacted_at != null,
+  });
   refresh();
 }
 
@@ -158,4 +163,4 @@ export async function saveSettings(fd) {
   });
   refresh();
 }
-export async function syncNow() { await requireAdmin(); await syncGmail(); refresh(); }
+export async function syncNow() { await requireAdmin(); const r = await syncGmail(); refresh(); return r; }

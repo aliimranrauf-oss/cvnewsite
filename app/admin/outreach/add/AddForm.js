@@ -2,6 +2,7 @@
 import { useActionState, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { createLeadAction } from "../actions";
+import { SubmitButton } from "../Buttons";
 
 const field = "w-full rounded-xl border border-line bg-white px-3 py-2 text-sm focus:border-brand focus:outline-none";
 const lab = "mb-1 block text-xs font-semibold uppercase tracking-wide text-ink/60";
@@ -48,9 +49,9 @@ export default function AddForm() {
       <div><label className={lab}>Notes</label><textarea name="notes" rows={3} className={field} /></div>
       {state?.error && <p className="text-sm text-brick">{state.error}</p>}
       <div className="flex flex-wrap gap-3">
-        {matches.length === 0 && <button disabled={pending} className="rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-ink disabled:opacity-50">{pending ? "Saving…" : "Save lead"}</button>}
+        {matches.length === 0 && <SubmitButton variant="primary" size="md" pendingText="Saving…" doneText="Saved">Save lead</SubmitButton>}
         {matches.length > 0 && !dnc && (
-          <button disabled={pending} name="force" value="1" className="rounded-full border border-brick px-5 py-2.5 text-sm font-semibold text-brick hover:bg-red-50 disabled:opacity-50">Add anyway</button>
+          <SubmitButton name="force" value="1" variant="danger" size="md" pendingText="Saving…" doneText="Saved">Add anyway</SubmitButton>
         )}
       </div>
     </form>

@@ -4,7 +4,7 @@ import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { site } from "../lib/site";
 import { Header, Footer, FloatingWhatsApp } from "../components/SiteChrome";
-import ChatWidget from "../components/ChatWidget";
+import { PublicOnly, LazyChat } from "../components/PublicChrome";
 
 const sans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta" });
 
@@ -21,17 +21,17 @@ export default function RootLayout({ children }) {
     <html lang="en-GB" className={sans.variable}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", name: site.name, url: site.url, logo: `${site.url}/logo.png`, email: site.email }) }} />
-        <Header />
+        <PublicOnly><Header /></PublicOnly>
         {children}
-        <Footer />
-        <FloatingWhatsApp />
-        <ChatWidget />
-        <Analytics />
+        <PublicOnly><Footer /></PublicOnly>
+        <PublicOnly><FloatingWhatsApp /></PublicOnly>
+        <LazyChat />
+        <PublicOnly><Analytics /></PublicOnly>
         {process.env.NEXT_PUBLIC_GA_ID && (
-          <>
+          <PublicOnly>
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`} strategy="afterInteractive" />
             <Script id="ga" strategy="afterInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${process.env.NEXT_PUBLIC_GA_ID}');`}</Script>
-          </>
+          </PublicOnly>
         )}
       </body>
     </html>
