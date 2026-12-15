@@ -1,0 +1,58 @@
+"use client";
+import { useActionState, useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { createLeadAction } from "../actions";
+
+const field = "w-full rounded-xl border border-line bg-white px-3 py-2 text-sm focus:border-brand focus:outline-none";
+const lab = "mb-1 block text-xs font-semibold uppercase tracking-wide text-ink/60";
+const d = (v) => (v ? new Date(v).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) : "—");
+
+export default function AddForm() {
+  const [state, action, pending] = useActionState(createLeadAction, null);
+  const [v, setV] = useState({ website: "", email: "", whatsapp: "" });
+  const [matches, setMatches] = useState([]);
+  const timer = useRef();
+
+  // Live duplicate check, debounced ~300 ms.
+  useEffect(() => {
+    clearTimeout(timer.current);
+    if (!v.website && !v.email && !v.whatsapp) { setMatches([]); return; }
+    timer.current = setTimeout(async () => {
+      try {
+        const r = await fetch(`/api/outreach/check?${new URLSearchParams(v)}`);
+        if (r.ok) setMatches((await r.json()).matches || []);
+      } catch {}
+    }, 300);
+    return () => clearTimeout(timer.current);
+  }, [v]);
+
+  const on = (k) => (e) => { setV((p) => ({ ...p, [k]: e.target.value })) };
+  const dnc = matches.find((m) => m.status === "do_not_contact");
+
+  return (
+    <form action={action} className="space-y-4">
+      {matches.map((m) => (
+        <div key={m.id} className="rounded-xl border border-brick bg-red-50 p-4 text-sm text-brick">
+          <b>{m.status === "do_not_contact" ? "DO NOT CONTACT." : "Already in your list."}</b>{" "}
+          {m.name}: {m.last_contacted_at ? `contacted on ${d(m.last_contacted_at)} via ${m.last_channel || "—"}. ` : "added but not contacted yet. "}
+          Status: {m.status.replace(/_/g, " ")}. Next follow-up: {d(m.next_followup_at)}. <span className="opacity-70">({m.reason})</span>{" "}
+          <Link href={`/admin/outreach/company/${m.id}`} className="font-semibold underline">Open company</Link>
+        </div>
+      ))}
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div><label className={lab}>Company name</label><input name="name" className={field} /></div>
+        <div><label className={lab}>Website</label><input name="website" value={v.website} onChange={on("website")} placeholder="https://www.example.com" className={field} /></div>
+        <div><label className={lab}>Email</label><input name="email" value={v.email} onChange={on("email")} className={field} /></div>
+        <div><label className={lab}>WhatsApp number</label><input name="whatsapp" value={v.whatsapp} onChange={on("whatsapp")} placeholder="0300 1234567 or +44…" className={field} /></div>
+      </div>
+      <div><label className={lab}>Notes</label><textarea name="notes" rows={3} className={field} /></div>
+      {state?.error && <p className="text-sm text-brick">{state.error}</p>}
+      <div className="flex flex-wrap gap-3">
+        {matches.length === 0 && <button disabled={pending} className="rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-ink disabled:opacity-50">{pending ? "Saving…" : "Save lead"}</button>}
+        {matches.length > 0 && !dnc && (
+          <button disabled={pending} name="force" value="1" className="rounded-full border border-brick px-5 py-2.5 text-sm font-semibold text-brick hover:bg-red-50 disabled:opacity-50">Add anyway</button>
+        )}
+      </div>
+    </form>
+  );
+}
