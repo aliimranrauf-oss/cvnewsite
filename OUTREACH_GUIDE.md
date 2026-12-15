@@ -1,3 +1,5 @@
+> **Sales upgrade:** team logins, pipeline, send-from-dashboard, AI assistant, enquiries and stats are described in `SALES_UPGRADE.md`. This guide still applies to Today, Add lead, WhatsApp log, Import, Templates and Settings.
+
 # Outreach: how every feature works
 
 Open /admin/outreach. Your daily routine takes 5 minutes: **Today** screen, top to bottom.

@@ -1,3 +1,5 @@
+> **Update (Sales upgrade):** the outreach tracker became a shared 2-person sales system (leads pipeline, send from dashboard, AI writing assistant, enquiries admin, team logins). Run `supabase/sales-upgrade.sql` and read `SALES_UPGRADE.md`.
+
 > **Update (AI Receptionist, website voice):**
 > - The voice service is now called **AI Receptionist** (page `/services/ai-receptionist`; the old `/services/ai-call-agent` redirects). It lives on the client's **website** and talks to visitors by voice, like a chatbot that talks. No phone numbers. Phone answering can be quoted separately.
 > - English and Arabic, setup fee plus monthly plan, persona edited by us (call, WhatsApp or form). Simulated demo: `components/VoiceDemo.js`.
