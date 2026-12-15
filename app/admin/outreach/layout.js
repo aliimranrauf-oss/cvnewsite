@@ -1,15 +1,19 @@
-import { requireAdmin } from "../../../lib/outreach/auth";
+import { requireAdmin, getActor } from "../../../lib/outreach/auth";
 import { logoutAction } from "../login/actions";
-import { dbReady } from "../../../lib/outreach/db";
+import { dbReady, count } from "../../../lib/outreach/db";
 import { NavLinks, SearchBox, SubmitButton } from "./Buttons";
 
-export const metadata = { title: "Outreach tracker", robots: { index: false, follow: false } };
+export const metadata = { title: "Sales", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
-
-const nav = [["Today", "/admin/outreach"], ["Add lead", "/admin/outreach/add"], ["Log WhatsApp", "/admin/outreach/whatsapp"], ["Import", "/admin/outreach/import"], ["Templates", "/admin/outreach/templates"], ["Stats", "/admin/outreach/stats"], ["Settings", "/admin/outreach/settings"]];
 
 export default async function OutreachLayout({ children }) {
   await requireAdmin();
+  const [actor, newEnquiries] = await Promise.all([getActor(), count("enquiries", "status=eq.new")]);
+  const nav = [
+    ["Today", "/admin/outreach"], ["Leads", "/admin/outreach/pipeline"], ["Add lead", "/admin/outreach/add"],
+    [newEnquiries ? `Enquiries (${newEnquiries})` : "Enquiries", "/admin/outreach/enquiries"], ["Log WhatsApp", "/admin/outreach/whatsapp"],
+    ["Import", "/admin/outreach/import"], ["Templates", "/admin/outreach/templates"], ["Stats", "/admin/outreach/stats"], ["Settings", "/admin/outreach/settings"],
+  ];
   return (
     <div className="min-h-screen bg-paper">
       <header className="sticky top-0 z-30 border-b border-line bg-white/90 backdrop-blur">
@@ -17,7 +21,7 @@ export default async function OutreachLayout({ children }) {
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-2.5">
               <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand to-sky text-sm font-extrabold text-white shadow-sm">OT</span>
-              <div className="leading-tight"><p className="text-sm font-bold">Outreach</p><p className="text-[11px] text-ink/55">Admin</p></div>
+              <div className="leading-tight"><p className="text-sm font-bold">Sales</p><p className="text-[11px] text-ink/55">{actor?.name || "Admin"}</p></div>
             </div>
             <SearchBox />
             <form action={logoutAction}><SubmitButton pendingText="Leaving…" doneText="Bye">Log out</SubmitButton></form>

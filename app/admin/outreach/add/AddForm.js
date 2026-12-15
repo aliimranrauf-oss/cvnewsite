@@ -3,12 +3,13 @@ import { useActionState, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { createLeadAction } from "../actions";
 import { SubmitButton } from "../Buttons";
+import { SERVICES, LEAD_SOURCES } from "../../../../lib/outreach/constants";
 
 const field = "w-full rounded-xl border border-line bg-white px-3 py-2 text-sm focus:border-brand focus:outline-none";
 const lab = "mb-1 block text-xs font-semibold uppercase tracking-wide text-ink/60";
 const d = (v) => (v ? new Date(v).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) : "—");
 
-export default function AddForm() {
+export default function AddForm({ team = [], meId = "" }) {
   const [state, action, pending] = useActionState(createLeadAction, null);
   const [v, setV] = useState({ website: "", email: "", whatsapp: "" });
   const [matches, setMatches] = useState([]);
@@ -46,6 +47,14 @@ export default function AddForm() {
         <div><label className={lab}>Email</label><input name="email" value={v.email} onChange={on("email")} className={field} /></div>
         <div><label className={lab}>WhatsApp number</label><input name="whatsapp" value={v.whatsapp} onChange={on("whatsapp")} placeholder="0300 1234567 or +44…" className={field} /></div>
       </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div><label className={lab}>Contact person</label><input name="contact_name" className={field} /></div>
+        <div><label className={lab}>Country</label><input name="country" className={field} /></div>
+        <div><label className={lab}>Industry</label><input name="industry" placeholder="e.g. dental clinic" className={field} /></div>
+        <div><label className={lab}>Lead source</label><select name="source" defaultValue="Cold email" className={field}>{LEAD_SOURCES.map((x) => <option key={x}>{x}</option>)}</select></div>
+        <div><label className={lab}>Assigned to</label><select name="assigned_to" defaultValue={meId} className={field}><option value="">Unassigned</option>{team.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}</select></div>
+      </div>
+      <div><label className={lab}>Services they may want</label><div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">{SERVICES.map((x) => <label key={x} className="flex items-center gap-1.5"><input type="checkbox" name="services" value={x} /> {x}</label>)}</div></div>
       <div><label className={lab}>Notes</label><textarea name="notes" rows={3} className={field} /></div>
       {state?.error && <p className="text-sm text-brick">{state.error}</p>}
       <div className="flex flex-wrap gap-3">

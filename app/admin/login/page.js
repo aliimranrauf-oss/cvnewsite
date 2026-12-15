@@ -13,7 +13,7 @@ export default function Login() {
       <div className="w-full max-w-sm rounded-3xl border border-line bg-white p-7 shadow-[0_10px_40px_rgba(10,20,48,0.08)]">
         <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-brand to-sky text-base font-extrabold text-white shadow-sm">OT</span>
         <h1 className="mt-4 text-2xl font-bold tracking-tight">Admin login</h1>
-        <p className="mt-1 text-sm text-ink/60">Outreach tracker. Only you can enter.</p>
+        <p className="mt-1 text-sm text-ink/60">Sales dashboard. Team members only.</p>
         <form action={action} className="mt-6 space-y-3">
           <input name="email" type="email" required autoComplete="username" placeholder="Email" className={field} />
           <input name="password" type="password" required autoComplete="current-password" placeholder="Password" className={field} />
