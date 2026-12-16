@@ -5,6 +5,7 @@ import { PIPELINE, STATUSES, SERVICES, TERMINAL, label as statusLabel } from "..
 import { getActor, getTeam } from "../../../../lib/outreach/auth";
 import { Badge, Chip, card, input } from "../ui";
 import { NavButton } from "../Buttons";
+import ScrollRow from "./ScrollRow";
 
 export const metadata = { title: "Leads" };
 
@@ -32,14 +33,14 @@ export default async function Leads({ searchParams }) {
         <NavButton href="/admin/outreach/add" variant="primary" size="md">+ Add lead</NavButton>
       </div>
 
-      <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+      <ScrollRow>
         <Link href={link({ status: "" })} className={`shrink-0 rounded-xl border px-3 py-2 text-center text-xs font-semibold ${!status ? "border-ink bg-ink text-white" : "border-line bg-white hover:bg-mint"}`}><span className="block text-lg font-bold leading-none">{all.length}</span>All</Link>
         {PIPELINE.map((s) => (
           <Link key={s} href={link({ status: status === s ? "" : s })} className={`shrink-0 rounded-xl border px-3 py-2 text-center text-xs font-semibold ${status === s ? "border-ink bg-ink text-white" : "border-line bg-white hover:bg-mint"}`}>
             <span className="block text-lg font-bold leading-none">{counts[s]}</span>{statusLabel(s)}
           </Link>
         ))}
-      </div>
+      </ScrollRow>
 
       <form className={`${card} flex flex-wrap items-end gap-3`} action="/admin/outreach/pipeline">
         {status && <input type="hidden" name="status" value={status} />}
@@ -54,7 +55,7 @@ export default async function Leads({ searchParams }) {
       {rows.length === 0 ? <p className={`${card} text-sm text-ink/70`}>No leads match.</p> : (
         <div className={`${card} overflow-x-auto !p-0`}>
           <table className="w-full min-w-[720px] text-left text-sm">
-            <thead><tr className="border-b border-line text-xs uppercase text-ink/55"><th className="px-4 py-2.5">Lead</th><th>Status</th><th>Services</th><th>Owner</th><th>Next follow-up</th><th>Last contact</th><th className="pr-4 text-right">Value</th></tr></thead>
+            <thead><tr className="border-b border-line text-xs uppercase text-ink/55"><th className="px-4 py-2.5">Lead</th><th>Status</th><th>Services</th><th>Owner</th><th>Next follow-up</th><th>Last contact</th><th className="text-right">Value</th><th className="px-4 text-right">Email</th></tr></thead>
             <tbody>
               {rows.map((c) => {
                 const overdue = c.next_followup_at && c.next_followup_at < t && !TERMINAL.includes(c.status);
@@ -67,7 +68,8 @@ export default async function Leads({ searchParams }) {
                     <td className="text-xs">{nameOf(c.assigned_to) || <span className="text-ink/40">—</span>}</td>
                     <td className={`text-xs ${overdue ? "font-bold text-brick" : ""}`}>{c.next_followup_at ? fmtDate(c.next_followup_at) : "—"}{overdue ? " (overdue)" : ""}</td>
                     <td className="text-xs">{fmtDate(c.last_contacted_at)}</td>
-                    <td className="pr-4 text-right text-xs">{c.quote_value ? Number(c.quote_value).toLocaleString("en-GB") : "—"}</td>
+                    <td className="text-right text-xs">{c.quote_value ? Number(c.quote_value).toLocaleString("en-GB") : "—"}</td>
+                    <td className="px-4 text-right">{c.status !== "do_not_contact" && <NavButton href={`/admin/outreach/company/${c.id}#composer`} variant="primary">Compose</NavButton>}</td>
                   </tr>
                 );
               })}

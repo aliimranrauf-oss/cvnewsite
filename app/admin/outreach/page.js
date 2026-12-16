@@ -43,7 +43,7 @@ export default async function Today({ searchParams }) {
 
   return (
     <div className="space-y-7">
-      <div className="flex flex-wrap items-center gap-2 text-xs text-ink/60">Show: {pill("all", "Everyone")}{pill("me", "Mine")}{pill("none", "Unassigned")}</div>
+      <div className="flex flex-wrap items-center gap-2 text-xs text-ink/60">Show: {pill("all", "Everyone")}{pill("me", "Mine")}{pill("none", "Unassigned")}<span className="ml-auto"><NavButton href="/admin/outreach/pipeline" variant="primary" size="md">Compose email</NavButton></span></div>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
         <Stat title="Overdue" value={overdueCount} warn={overdueCount > 0} icon="🔥" hint={overdueCount ? "Oldest first below" : "None"} />
         <Stat title="Due today" value={due.length - overdueCount} icon="⏰" color="amber" hint={due.length ? "Do these first" : "All clear"} />
@@ -74,6 +74,7 @@ export default async function Today({ searchParams }) {
                   </div>
                   <div className="flex gap-2">
                     <NavButton href={`/admin/outreach/company/${c.id}`} variant="primary">Open timeline</NavButton>
+                    <NavButton href={`/admin/outreach/company/${c.id}#composer`} variant="primary">Compose</NavButton>
                     <QuickAction action={markOpened} fields={{ id: c.id }} doneText="Dismissed">Dismiss</QuickAction>
                   </div>
                 </div>
@@ -107,6 +108,7 @@ export default async function Today({ searchParams }) {
 
                 <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-3">
                   {live && <NavButton href={`/admin/outreach/company/${c.id}#composer`} variant="primary">✍ Write follow-up</NavButton>}
+                  {!live && <NavButton href={`/admin/outreach/company/${c.id}#composer`} variant="primary">Compose</NavButton>}
                   <FollowUpChannel channel="email" contact={email} draft={drafts.email} companyId={c.id} action={markSent} />
                   <FollowUpChannel channel="whatsapp" contact={wa} draft={drafts.whatsapp} companyId={c.id} action={markSent} />
                   <span className="mx-1 hidden h-5 w-px bg-line sm:block" />
@@ -137,6 +139,7 @@ export default async function Today({ searchParams }) {
                 <NavButton href={`/admin/outreach/company/${c.id}`} className="!border-0 !bg-transparent !p-0 !text-sm !font-semibold hover:!text-brand active:!bg-transparent active:!text-brand">{c.name}</NavButton>
                 <Badge status={c.status} />{nameOf(c.assigned_to) && <Chip>{nameOf(c.assigned_to)}</Chip>}
                 {c.next_action && <span className="truncate text-ink/60">{c.next_action}</span>}
+                <span className="ml-auto"><NavButton href={`/admin/outreach/company/${c.id}#composer`} variant="primary">Compose</NavButton></span>
               </div>
             ))}
           </div>
