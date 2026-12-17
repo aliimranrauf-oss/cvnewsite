@@ -29,7 +29,8 @@ export default function ImportForm() {
 
   return (
     <div className="space-y-4">
-      <input type="file" accept=".csv,text/csv,.pdf,application/pdf" onChange={onFile} className="text-sm" />
+      <p className="text-sm font-bold">Upload a CSV or PDF file</p>
+      <input type="file" aria-label="Upload a CSV or PDF file" accept=".csv,text/csv,.pdf,application/pdf" onChange={onFile} className="block w-full cursor-pointer rounded-xl border-2 border-dashed border-brand bg-mint p-4 text-sm file:mr-4 file:cursor-pointer file:rounded-full file:border-0 file:bg-brand file:px-5 file:py-2.5 file:text-sm file:font-semibold file:text-white" />
       <textarea value={text} onChange={(e) => { setText(e.target.value); setRows(null); }} rows={5} placeholder={"name,website,email,whatsapp\nAcme Ltd,acme.com,hello@acme.com,0300 1234567"} className="w-full rounded-xl border border-line bg-white p-3 font-mono text-xs" />
       <Btn type="button" disabled={!text.trim()} busy={pending && !rows} busyText="Checking…" onClick={preview}>Preview</Btn>
       {msg && <p className="text-sm font-semibold text-emerald-700">{msg}</p>}
