@@ -1,6 +1,6 @@
 "use client";
 import { useState, useTransition } from "react";
-import { previewImport, confirmImport } from "../actions";
+import { previewImport, confirmImport, readPdf } from "../actions";
 import { Btn } from "../Buttons";
 
 const tone = { new: "text-emerald-700", duplicate: "text-amber-700", invalid: "text-brick" };
@@ -12,13 +12,24 @@ export default function ImportForm() {
   const [pending, start] = useTransition();
   const count = (s) => rows?.filter((r) => r.state === s).length || 0;
 
-  const onFile = async (e) => { const f = e.target.files?.[0]; if (f) { setText(await f.text()); setRows(null); setMsg(""); } };
+  const onFile = (e) => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    setRows(null); setMsg("");
+    start(async () => {
+      if (!/\.pdf$/i.test(f.name)) return setText(await f.text());
+      if (f.size > 900_000) return setMsg("Choose a PDF smaller than 900 KB.");
+      const fd = new FormData(); fd.set("file", f);
+      const r = await readPdf(fd);
+      setText(r.csv || ""); setMsg(r.error || "PDF read. Check the lines below, then press Preview.");
+    });
+  };
   const preview = () => start(async () => { const r = await previewImport(text); setRows(r.rows); setMsg(""); });
   const confirm = () => start(async () => { const r = await confirmImport(text); setMsg(`Saved ${r.saved} new leads.`); setRows(null); setText(""); });
 
   return (
     <div className="space-y-4">
-      <input type="file" accept=".csv,text/csv" onChange={onFile} className="text-sm" />
+      <input type="file" accept=".csv,text/csv,.pdf,application/pdf" onChange={onFile} className="text-sm" />
       <textarea value={text} onChange={(e) => { setText(e.target.value); setRows(null); }} rows={5} placeholder={"name,website,email,whatsapp\nAcme Ltd,acme.com,hello@acme.com,0300 1234567"} className="w-full rounded-xl border border-line bg-white p-3 font-mono text-xs" />
       <Btn type="button" disabled={!text.trim()} busy={pending && !rows} busyText="Checking…" onClick={preview}>Preview</Btn>
       {msg && <p className="text-sm font-semibold text-emerald-700">{msg}</p>}

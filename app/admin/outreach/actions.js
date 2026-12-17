@@ -11,6 +11,8 @@ import { logActivity } from "../../../lib/outreach/activity";
 import { normalizePhone, normalizeEmail, normalizeDomain, parseCsv } from "../../../lib/outreach/normalize";
 import { syncGmail } from "../../../lib/outreach/gmail";
 import { sendViaGmail, sendConfigured } from "../../../lib/outreach/send";
+import { normalizeRow, extraFields, linesToCsv } from "../../../lib/outreach/importfields";
+import { getDocumentProxy } from "unpdf";
 import { aiWrite } from "../../../lib/outreach/ai";
 
 const str = (fd, k, max = 5000) => String(fd.get(k) || "").trim().slice(0, max);
@@ -278,7 +280,7 @@ const dupOf = (idx, l, matchDomain) => idx.domain.get(l.domain) || idx.email.get
 async function classify(text) {
   const { matchableEmailDomain } = await import("../../../lib/outreach/normalize");
   const s = await getSettings(); const idx = await buildIndex();
-  const rows = parseCsv(text).slice(0, 1000);
+  const rows = parseCsv(text).slice(0, 1000).map(normalizeRow);
   return rows.map((r, i) => {
     const l = cleanLead({ name: r.name, website: r.website, email: r.email, whatsapp: r.whatsapp }, s.default_country_code);
     const base = { n: i + 2, lead: l, raw: r };
@@ -290,6 +292,21 @@ async function classify(text) {
     return { ...base, state: "new", note: "" };
   });
 }
+export async function readPdf(fd) {
+  await me();
+  const file = fd.get("file");
+  if (!file || file.size > 900_000) return { error: "Choose a PDF smaller than 900 KB." };
+  try {
+    const pdf = await getDocumentProxy(new Uint8Array(await file.arrayBuffer()));
+    let text = "";
+    for (let n = 1; n <= pdf.numPages; n++) {
+      const { items } = await (await pdf.getPage(n)).getTextContent();
+      text += items.map((i) => i.str + (i.hasEOL ? "\n" : " ")).join("") + "\n";
+    }
+    const csv = linesToCsv(text.split("\n"));
+    return csv ? { csv } : { error: "No emails, websites or phone numbers found. A scanned (picture) PDF cannot be read." };
+  } catch { return { error: "Could not read this PDF." }; }
+}
 export async function previewImport(text) {
   await me();
   const rows = await classify(String(text || ""));
@@ -299,7 +316,7 @@ export async function confirmImport(text) {
   const actor = await me();
   const rows = (await classify(String(text || ""))).filter((r) => r.state === "new").slice(0, 300);
   let saved = 0;
-  for (const r of rows) { const { company } = await createCompany(r.lead, { status: "new", fields: { source: "CSV import", assigned_to: actor?.id || null } }); if (company) saved++; }
+  for (const r of rows) { const { company } = await createCompany(r.lead, { status: "new", notes: String(r.raw.notes || "").slice(0, 10000), fields: { ...extraFields(r.raw), assigned_to: actor?.id || null } }); if (company) saved++; }
   refresh();
   return { saved };
 }

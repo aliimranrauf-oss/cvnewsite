@@ -35,7 +35,7 @@ export default async function Leads({ searchParams }) {
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div><h1 className="text-2xl font-bold">Leads</h1><p className="text-sm text-ink/65">{all.length} lead{all.length === 1 ? "" : "s"} in this view. Tap a stage to filter.</p></div>
-        <NavButton href="/admin/outreach/add" variant="primary" size="md">+ Add lead</NavButton>
+        <div className="flex gap-2"><NavButton href="/admin/outreach/import" size="md">Import CSV / PDF</NavButton><NavButton href="/admin/outreach/add" variant="primary" size="md">+ Add lead</NavButton></div>
       </div>
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-6">
