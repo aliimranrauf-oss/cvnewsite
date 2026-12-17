@@ -129,6 +129,7 @@ export function FollowUpChannel({ channel, contact, draft, companyId, action, la
       try {
         const fd = new FormData();
         fd.set("id", companyId); fd.set("channel", channel); fd.set("body", draft.body || ""); fd.set("subject", draft.subject || "");
+        (draft.services || []).forEach((x) => fd.append("services", x));
         await action(fd);
         setStep("done");
         if (hide) setTimeout(hide, 650);

@@ -12,6 +12,7 @@ import { Badge, ChannelTag, Chip, card, input, label } from "../../ui";
 import { SubmitButton, NavButton, FollowUpChannel } from "../../Buttons";
 import CopyTemplate from "./CopyTemplate";
 import Composer from "./Composer";
+import WhatsAppComposer from "./WhatsAppComposer";
 
 export default async function Company({ params, searchParams }) {
   const { id } = await params;
@@ -38,7 +39,7 @@ export default async function Company({ params, searchParams }) {
   const em = contacts.find((x) => x.type === "email");
   const followup = c.last_contacted_at != null;
   const lastMail = messages.find((m) => m.channel === "email");
-  const drafts = buildDrafts({ templates, company: c.name, domain: c.domain, followup, n: c.followup_count + 1, lastEmailSubject: lastMail?.subject });
+  const drafts = buildDrafts({ templates, company: c.name, domain: c.domain, followup, n: c.followup_count + 1, lastEmailSubject: lastMail?.subject, services: c.services });
   const hid = <input type="hidden" name="id" value={c.id} />;
   const sel = (n, opts, cur, fmt = (o) => (o ? o.replace(/_/g, " ") : "—")) => <select name={n} defaultValue={cur || ""} className={`${input} !w-auto`}>{opts.map((o) => <option key={o} value={o}>{fmt(o)}</option>)}</select>;
   const tones = { red: "border-red-300 bg-red-50 text-brick", amber: "border-amber-300 bg-amber-50 text-amber-900", blue: "border-sky-200 bg-sky-50 text-sky-900" };
@@ -88,7 +89,7 @@ export default async function Company({ params, searchParams }) {
               emails={contacts.filter((x) => x.type === "email").map((x) => x.value).sort((a, b) => (b === to?.toLowerCase()) - (a === to?.toLowerCase()))} templates={emailTemplates} categories={TEMPLATE_CATEGORIES}
               senders={settings.sender_addresses || []} defaultFrom={settings.send_from || ""} aiOn={aiConfigured()} sendOn={sendConfigured()}
               hasThread={messages.some((m) => m.channel === "email" && m.gmail_thread_id)} lastSubject={lastMail?.subject || ""} followup={followup}
-              signature={settings.signature || ""} footer={settings.unsubscribe_footer || ""} sentToday={sentRows.length} limit={settings.daily_send_limit}
+              signature={settings.signature || ""} footer={settings.unsubscribe_footer || ""} sentToday={sentRows.length} limit={settings.daily_send_limit} initialServices={c.services || []}
             />}
       </div>
 
@@ -117,7 +118,12 @@ export default async function Company({ params, searchParams }) {
           <NavButton href={`/admin/outreach/whatsapp?company=${c.id}${wa ? `&number=${encodeURIComponent(wa.value)}` : ""}`}>Log WhatsApp by hand</NavButton>
         </div>
         <p className="mt-2 text-[11px] text-ink/50">Gmail / WhatsApp open with the message written. After you send it, press the amber button so the next follow-up date moves forward.</p>
-        <details className="mt-3"><summary className="cursor-pointer text-sm font-semibold text-ink/70">Copy a template</summary><div className="mt-2"><CopyTemplate templates={templates} company={c.name} domain={c.domain || ""} /></div></details>
+        <details className="mt-3"><summary className="cursor-pointer text-sm font-semibold text-ink/70">WhatsApp message by service</summary><div className="mt-2">
+          {c.status === "do_not_contact"
+            ? <p className="text-sm text-brick">This lead is marked Do not contact.</p>
+            : <WhatsAppComposer companyId={c.id} company={c.name} domain={c.domain || ""} firstName={(c.contact_name || "").split(" ")[0]} contact={wa?.value} templates={templates} initialServices={c.services || []} initialKind={followup ? "followup" : "first"} initialText={c.services?.length ? drafts.whatsapp.body : ""} action={markSent} />}
+        </div></details>
+        <details className="mt-3"><summary className="cursor-pointer text-sm font-semibold text-ink/70">Copy a template</summary><div className="mt-2"><CopyTemplate templates={templates} company={c.name} domain={c.domain || ""} services={c.services || []} /></div></details>
       </div>
 
       <form action={saveNotes} className={card}>{hid}

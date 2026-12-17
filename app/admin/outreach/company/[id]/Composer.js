@@ -5,12 +5,14 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { sendEmailAction, aiAssistAction } from "../../actions";
 import { Btn } from "../../Buttons";
+import ServicePicker from "./ServicePicker";
+import { buildServiceMessage, serviceVars } from "../../../../../lib/outreach/servicecopy";
 
 const fill = (text, vars) => String(text || "").replace(/\{\{\s*(\w+)\s*\}\}/g, (m, k) => (vars[k] ? vars[k] : m));
 const cls = "w-full rounded-xl border border-line bg-white px-3 py-2 text-sm focus:border-brand focus:outline-none";
 const lab = "mb-1 block text-xs font-semibold uppercase tracking-wide text-ink/60";
 
-export default function Composer({ companyId, company, domain, firstName, emails, templates, categories, senders, defaultFrom, aiOn, sendOn, hasThread, lastSubject, followup, signature, footer, sentToday, limit }) {
+export default function Composer({ companyId, company, domain, firstName, emails, templates, categories, senders, defaultFrom, aiOn, sendOn, hasThread, lastSubject, followup, signature, footer, sentToday, limit, initialServices }) {
   const router = useRouter();
   const [to, setTo] = useState(emails[0] || "");
   const [cc, setCc] = useState("");
@@ -29,13 +31,24 @@ export default function Composer({ companyId, company, domain, firstName, emails
   const [msg, setMsg] = useState(null);
   const [, start] = useTransition();
 
-  const vars = { name: person || "there", first_name: person || "there", company, business_name: company, domain, website: domain };
+  const [services, setServices] = useState(initialServices);
+  const [kind, setKind] = useState(followup ? "followup" : "first");
+  const [auto, setAuto] = useState(null); // last generated text, so hand edits are never overwritten silently
+  const vars = { ...serviceVars(services), name: person || "there", first_name: person || "there", company, business_name: company, domain, website: domain };
+  const generate = (s, k) => {
+    const m = buildServiceMessage({ services: s, kind: k, templates, name: person, company, domain, lastSubject });
+    if (!m) return;
+    setSubject(m.subject); setBody(m.body); setTemplateId(m.templateId); setAuto({ subject: m.subject, body: m.body }); setAiUsed(false);
+  };
+  const untouched = (!subject && !body) || (auto && auto.subject === subject && auto.body === body);
+  const changeServices = (s, k) => { setServices(s); setKind(k); if (untouched) generate(s, k); };
   const applyTemplate = (id) => {
     setTemplateId(id);
     const t = templates.find((x) => x.id === id);
     if (!t) return;
     setSubject(fill(t.subject, vars) || (followup && lastSubject ? (/^re:/i.test(lastSubject) ? lastSubject : `Re: ${lastSubject}`) : ""));
     setBody(fill(t.body, vars));
+    setAuto(null);
   };
 
   const ai = (mode) => {
@@ -55,7 +68,7 @@ export default function Composer({ companyId, company, domain, firstName, emails
     setMsg(null); setBusy("send");
     start(async () => {
       try {
-        const r = await sendEmailAction({ companyId, to, cc, from, subject, body, templateId, inThread, includeFooter: footerOn, aiAssisted: aiUsed, confirmDup });
+        const r = await sendEmailAction({ companyId, to, cc, from, subject, body, templateId, services, inThread, includeFooter: footerOn, aiAssisted: aiUsed, confirmDup });
         if (r?.warn) { setStep("dup"); setMsg({ bad: true, text: r.message }); }
         else if (r?.error) { setStep("edit"); setMsg({ bad: true, text: r.error }); }
         else { setStep("sent"); setMsg({ text: r.warning || "Sent. It is saved in the timeline and replies will appear here." }); setBody(""); setSubject(""); setTemplateId(""); setAiUsed(false); router.refresh(); }
@@ -72,6 +85,8 @@ export default function Composer({ companyId, company, domain, firstName, emails
 
   return (
     <div className="space-y-3">
+      <ServicePicker services={services} kind={kind} onChange={changeServices} />
+      {services.length > 0 && !untouched && <button type="button" onClick={() => generate(services, kind)} className="text-xs font-semibold text-brand hover:underline">Replace my text with a message for the ticked services</button>}
       <div className="grid gap-3 sm:grid-cols-2">
         <div><span className={lab}>To</span>
           <input list="lead-emails" value={to} onChange={(e) => setTo(e.target.value)} placeholder="name@company.com" className={cls} />

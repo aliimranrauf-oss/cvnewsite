@@ -93,7 +93,7 @@ export default async function Today({ searchParams }) {
             const n = c.followup_count + 1;
             const live = ACTIVE.includes(c.status);
             const email = contactOf(c, "email"), wa = contactOf(c, "whatsapp");
-            const drafts = buildDrafts({ templates, company: c.name, domain: c.domain, followup: true, n, lastEmailSubject: m?.channel === "email" ? m.subject : null });
+            const drafts = buildDrafts({ templates, company: c.name, domain: c.domain, followup: true, n, lastEmailSubject: m?.channel === "email" ? m.subject : null, services: c.services });
             return (
               <Row key={c.id} className={`${card} !border-l-4 !p-4 ${overdue ? "!border-l-brick" : "!border-l-amber-400"}`}>
                 <div className="min-w-0">

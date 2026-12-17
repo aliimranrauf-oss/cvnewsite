@@ -152,6 +152,9 @@ export async function markSent(fd) {
     channel, subject: str(fd, "subject", 300) || null, body: str(fd, "body", 10000) || "(marked as sent manually)",
     source: "manual", contactId: contact?.id || null, followup: c.last_contacted_at != null, sentBy: a?.id || null,
   });
+  // Remember what was offered, so the next follow-up talks about the same services.
+  const services = fd.getAll("services").map(String).filter((x) => SERVICES.includes(x));
+  if (services.length) await touch(id, { services });
   refresh();
 }
 
@@ -221,6 +224,8 @@ export async function sendEmailAction(p) {
     templateId: isUuid(p.templateId) ? p.templateId : null, followup: c.last_contacted_at != null, sentBy: actor?.id || null,
     cc: cc.join(", ") || null, toAddress: to, aiAssisted: Boolean(p.aiAssisted),
   });
+  const services = Array.isArray(p.services) ? p.services.map(String).filter((x) => SERVICES.includes(x)) : [];
+  if (services.length) await touch(c.id, { services });
   refresh();
   if (r.error) return { ok: true, warning: "Email was sent, but saving it to the timeline failed. Press Sync Gmail now." };
   return { ok: true };

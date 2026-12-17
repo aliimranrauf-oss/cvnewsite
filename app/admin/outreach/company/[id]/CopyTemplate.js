@@ -1,15 +1,16 @@
 "use client";
 import { useState } from "react";
+import { serviceVars } from "../../../../../lib/outreach/servicecopy";
 
 const fill = (text, vars) => String(text || "").replace(/\{\{\s*(\w+)\s*\}\}/g, (m, k) => (vars[k] ? vars[k] : m));
 
-export default function CopyTemplate({ templates, company, domain }) {
+export default function CopyTemplate({ templates, company, domain, services }) {
   const [id, setId] = useState(templates[0]?.id || "");
   const [person, setPerson] = useState("");
   const [done, setDone] = useState(false);
   if (!templates.length) return <p className="text-sm text-ink/60">No templates yet. Add some under Templates.</p>;
   const t = templates.find((x) => x.id === id);
-  const vars = { name: person || "there", first_name: person || "there", company, business_name: company, domain, website: domain };
+  const vars = { ...serviceVars(services), name: person || "there", first_name: person || "there", company, business_name: company, domain, website: domain };
   const copy = async () => {
     const text = (t.subject ? `Subject: ${fill(t.subject, vars)}\n\n` : "") + fill(t.body, vars);
     try { await navigator.clipboard.writeText(text); setDone(true); setTimeout(() => setDone(false), 1500); } catch { window.prompt("Copy:", text); }
