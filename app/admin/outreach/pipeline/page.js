@@ -5,7 +5,12 @@ import { PIPELINE, STATUSES, SERVICES, TERMINAL, label as statusLabel } from "..
 import { getActor, getTeam } from "../../../../lib/outreach/auth";
 import { Badge, Chip, card, input } from "../ui";
 import { NavButton } from "../Buttons";
-import ScrollRow from "./ScrollRow";
+import Icon from "../icons";
+
+const STAGE = {
+  all: ["#1560e8", "leads"], new: ["#2563eb", "add"], contacted: ["#0891b2", "compose"], followup_due: ["#ea580c", "clock"], replied: ["#16a34a", "enquiries"], interested: ["#db2777", "star"],
+  demo_requested: ["#7c3aed", "today"], proposal_sent: ["#4f46e5", "templates"], negotiation: ["#9333ea", "settings"], won: ["#059669", "check"], lost: ["#64748b", "close"], not_interested: ["#64748b", "close"],
+};
 
 export const metadata = { title: "Leads" };
 
@@ -33,23 +38,33 @@ export default async function Leads({ searchParams }) {
         <NavButton href="/admin/outreach/add" variant="primary" size="md">+ Add lead</NavButton>
       </div>
 
-      <ScrollRow>
-        <Link href={link({ status: "" })} className={`shrink-0 rounded-xl border px-3 py-2 text-center text-xs font-semibold ${!status ? "border-ink bg-ink text-white" : "border-line bg-white hover:bg-mint"}`}><span className="block text-lg font-bold leading-none">{all.length}</span>All</Link>
-        {PIPELINE.map((s) => (
-          <Link key={s} href={link({ status: status === s ? "" : s })} className={`shrink-0 rounded-xl border px-3 py-2 text-center text-xs font-semibold ${status === s ? "border-ink bg-ink text-white" : "border-line bg-white hover:bg-mint"}`}>
-            <span className="block text-lg font-bold leading-none">{counts[s]}</span>{statusLabel(s)}
-          </Link>
-        ))}
-      </ScrollRow>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-6">
+        {["all", ...PIPELINE].map((k) => {
+          const [color, icon] = STAGE[k];
+          const on = k === "all" ? !status : status === k;
+          return (
+            <Link key={k} href={link({ status: k === "all" || on ? "" : k })} aria-current={on ? "true" : undefined}
+              className="rounded-2xl border-2 p-3 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+              style={{ borderColor: on ? color : "transparent", background: on ? `color-mix(in srgb, ${color} 12%, white)` : "white" }}>
+              <span className="flex items-center justify-between">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl text-white" style={{ background: color }}><Icon name={icon} /></span>
+                <span className="text-2xl font-bold">{k === "all" ? all.length : counts[k]}</span>
+              </span>
+              <span className="mt-2 block text-xs font-semibold text-ink/70">{k === "all" ? "All" : statusLabel(k)}</span>
+            </Link>
+          );
+        })}
+      </div>
 
-      <form className={`${card} flex flex-wrap items-end gap-3`} action="/admin/outreach/pipeline">
+      <form key={`${who}|${service}|${text}`} className={`${card} flex flex-wrap items-end gap-3`} action="/admin/outreach/pipeline">
         {status && <input type="hidden" name="status" value={status} />}
         <div className="min-w-[180px] flex-1"><span className="mb-1 block text-xs font-semibold uppercase text-ink/60">Search</span><input name="q" defaultValue={text} placeholder="Company, contact or website" className={input} /></div>
         <div><span className="mb-1 block text-xs font-semibold uppercase text-ink/60">Owner</span>
           <select name="who" defaultValue={who} className={`${input} !w-auto`}><option value="all">Everyone</option><option value="me">Mine</option><option value="none">Unassigned</option>{team.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}</select></div>
         <div><span className="mb-1 block text-xs font-semibold uppercase text-ink/60">Service</span>
           <select name="service" defaultValue={service} className={`${input} !w-auto`}><option value="">Any</option>{SERVICES.map((s) => <option key={s}>{s}</option>)}</select></div>
-        <button className="rounded-full border border-brand bg-brand px-4 py-2 text-sm font-semibold text-white active:scale-95">Apply</button>
+        <button className="rounded-full border border-brand bg-brand px-4 py-2 text-sm font-semibold text-white active:scale-95">Apply filters</button>
+        <Link href="/admin/outreach/pipeline" className="px-2 py-2 text-sm font-semibold text-ink/60 hover:text-ink">Reset</Link>
       </form>
 
       {rows.length === 0 ? <p className={`${card} text-sm text-ink/70`}>No leads match.</p> : (
@@ -64,7 +79,7 @@ export default async function Leads({ searchParams }) {
                     <td className="px-4 py-2.5"><Link href={`/admin/outreach/company/${c.id}`} className="font-semibold hover:text-brand">{c.name}</Link>{c.unread_reply && <span className="ml-1.5"><Chip tone="green">new reply</Chip></span>}
                       <p className="text-xs text-ink/55">{[c.contact_name, c.country].filter(Boolean).join(" · ")}</p></td>
                     <td><Badge status={c.status} /></td>
-                    <td className="text-xs">{(c.services || []).join(", ") || "—"}</td>
+                    <td className="text-xs">{c.services?.length ? <span className="flex flex-wrap gap-1">{c.services.map((x) => <Chip key={x} tone="blue">{x}</Chip>)}</span> : "—"}</td>
                     <td className="text-xs">{nameOf(c.assigned_to) || <span className="text-ink/40">—</span>}</td>
                     <td className={`text-xs ${overdue ? "font-bold text-brick" : ""}`}>{c.next_followup_at ? fmtDate(c.next_followup_at) : "—"}{overdue ? " (overdue)" : ""}</td>
                     <td className="text-xs">{fmtDate(c.last_contacted_at)}</td>

@@ -1,6 +1,6 @@
 import { label as statusLabel } from "../../../lib/outreach/constants";
 // Small shared UI bits for the outreach admin (Tailwind classes only, no extra deps).
-export const card = "rounded-2xl border border-line bg-white p-5 shadow-[0_1px_2px_rgba(10,20,48,0.04)]";
+export const card = "o-card rounded-2xl border border-line bg-white p-5 shadow-[0_1px_2px_rgba(10,20,48,0.04)]";
 export const input = "w-full rounded-xl border border-line bg-white px-3 py-2 text-sm transition-shadow focus:border-brand focus:shadow-[0_0_0_3px_rgba(21,96,232,0.12)] focus:outline-none";
 // Class strings for plain <Link>s / legacy use. For real buttons use SubmitButton / Btn / NavButton from ./Buttons.
 export const btn = "inline-flex items-center justify-center rounded-full border border-brand bg-brand px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all duration-150 hover:bg-ink active:scale-95 active:bg-navy disabled:opacity-50";
@@ -8,9 +8,9 @@ export const btnGhost = "inline-flex items-center justify-center rounded-full bo
 export const label = "mb-1 block text-xs font-semibold uppercase tracking-wide text-ink/60";
 
 const tone = {
-  new: "bg-slate-100 text-slate-700", contacted: "bg-blue-50 text-blue-700", followup_due: "bg-amber-100 text-amber-800",
-  replied: "bg-emerald-100 text-emerald-800", interested: "bg-emerald-100 text-emerald-800", won: "bg-emerald-600 text-white",
-  demo_requested: "bg-violet-100 text-violet-800", proposal_sent: "bg-indigo-100 text-indigo-800", negotiation: "bg-orange-100 text-orange-800", lost: "bg-slate-300 text-slate-700",
+  new: "bg-blue-100 text-blue-800", contacted: "bg-cyan-100 text-cyan-800", followup_due: "bg-orange-100 text-orange-800",
+  replied: "bg-green-100 text-green-800", interested: "bg-pink-100 text-pink-800", won: "bg-emerald-600 text-white",
+  demo_requested: "bg-violet-100 text-violet-800", proposal_sent: "bg-indigo-100 text-indigo-800", negotiation: "bg-purple-100 text-purple-800", lost: "bg-slate-300 text-slate-700",
   not_interested: "bg-slate-200 text-slate-600", bad_email: "bg-red-100 text-red-700", closed: "bg-slate-200 text-slate-600", do_not_contact: "bg-red-600 text-white",
 };
 export function Badge({ status }) {

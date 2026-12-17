@@ -8,9 +8,9 @@ const field = "w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-
 export default function Login() {
   const [state, action] = useActionState(loginAction, null);
   return (
-    <main className="flex min-h-screen items-center justify-center bg-gradient-to-b from-mint to-paper px-5">
+    <main className="flex min-h-screen items-center justify-center bg-ink px-5">
       <meta name="robots" content="noindex,nofollow" />
-      <div className="w-full max-w-sm rounded-3xl border border-line bg-white p-7 shadow-[0_10px_40px_rgba(10,20,48,0.08)]">
+      <div className="w-full max-w-sm rounded-3xl border-2 border-t-8 border-brand/60 bg-white p-7 shadow-[0_10px_40px_rgba(10,20,48,0.08)]">
         <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-brand to-sky text-base font-extrabold text-white shadow-sm">OT</span>
         <h1 className="mt-4 text-2xl font-bold tracking-tight">Admin login</h1>
         <p className="mt-1 text-sm text-ink/60">Sales dashboard. Team members only.</p>

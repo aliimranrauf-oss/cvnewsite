@@ -1,0 +1,11 @@
+/* Admin only. --accent is set per page by Shell.js. */
+.admin-ui { background: #f4f7fd; }
+.admin-ui main h1 { font-size: 1.75rem; letter-spacing: -0.02em; border-left: 6px solid var(--accent); padding-left: 0.75rem; line-height: 1.2; }
+.admin-ui .o-card { border: 1px solid color-mix(in srgb, var(--accent) 28%, white); border-top: 4px solid var(--accent); box-shadow: 0 6px 20px rgb(10 20 48 / 0.06); }
+.admin-ui .o-card h2, .admin-ui main section > h2 { color: color-mix(in srgb, var(--accent) 75%, black); }
+.admin-ui main section { border: 1px solid color-mix(in srgb, var(--accent) 28%, white); border-radius: 1.25rem; background: color-mix(in srgb, var(--accent) 6%, white); padding: 1rem; }
+.admin-ui main form.space-y-4:not(.o-card), .admin-ui main div.space-y-4:has(> input[type="file"]) { border: 1px solid color-mix(in srgb, var(--accent) 28%, white); border-top: 4px solid var(--accent); border-radius: 1rem; background: white; padding: 1.25rem; }
+.admin-ui thead tr { background: color-mix(in srgb, var(--accent) 8%, white); }
+.admin-ui th, .admin-ui td { padding: 0.75rem 0.625rem; }
+.admin-ui th:first-child, .admin-ui td:first-child { padding-left: 1rem; }
+.admin-ui tbody tr:hover { background: color-mix(in srgb, var(--accent) 5%, white); }

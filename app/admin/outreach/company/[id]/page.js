@@ -13,8 +13,9 @@ import { SubmitButton, NavButton, FollowUpChannel } from "../../Buttons";
 import CopyTemplate from "./CopyTemplate";
 import Composer from "./Composer";
 
-export default async function Company({ params }) {
+export default async function Company({ params, searchParams }) {
   const { id } = await params;
+  const { to } = await searchParams;
   const [c] = await select("ot_companies", `id=eq.${q(id)}`);
   if (!c) notFound();
   const startOfToday = encodeURIComponent(localToIso(`${today()}T00:00`));
@@ -84,7 +85,7 @@ export default async function Company({ params }) {
           ? <p className="rounded-xl bg-red-50 p-3 text-sm text-brick">This lead is marked Do not contact. Sending is blocked.</p>
           : <Composer
               companyId={c.id} company={c.name} domain={c.domain || ""} firstName={(c.contact_name || "").split(" ")[0]}
-              emails={contacts.filter((x) => x.type === "email").map((x) => x.value)} templates={emailTemplates} categories={TEMPLATE_CATEGORIES}
+              emails={contacts.filter((x) => x.type === "email").map((x) => x.value).sort((a, b) => (b === to?.toLowerCase()) - (a === to?.toLowerCase()))} templates={emailTemplates} categories={TEMPLATE_CATEGORIES}
               senders={settings.sender_addresses || []} defaultFrom={settings.send_from || ""} aiOn={aiConfigured()} sendOn={sendConfigured()}
               hasThread={messages.some((m) => m.channel === "email" && m.gmail_thread_id)} lastSubject={lastMail?.subject || ""} followup={followup}
               signature={settings.signature || ""} footer={settings.unsubscribe_footer || ""} sentToday={sentRows.length} limit={settings.daily_send_limit}

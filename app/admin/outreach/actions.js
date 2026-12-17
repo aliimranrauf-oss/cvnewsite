@@ -61,6 +61,29 @@ export async function createLeadAction(_prev, fd) {
   redirect(`/admin/outreach/company/${company.id}`);
 }
 
+/** Compose to any address: open the matching lead's composer, creating the lead first if it is new. */
+export async function startEmailAction(fd) {
+  const actor = await me();
+  const s = await getSettings();
+  const lead = cleanLead({ name: str(fd, "name", 200), website: "", email: str(fd, "email", 200), whatsapp: "" }, s.default_country_code);
+  const fail = (msg) => redirect(`/admin/outreach/compose?error=${encodeURIComponent(msg)}`);
+  if (lead.problems.length || !lead.email) fail("Please enter a valid email address.");
+  const matches = await findMatches({ email: lead.email });
+  const dnc = blocked(matches);
+  if (dnc) fail(`Blocked: ${dnc.company.name} is marked Do not contact.`);
+  let company = matches[0]?.company;
+  // A match on the email's domain alone may not have this address saved yet.
+  if (company) await addContact(company.id, "email", lead.email);
+  else {
+    const made = await createCompany(lead, { fields: { source: "Cold email", assigned_to: actor?.id || null } });
+    if (made.error) fail(made.error);
+    company = made.company;
+    await logActivity(company.id, "created", actor, { body: "Lead added from Compose" });
+  }
+  refresh();
+  redirect(`/admin/outreach/company/${company.id}?to=${encodeURIComponent(lead.email)}#composer`);
+}
+
 // ---------- company actions (plain forms with hidden id) ----------
 export async function setStatus(fd) { const a = await me(); await moveStatus(await getCompany(str(fd, "id", 60)), str(fd, "status", 30), a); refresh(); }
 export async function setFollowupDate(fd) {
