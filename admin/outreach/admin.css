@@ -1,0 +1,16 @@
+/* Colour-coded sections for the admin only (not loaded on the public site). */
+.admin-ui { --accent: #1560e8; }
+.admin-ui main > div > :nth-child(5n+2), .admin-ui .grid > :nth-child(5n+2) { --accent: #7c3aed; }
+.admin-ui main > div > :nth-child(5n+3), .admin-ui .grid > :nth-child(5n+3) { --accent: #059669; }
+.admin-ui main > div > :nth-child(5n+4), .admin-ui .grid > :nth-child(5n+4) { --accent: #d97706; }
+.admin-ui main > div > :nth-child(5n), .admin-ui .grid > :nth-child(5n) { --accent: #db2777; }
+
+.admin-ui .o-card { border: 2px solid color-mix(in srgb, var(--accent) 45%, white); border-top: 6px solid var(--accent); }
+.admin-ui .o-card h2 { color: color-mix(in srgb, var(--accent) 75%, black); }
+
+/* Sections made of a heading plus separate rows get their own tinted panel. */
+.admin-ui main section { border: 2px solid color-mix(in srgb, var(--accent) 45%, white); border-left: 6px solid var(--accent); border-radius: 1rem; background: color-mix(in srgb, var(--accent) 5%, white); padding: 0.875rem; }
+.admin-ui main section > h2 { color: color-mix(in srgb, var(--accent) 75%, black); }
+
+/* Add lead, Log WhatsApp and Import forms, which have no card of their own. */
+.admin-ui main form.space-y-4:not(.o-card), .admin-ui main div.space-y-4:has(> input[type="file"]) { border: 2px solid color-mix(in srgb, var(--accent) 45%, white); border-top: 6px solid var(--accent); border-radius: 1rem; background: white; padding: 1.25rem; }
