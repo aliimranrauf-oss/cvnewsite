@@ -16,17 +16,17 @@ import Composer from "./Composer";
 export default async function Company({ params, searchParams }) {
   const { id } = await params;
   const { to } = await searchParams;
-  const [c] = await select("ot_companies", `id=eq.${q(id)}`);
-  if (!c) notFound();
   const startOfToday = encodeURIComponent(localToIso(`${today()}T00:00`));
-  const [contacts, messages, templates, activity, team, actor, settings, sentRows] = await Promise.all([
-    select("ot_contacts", `company_id=eq.${c.id}&order=created_at.asc`),
-    select("ot_messages", `company_id=eq.${c.id}&order=sent_at.desc&limit=500`),
+  const [[c], contacts, messages, templates, activity, team, actor, settings, sentRows] = await Promise.all([
+    select("ot_companies", `id=eq.${q(id)}`),
+    select("ot_contacts", `company_id=eq.${q(id)}&order=created_at.asc`),
+    select("ot_messages", `company_id=eq.${q(id)}&order=sent_at.desc&limit=500`),
     select("ot_templates", "select=id,name,channel,subject,body,category,service&order=name.asc"),
-    select("ot_activity", `company_id=eq.${c.id}&order=created_at.desc&limit=300`),
+    select("ot_activity", `company_id=eq.${q(id)}&order=created_at.desc&limit=300`),
     getTeam(), getActor(), getSettings(),
     select("ot_messages", `select=id&channel=eq.email&direction=eq.outbound&status=eq.sent&sent_at=gte.${startOfToday}&limit=2000`),
   ]);
+  if (!c) notFound();
   const nameOf = (id) => team.find((x) => x.id === id)?.name;
   const hint = suggestNext(c, messages, today());
   const emailTemplates = templates.filter((t) => t.channel === "email");

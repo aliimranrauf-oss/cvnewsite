@@ -18,15 +18,18 @@ export default async function Leads({ searchParams }) {
   const sp = await searchParams;
   const status = STATUSES.includes(sp.status) ? sp.status : "";
   const who = sp.who || "all", service = SERVICES.includes(sp.service) ? sp.service : "", text = String(sp.q || "").trim().slice(0, 80);
-  const [actor, team] = await Promise.all([getActor(), getTeam()]);
-  const nameOf = (id) => team.find((x) => x.id === id)?.name;
-  const whoF = who === "me" && actor?.id ? `&assigned_to=eq.${actor.id}` : who === "none" ? "&assigned_to=is.null" : team.some((x) => x.id === who) ? `&assigned_to=eq.${who}` : "";
+  // Only the "Mine" filter needs to wait for the signed-in user; everything else loads at once.
+  const actor = who === "me" ? await getActor() : null;
+  const teamP = getTeam();
+    const whoF = who === "me" && actor?.id ? `&assigned_to=eq.${actor.id}` : who === "none" ? "&assigned_to=is.null" : /^[0-9a-f-]{36}$/i.test(who) ? `&assigned_to=eq.${who}` : "";
   const svcF = service ? `&services=cs.${encodeURIComponent(`{"${service}"}`)}` : "";
   const qF = text ? `&or=(name.ilike.*${q(text.replace(/[*%,()]/g, ""))}*,contact_name.ilike.*${q(text.replace(/[*%,()]/g, ""))}*,domain.ilike.*${q(text.replace(/[*%,()]/g, ""))}*)` : "";
-  const [all, rows] = await Promise.all([
+  const [team, all, rows] = await Promise.all([
+    teamP,
     select("ot_companies", `select=status${whoF}${svcF}${qF}&limit=100000`),
     select("ot_companies", `select=id,name,status,contact_name,services,assigned_to,next_followup_at,last_contacted_at,quote_value,temperature,unread_reply,country${status ? `&status=eq.${status}` : ""}${whoF}${svcF}${qF}&order=updated_at.desc&limit=300`),
   ]);
+  const nameOf = (id) => team.find((x) => x.id === id)?.name;
   const counts = Object.fromEntries(STATUSES.map((s) => [s, all.filter((r) => r.status === s).length]));
   const t = today();
   const link = (patch) => { const p = new URLSearchParams({ ...(status && { status }), ...(who !== "all" && { who }), ...(service && { service }), ...(text && { q: text }), ...patch }); for (const [k, v] of [...p]) if (!v) p.delete(k); const s = p.toString(); return `/admin/outreach/pipeline${s ? `?${s}` : ""}`; };
