@@ -1,5 +1,5 @@
 import { select, selectRaw } from "../../../lib/outreach/db";
-import { getSettings, autoClose, today, addDays, fmtDate, localToIso } from "../../../lib/outreach/logic";
+import { getSettings, autoClose, today, addDays, fmtDate, fmtFull, addedInfo, localToIso } from "../../../lib/outreach/logic";
 import { TERMINAL, ACTIVE, looksLikeOptOut } from "../../../lib/outreach/constants";
 import { getActor, getTeam } from "../../../lib/outreach/auth";
 import { buildDrafts } from "../../../lib/outreach/drafts";
@@ -19,14 +19,17 @@ export default async function Today({ searchParams }) {
   const [actor, team] = await Promise.all([getActor(), getTeam()]);
   const mine = who === "me" && actor?.id ? `&assigned_to=eq.${actor.id}` : who === "none" ? "&assigned_to=is.null" : "";
   const nameOf = (id) => team.find((x) => x.id === id)?.name;
-  const [s, dueRes, repliesRes, templates, sentRows, upcoming] = await Promise.all([
+  const [s, dueRes, repliesRes, templates, sentRows, upcoming, newLeads] = await Promise.all([
     getSettings(),
     selectRaw("ot_companies", `${EMBED}&next_followup_at=lte.${t}&status=not.in.(${TERMINAL.join(",")})${mine}&order=next_followup_at.asc&limit=200`),
     selectRaw("ot_companies", `${EMBED}&unread_reply=eq.true${mine}&order=updated_at.desc&limit=50`),
     select("ot_templates", "select=id,name,channel,subject,body,category,service&order=name.asc"),
     select("ot_messages", `select=channel&direction=eq.outbound&sent_at=gte.${startOfToday}&limit=2000`),
     select("ot_companies", `select=id,name,status,next_followup_at,assigned_to,next_action&next_followup_at=gt.${t}&next_followup_at=lte.${addDays(t, 7)}&status=not.in.(${TERMINAL.join(",")})${mine}&order=next_followup_at.asc&limit=40`),
+    // New leads have no follow-up date yet, so they would never appear in the lists above.
+    select("ot_companies", `select=id,name,domain,status,assigned_to,created_at,source&status=eq.new${mine}&order=created_at.desc&limit=30`),
   ]);
+  const added = await addedInfo(newLeads.map((c) => c.id));
   // Housekeeping (closing finished leads) runs alongside this request, it never blocks the page.
   autoClose(s).catch(() => {});
 
@@ -79,6 +82,22 @@ export default async function Today({ searchParams }) {
                   </div>
                 </div>
               </Row>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {newLeads.length > 0 && (
+        <section>
+          <h2 className="mb-2 text-lg font-bold">New leads <span className="text-sm font-semibold text-brand">({newLeads.length})</span> <span className="text-sm font-normal text-ink/60">not contacted yet</span></h2>
+          <div className={`${card} divide-y divide-line !p-0`}>
+            {newLeads.map((c) => (
+              <div key={c.id} className="flex flex-wrap items-center gap-2 px-4 py-2.5 text-sm">
+                <NavButton href={`/admin/outreach/company/${c.id}`} className="!border-0 !bg-transparent !p-0 !text-sm !font-semibold hover:!text-brand active:!bg-transparent active:!text-brand">{c.name}</NavButton>
+                <span className="text-xs text-ink/60">{c.domain || "no website"}{c.source ? ` · ${c.source}` : ""}</span>
+                <span className="text-xs text-ink/60">· added by {nameOf(added[c.id]?.by) || nameOf(c.assigned_to) || "—"} · {fmtFull(added[c.id]?.at || c.created_at)}</span>
+                <span className="ml-auto"><NavButton href={`/admin/outreach/company/${c.id}#composer`} variant="primary">Compose</NavButton></span>
+              </div>
             ))}
           </div>
         </section>

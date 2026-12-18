@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { select, q } from "../../../../../lib/outreach/db";
-import { today, fmtDate, fmtDateTime, getSettings, localToIso } from "../../../../../lib/outreach/logic";
+import { today, fmtDate, fmtDateTime, fmtFull, getSettings, localToIso } from "../../../../../lib/outreach/logic";
 import { STATUSES, SERVICES, LEAD_SOURCES, TEMPLATE_CATEGORIES, label as statusLabel, looksLikeOptOut } from "../../../../../lib/outreach/constants";
 import { getActor, getTeam } from "../../../../../lib/outreach/auth";
 import { suggestNext } from "../../../../../lib/outreach/rules";
@@ -29,6 +29,7 @@ export default async function Company({ params, searchParams }) {
   ]);
   if (!c) notFound();
   const nameOf = (id) => team.find((x) => x.id === id)?.name;
+  const born = [...activity].reverse().find((a) => a.type === "created" || a.type === "converted");   // who added the lead, and when
   const hint = suggestNext(c, messages, today());
   const emailTemplates = templates.filter((t) => t.channel === "email");
   const timeline = [
@@ -52,7 +53,7 @@ export default async function Company({ params, searchParams }) {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h1 className="text-2xl font-bold">{c.name} <Badge status={c.status} /></h1>
-            <p className="text-sm text-ink/60">{c.contact_name ? <b className="text-ink/80">{c.contact_name} · </b> : null}{c.domain ? <a href={`https://${c.domain}`} target="_blank" rel="noopener noreferrer" className="text-brand hover:underline">{c.domain}</a> : "no website"} · added {fmtDate(c.created_at)} · follow-ups sent: {c.followup_count}</p>
+            <p className="text-sm text-ink/60">{c.contact_name ? <b className="text-ink/80">{c.contact_name} · </b> : null}{c.domain ? <a href={`https://${c.domain}`} target="_blank" rel="noopener noreferrer" className="text-brand hover:underline">{c.domain}</a> : "no website"} · added {fmtFull(born?.created_at || c.created_at)}{nameOf(born?.actor_id) ? ` by ${nameOf(born.actor_id)}` : ""} · follow-ups sent: {c.followup_count}</p>
             <p className="mt-1 flex flex-wrap items-center gap-1.5 text-xs">
               {nameOf(c.assigned_to) ? <Chip tone="blue">Owner: {nameOf(c.assigned_to)}</Chip> : <Chip tone="amber">Unassigned</Chip>}
               {(c.services || []).map((x) => <Chip key={x}>{x}</Chip>)}{c.country && <Chip>{c.country}</Chip>}{c.industry && <Chip>{c.industry}</Chip>}{c.source && <Chip>via {c.source}</Chip>}
@@ -70,7 +71,7 @@ export default async function Company({ params, searchParams }) {
           <form action={setStatus} className="flex items-end gap-2">{hid}<div><span className={label}>Status</span>{sel("status", STATUSES, c.status, statusLabel)}</div><SubmitButton doneText="Saved">Save</SubmitButton></form>
           <form action={assignLead} className="flex items-end gap-2">{hid}<div><span className={label}>Owner</span><select name="assigned_to" defaultValue={c.assigned_to || ""} className={`${input} !w-auto`}><option value="">Unassigned</option>{team.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}</select></div><SubmitButton doneText="Saved">Save</SubmitButton></form>
           <form action={setTemperature} className="flex items-end gap-2">{hid}<div><span className={label}>Temperature</span>{sel("temperature", ["", "hot", "warm", "cold"], c.temperature)}</div><SubmitButton doneText="Saved">Save</SubmitButton></form>
-          <form action={setFollowupDate} className="flex items-end gap-2">{hid}<div><span className={label}>Next follow-up</span><input type="date" name="date" defaultValue={c.next_followup_at || ""} min={today()} className={`${input} !w-auto`} /></div><SubmitButton doneText="Saved">Save</SubmitButton></form>
+          <form action={setFollowupDate} className="flex items-end gap-2">{hid}<div><span className={label}>Next follow-up</span><input type="date" name="date" defaultValue={c.next_followup_at || ""} min={c.next_followup_at && c.next_followup_at < today() ? c.next_followup_at : today()} className={`${input} !w-auto`} /></div><SubmitButton doneText="Saved">Save</SubmitButton></form>
         </div>
 
         <div className="mt-3 flex flex-wrap gap-2">

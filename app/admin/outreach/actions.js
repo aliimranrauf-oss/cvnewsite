@@ -56,11 +56,11 @@ export async function createLeadAction(_prev, fd) {
     source: str(fd, "source", 60) || "Cold email", services: fd.getAll("services").map(String).filter((x) => SERVICES.includes(x)),
     assigned_to: team.some((t) => t.id === assigned) ? assigned : actor?.id || null,
   };
-  const { company, error } = await createCompany(lead, { notes: str(fd, "notes"), fields });
+  const { company, error } = await createCompany(lead, { notes: str(fd, "notes"), fields, actor, createdNote: `Lead added (${fields.source})` });
   if (error) return { error };
-  await logActivity(company.id, "created", actor, { body: `Lead added (${fields.source})` });
   refresh();
-  redirect(`/admin/outreach/company/${company.id}`);
+  // Stay on the Add lead page: just confirm the save (who + when) and let the form reset for the next lead.
+  return { ok: true, id: company.id, name: company.name, by: actor?.name || "You", at: new Date().toISOString(), key: Date.now() };
 }
 
 /** Compose to any address: open the matching lead's composer, creating the lead first if it is new. */
@@ -77,10 +77,9 @@ export async function startEmailAction(fd) {
   // A match on the email's domain alone may not have this address saved yet.
   if (company) await addContact(company.id, "email", lead.email);
   else {
-    const made = await createCompany(lead, { fields: { source: "Cold email", assigned_to: actor?.id || null } });
+    const made = await createCompany(lead, { fields: { source: "Cold email", assigned_to: actor?.id || null }, actor, createdNote: "Lead added from Compose" });
     if (made.error) fail(made.error);
     company = made.company;
-    await logActivity(company.id, "created", actor, { body: "Lead added from Compose" });
   }
   refresh();
   redirect(`/admin/outreach/company/${company.id}?to=${encodeURIComponent(lead.email)}#composer`);
@@ -253,7 +252,7 @@ export async function logWhatsApp(_prev, fd) {
   if (!company) {
     const name = str(fd, "name", 200);
     if (!name) return { error: "New number: enter the company name." };
-    const r = await createCompany({ name, website_raw: null, domain: null, email: null, phone }, { fields: { source: "WhatsApp", assigned_to: actor?.id || null } });
+    const r = await createCompany({ name, website_raw: null, domain: null, email: null, phone }, { fields: { source: "WhatsApp", assigned_to: actor?.id || null }, actor, createdNote: "Lead added from WhatsApp log" });
     if (r.error) return { error: r.error }; company = r.company;
   }
   if (company.status === "do_not_contact" && !inbound) return { error: `${company.name} is marked Do not contact.` };
@@ -321,7 +320,7 @@ export async function confirmImport(text) {
   const actor = await me();
   const rows = (await classify(String(text || ""))).filter((r) => r.state === "new").slice(0, 300);
   let saved = 0;
-  for (const r of rows) { const { company } = await createCompany(r.lead, { status: "new", notes: String(r.raw.notes || "").slice(0, 10000), fields: { ...extraFields(r.raw), assigned_to: actor?.id || null } }); if (company) saved++; }
+  for (const r of rows) { const { company } = await createCompany(r.lead, { status: "new", notes: String(r.raw.notes || "").slice(0, 10000), fields: { ...extraFields(r.raw), assigned_to: actor?.id || null }, actor, createdNote: "Lead added (CSV / PDF import)" }); if (company) saved++; }
   refresh();
   return { saved };
 }

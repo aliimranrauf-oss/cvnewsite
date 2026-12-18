@@ -7,6 +7,7 @@ import { SERVICES, LEAD_SOURCES } from "../../../../lib/outreach/constants";
 
 const field = "w-full rounded-xl border border-line bg-white px-3 py-2 text-sm focus:border-brand focus:outline-none";
 const lab = "mb-1 block text-xs font-semibold uppercase tracking-wide text-ink/60";
+const stamp = (v) => new Date(v).toLocaleString("en-GB", { timeZone: "Asia/Karachi", day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
 const d = (v) => (v ? new Date(v).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) : "—");
 
 export default function AddForm({ team = [], meId = "" }) {
@@ -14,6 +15,15 @@ export default function AddForm({ team = [], meId = "" }) {
   const [v, setV] = useState({ website: "", email: "", whatsapp: "" });
   const [matches, setMatches] = useState([]);
   const timer = useRef();
+  const formRef = useRef(null);
+
+  // After a successful save: clear every field (including the controlled ones) so the next lead can be typed straight away.
+  useEffect(() => {
+    if (!state?.ok) return;
+    formRef.current?.reset();
+    setV({ website: "", email: "", whatsapp: "" });
+    setMatches([]);
+  }, [state]);
 
   // Live duplicate check, debounced ~300 ms.
   useEffect(() => {
@@ -32,7 +42,13 @@ export default function AddForm({ team = [], meId = "" }) {
   const dnc = matches.find((m) => m.status === "do_not_contact");
 
   return (
-    <form action={action} className="space-y-4">
+    <form ref={formRef} action={action} className="space-y-4">
+      {state?.ok && (
+        <div className="rounded-xl border border-emerald-300 bg-emerald-50 p-4 text-sm text-emerald-900" role="status">
+          <b>✓ Lead saved:</b> {state.name} — added by <b>{state.by}</b> on {stamp(state.at)}.{" "}
+          <Link href={`/admin/outreach/company/${state.id}`} className="font-semibold underline">Open lead</Link>
+        </div>
+      )}
       {matches.map((m) => (
         <div key={m.id} className="rounded-xl border border-brick bg-red-50 p-4 text-sm text-brick">
           <b>{m.status === "do_not_contact" ? "DO NOT CONTACT." : "Already in your list."}</b>{" "}
@@ -58,7 +74,8 @@ export default function AddForm({ team = [], meId = "" }) {
       <div><label className={lab}>Notes</label><textarea name="notes" rows={3} className={field} /></div>
       {state?.error && <p className="text-sm text-brick">{state.error}</p>}
       <div className="flex flex-wrap gap-3">
-        {matches.length === 0 && <SubmitButton variant="primary" size="md" pendingText="Saving…" doneText="Saved">Save lead</SubmitButton>}
+        {/* Always the first submit button: when a duplicate is found it is disabled, so pressing Enter can never trigger "Add anyway". */}
+        <SubmitButton variant="primary" size="md" pendingText="Saving…" doneText="Saved" disabled={matches.length > 0} className="disabled:opacity-50">Save lead</SubmitButton>
         {matches.length > 0 && !dnc && (
           <SubmitButton name="force" value="1" variant="danger" size="md" pendingText="Saving…" doneText="Saved">Add anyway</SubmitButton>
         )}

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { select, q } from "../../../../lib/outreach/db";
-import { today, fmtDate } from "../../../../lib/outreach/logic";
+import { today, fmtDate, fmtFull, addedInfo } from "../../../../lib/outreach/logic";
 import { PIPELINE, STATUSES, SERVICES, TERMINAL, label as statusLabel } from "../../../../lib/outreach/constants";
 import { getActor, getTeam } from "../../../../lib/outreach/auth";
 import { Badge, Chip, card, input } from "../ui";
@@ -27,9 +27,10 @@ export default async function Leads({ searchParams }) {
   const [team, all, rows] = await Promise.all([
     teamP,
     select("ot_companies", `select=status${whoF}${svcF}${qF}&limit=100000`),
-    select("ot_companies", `select=id,name,status,contact_name,services,assigned_to,next_followup_at,last_contacted_at,quote_value,temperature,unread_reply,country${status ? `&status=eq.${status}` : ""}${whoF}${svcF}${qF}&order=updated_at.desc&limit=300`),
+    select("ot_companies", `select=id,name,status,contact_name,services,assigned_to,next_followup_at,last_contacted_at,quote_value,temperature,unread_reply,country,created_at${status ? `&status=eq.${status}` : ""}${whoF}${svcF}${qF}&order=updated_at.desc&limit=300`),
   ]);
   const nameOf = (id) => team.find((x) => x.id === id)?.name;
+  const added = await addedInfo(rows.map((r) => r.id));
   const counts = Object.fromEntries(STATUSES.map((s) => [s, all.filter((r) => r.status === s).length]));
   const t = today();
   const link = (patch) => { const p = new URLSearchParams({ ...(status && { status }), ...(who !== "all" && { who }), ...(service && { service }), ...(text && { q: text }), ...patch }); for (const [k, v] of [...p]) if (!v) p.delete(k); const s = p.toString(); return `/admin/outreach/pipeline${s ? `?${s}` : ""}`; };
@@ -72,8 +73,8 @@ export default async function Leads({ searchParams }) {
 
       {rows.length === 0 ? <p className={`${card} text-sm text-ink/70`}>No leads match.</p> : (
         <div className={`${card} overflow-x-auto !p-0`}>
-          <table className="w-full min-w-[720px] text-left text-sm">
-            <thead><tr className="border-b border-line text-xs uppercase text-ink/55"><th className="px-4 py-2.5">Lead</th><th>Status</th><th>Services</th><th>Owner</th><th>Next follow-up</th><th>Last contact</th><th className="text-right">Value</th><th className="px-4 text-right">Email</th></tr></thead>
+          <table className="w-full min-w-[860px] text-left text-sm">
+            <thead><tr className="border-b border-line text-xs uppercase text-ink/55"><th className="px-4 py-2.5">Lead</th><th>Status</th><th>Services</th><th>Owner</th><th>Next follow-up</th><th>Last contact</th><th>Added by</th><th className="text-right">Value</th><th className="px-4 text-right">Email</th></tr></thead>
             <tbody>
               {rows.map((c) => {
                 const overdue = c.next_followup_at && c.next_followup_at < t && !TERMINAL.includes(c.status);
@@ -86,6 +87,7 @@ export default async function Leads({ searchParams }) {
                     <td className="text-xs">{nameOf(c.assigned_to) || <span className="text-ink/40">—</span>}</td>
                     <td className={`text-xs ${overdue ? "font-bold text-brick" : ""}`}>{c.next_followup_at ? fmtDate(c.next_followup_at) : "—"}{overdue ? " (overdue)" : ""}</td>
                     <td className="text-xs">{fmtDate(c.last_contacted_at)}</td>
+                    <td className="whitespace-nowrap text-xs">{nameOf(added[c.id]?.by) || nameOf(c.assigned_to) || <span className="text-ink/40">—</span>}<p className="text-ink/55">{fmtFull(added[c.id]?.at || c.created_at)}</p></td>
                     <td className="text-right text-xs">{c.quote_value ? Number(c.quote_value).toLocaleString("en-GB") : "—"}</td>
                     <td className="px-4 text-right">{c.status !== "do_not_contact" && <NavButton href={`/admin/outreach/company/${c.id}#composer`} variant="primary">Compose</NavButton>}</td>
                   </tr>
