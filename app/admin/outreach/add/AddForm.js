@@ -1,6 +1,7 @@
 "use client";
 import { useActionState, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { createLeadAction } from "../actions";
 import { SubmitButton } from "../Buttons";
 import { SERVICES, LEAD_SOURCES } from "../../../../lib/outreach/constants";
@@ -16,6 +17,8 @@ export default function AddForm({ team = [], meId = "" }) {
   const [matches, setMatches] = useState([]);
   const timer = useRef();
   const formRef = useRef(null);
+  const router = useRouter();
+  const [closedKey, setClosedKey] = useState(null);   // the "saved" prompt the person already answered
 
   // After a successful save: clear every field (including the controlled ones) so the next lead can be typed straight away.
   useEffect(() => {
@@ -24,6 +27,12 @@ export default function AddForm({ team = [], meId = "" }) {
     setV({ website: "", email: "", whatsapp: "" });
     setMatches([]);
   }, [state]);
+
+  const addAnother = () => {
+    setClosedKey(state?.key);
+    setTimeout(() => formRef.current?.querySelector("input[name=name]")?.focus(), 50);
+  };
+  const showPrompt = state?.ok && state.key !== closedKey;
 
   // Live duplicate check, debounced ~300 ms.
   useEffect(() => {
@@ -43,10 +52,25 @@ export default function AddForm({ team = [], meId = "" }) {
 
   return (
     <form ref={formRef} action={action} className="space-y-4">
-      {state?.ok && (
-        <div className="rounded-xl border border-emerald-300 bg-emerald-50 p-4 text-sm text-emerald-900" role="status">
-          <b>✓ Lead saved:</b> {state.name} — added by <b>{state.by}</b> on {stamp(state.at)}.{" "}
+      {state?.ok && !showPrompt && (
+        <div className="rounded-xl border border-emerald-300 bg-emerald-50 p-3 text-sm text-emerald-900" role="status">
+          <b>✓ Last saved:</b> {state.name} — by {state.by}, {stamp(state.at)}.{" "}
           <Link href={`/admin/outreach/company/${state.id}`} className="font-semibold underline">Open lead</Link>
+        </div>
+      )}
+      {showPrompt && (
+        <div className="fixed inset-0 z-[70] flex items-end justify-center bg-ink/60 p-4 sm:items-center" role="dialog" aria-modal="true" aria-labelledby="saved-title">
+          <div className="w-full max-w-sm rounded-2xl bg-white p-5 shadow-xl">
+            <p className="mb-2 flex h-11 w-11 items-center justify-center rounded-full bg-emerald-100 text-xl text-emerald-700">✓</p>
+            <h2 id="saved-title" className="text-lg font-bold">Lead saved</h2>
+            <p className="mt-1 text-sm text-ink/70"><b>{state.name}</b> was added by {state.by} on {stamp(state.at)}.</p>
+            <p className="mt-3 text-sm font-semibold">What would you like to do next?</p>
+            <div className="mt-3 flex flex-col gap-2">
+              <button type="button" onClick={addAnother} autoFocus className="rounded-full border border-brand bg-brand px-4 py-2.5 text-sm font-semibold text-white active:scale-95">+ Save &amp; add another lead</button>
+              <button type="button" onClick={() => router.push(`/admin/outreach/company/${state.id}${state.email ? `?to=${encodeURIComponent(state.email)}` : ""}#composer`)} className="rounded-full border border-brand bg-white px-4 py-2.5 text-sm font-semibold text-brand active:scale-95">✉ Send email now</button>
+              <button type="button" onClick={() => router.push("/admin/outreach")} className="rounded-full border border-line bg-white px-4 py-2.5 text-sm font-semibold text-ink active:scale-95">Exit to main page</button>
+            </div>
+          </div>
         </div>
       )}
       {matches.map((m) => (

@@ -62,7 +62,7 @@ export async function createLeadAction(_prev, fd) {
   if (error) return { error };
   refresh();
   // Stay on the Add lead page: just confirm the save (who + when) and let the form reset for the next lead.
-  return { ok: true, id: company.id, name: company.name, by: actor?.name || "You", at: new Date().toISOString(), key: Date.now() };
+  return { ok: true, id: company.id, name: company.name, email: lead.email || "", by: actor?.name || "You", at: new Date().toISOString(), key: Date.now() };
 }
 
 /** Compose to any address: open the matching lead's composer, creating the lead first if it is new. */
