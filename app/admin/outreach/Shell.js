@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import Icon from "./icons";
 
 const NAV = [
@@ -12,7 +12,11 @@ const NAV = [
 
 export default function Shell({ enquiries, top, children }) {
   const path = usePathname() || "";
+  const router = useRouter();
   const [open, setOpen] = useState(false);
+  // Installed app (PWA): no browser back button, so show our own on every page except Today.
+  const [installed, setInstalled] = useState(false);
+  useEffect(() => setInstalled(window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true), []);
   useEffect(() => setOpen(false), [path]);
   const sub = path.replace("/admin/outreach", "");
   const current = NAV.find(([, h]) => h && sub.startsWith(h)) || (sub.startsWith("/company") ? NAV[1] : NAV[0]);
@@ -38,6 +42,9 @@ export default function Shell({ enquiries, top, children }) {
       <div className="lg:pl-60">
         <header className="sticky top-0 z-30 flex flex-wrap items-center gap-3 border-b border-line bg-white px-4 py-3 sm:px-6">
           <button type="button" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)} className="rounded-xl border border-line p-2 lg:hidden"><Icon name="menu" /></button>
+          {installed && sub !== "" && (
+            <button type="button" aria-label="Go back" onClick={() => (window.history.length > 1 ? router.back() : router.push("/admin/outreach"))} className="rounded-xl border border-line p-2"><Icon name="back" /></button>
+          )}
           {top}
         </header>
         <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6">{children}</main>

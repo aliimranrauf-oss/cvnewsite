@@ -16,6 +16,12 @@ export function GET() {
     background_color: "#0a1430",
     theme_color: "#0a1430",
     categories: ["business", "productivity"],
+    shortcuts: [
+      { name: "Today", short_name: "Today", url: "/admin/outreach", icons: [{ src: "/admin-icons/icon-192.png", sizes: "192x192", type: "image/png" }] },
+      { name: "Leads", short_name: "Leads", url: "/admin/outreach/pipeline", icons: [{ src: "/admin-icons/icon-192.png", sizes: "192x192", type: "image/png" }] },
+      { name: "Enquiries", short_name: "Enquiries", url: "/admin/outreach/enquiries", icons: [{ src: "/admin-icons/icon-192.png", sizes: "192x192", type: "image/png" }] },
+      { name: "Compose", short_name: "Compose", url: "/admin/outreach/compose", icons: [{ src: "/admin-icons/icon-192.png", sizes: "192x192", type: "image/png" }] },
+    ],
     icons: [
       { src: "/admin-icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
       { src: "/admin-icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },

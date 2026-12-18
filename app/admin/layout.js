@@ -8,7 +8,7 @@ export const metadata = {
   icons: { apple: "/admin-icons/apple-touch-icon.png" },
   robots: { index: false, follow: false },
 };
-export const viewport = { themeColor: "#0a1430" };
+export const viewport = { themeColor: "#0a1430", viewportFit: "cover" };
 
 export default function AdminLayout({ children }) {
   return (
