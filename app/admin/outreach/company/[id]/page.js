@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { select, q } from "../../../../../lib/outreach/db";
 import { today, fmtDate, fmtDateTime, fmtFull, getSettings, localToIso } from "../../../../../lib/outreach/logic";
 import { STATUSES, SERVICES, LEAD_SOURCES, TEMPLATE_CATEGORIES, label as statusLabel, looksLikeOptOut } from "../../../../../lib/outreach/constants";
-import { getActor, getTeam } from "../../../../../lib/outreach/auth";
+import { getActor, getTeam, isOwner, roleLabel } from "../../../../../lib/outreach/auth";
 import { suggestNext } from "../../../../../lib/outreach/rules";
 import { aiConfigured } from "../../../../../lib/outreach/ai";
 import { sendConfigured } from "../../../../../lib/outreach/send";
@@ -18,7 +18,7 @@ export default async function Company({ params, searchParams }) {
   const { id } = await params;
   const { to } = await searchParams;
   const startOfToday = encodeURIComponent(localToIso(`${today()}T00:00`));
-  const [[c], contacts, messages, templates, activity, team, actor, settings, sentRows] = await Promise.all([
+  const [[c], contacts, messages, templates, activity, team, actor, settings, sentRows, owner] = await Promise.all([
     select("ot_companies", `id=eq.${q(id)}`),
     select("ot_contacts", `company_id=eq.${q(id)}&order=created_at.asc`),
     select("ot_messages", `company_id=eq.${q(id)}&order=sent_at.desc&limit=500`),
@@ -26,9 +26,11 @@ export default async function Company({ params, searchParams }) {
     select("ot_activity", `company_id=eq.${q(id)}&order=created_at.desc&limit=300`),
     getTeam(), getActor(), getSettings(),
     select("ot_messages", `select=id&channel=eq.email&direction=eq.outbound&status=eq.sent&sent_at=gte.${startOfToday}&limit=2000`),
+    isOwner(),
   ]);
   if (!c) notFound();
   const nameOf = (id) => team.find((x) => x.id === id)?.name;
+  const whoIs = (id) => { const m = team.find((x) => x.id === id); return m ? `${m.name} (${roleLabel(m.email)})` : null; };
   const born = [...activity].reverse().find((a) => a.type === "created" || a.type === "converted");   // who added the lead, and when
   const hint = suggestNext(c, messages, today());
   const emailTemplates = templates.filter((t) => t.channel === "email");
@@ -36,6 +38,8 @@ export default async function Company({ params, searchParams }) {
     ...messages.map((m) => ({ kind: "msg", at: m.sent_at, m })),
     ...activity.map((a) => ({ kind: "act", at: a.created_at, a })),
   ].sort((x, y) => new Date(y.at) - new Date(x.at));
+  const lastAct = timeline[0];   // newest thing on this lead and who did it
+  const lastBy = lastAct ? (lastAct.kind === "act" ? lastAct.a.actor_id : lastAct.m.direction === "outbound" ? lastAct.m.sent_by : null) : null;
   const wa = contacts.find((x) => x.type === "whatsapp");
   const em = contacts.find((x) => x.type === "email");
   const followup = c.last_contacted_at != null;
@@ -59,6 +63,7 @@ export default async function Company({ params, searchParams }) {
               {(c.services || []).map((x) => <Chip key={x}>{x}</Chip>)}{c.country && <Chip>{c.country}</Chip>}{c.industry && <Chip>{c.industry}</Chip>}{c.source && <Chip>via {c.source}</Chip>}
               {c.quote_value ? <Chip tone="green">Value {Number(c.quote_value).toLocaleString("en-GB")}</Chip> : null}
             </p>
+            {lastAct && <p className="mt-1 text-xs text-ink/60">Last activity: {fmtFull(lastAct.at)}{whoIs(lastBy) ? <> by <b className="text-ink/80">{whoIs(lastBy)}</b></> : null}</p>}
             <p className="mt-1 text-sm">{contacts.map((x) => <span key={x.id} className="mr-3"><ChannelTag channel={x.type} /> {x.value}</span>)}</p>
           </div>
           {c.unread_reply && <form action={markOpened}>{hid}<SubmitButton doneText="Seen">Mark reply as seen</SubmitButton></form>}
@@ -149,7 +154,7 @@ export default async function Company({ params, searchParams }) {
               const internal = ["note", "meeting", "call", "demo"].includes(a.type);
               return (
                 <div key={a.id} className={`rounded-xl border p-3 text-sm ${internal ? "border-amber-200 bg-amber-50/60" : "border-line bg-paper"}`}>
-                  <p className="flex flex-wrap items-center gap-2"><span>{actIcon[a.type] || "•"}</span>{actLabel[a.type] && <b>{actLabel[a.type]}</b>}<span className="text-ink/60">{fmtDateTime(a.created_at)}</span>{by && <Chip>{by}</Chip>}{internal && <Chip tone="amber">internal</Chip>}</p>
+                  <p className="flex flex-wrap items-center gap-2"><span>{actIcon[a.type] || "•"}</span>{actLabel[a.type] && <b>{actLabel[a.type]}</b>}<span className="text-ink/60">{fmtDateTime(a.created_at)}</span>{by && <Chip tone="blue">by {whoIs(a.actor_id)}</Chip>}{internal && <Chip tone="amber">internal</Chip>}</p>
                   <p className="mt-1 whitespace-pre-wrap">{text}</p>
                 </div>
               );
@@ -160,7 +165,7 @@ export default async function Company({ params, searchParams }) {
                 <summary className="flex flex-wrap items-center gap-2 text-sm">
                   <b className={m.direction === "inbound" ? "text-emerald-700" : ""}>{m.direction === "inbound" ? "← Received" : "→ Sent"}</b>
                   <ChannelTag channel={m.channel} /> <span className="text-ink/60">{fmtDateTime(m.sent_at)}</span>
-                  {by && <Chip>{by}</Chip>}{m.ai_assisted && <Chip tone="blue">AI-assisted</Chip>}{m.direction === "inbound" && looksLikeOptOut(m.body) && <Chip tone="red">possible opt-out</Chip>}
+                  {by ? <Chip tone="blue">{m.direction === "inbound" ? "logged" : "sent"} by {whoIs(m.sent_by)}</Chip> : m.direction === "outbound" && <Chip>{m.source === "gmail_sync" ? "sent via Gmail (sender unknown)" : "sender not recorded"}</Chip>}{m.ai_assisted && <Chip tone="blue">AI-assisted</Chip>}{m.direction === "inbound" && looksLikeOptOut(m.body) && <Chip tone="red">possible opt-out</Chip>}
                   <span className="truncate">{m.subject || m.body.replace(/\s+/g, " ").slice(0, 90)}</span>
                 </summary>
                 {(m.to_address || m.cc) && <p className="mt-2 text-xs text-ink/55">{m.to_address ? `To: ${m.to_address}` : ""}{m.cc ? ` · Cc: ${m.cc}` : ""}</p>}
@@ -174,7 +179,7 @@ export default async function Company({ params, searchParams }) {
 
       <div className="flex flex-wrap items-center gap-3 text-sm">
         <form action={setStatus}>{hid}<input type="hidden" name="status" value="do_not_contact" /><SubmitButton variant="danger" confirmText="Mark this company as Do not contact? Follow-ups will stop and its email addresses go on the do-not-contact list.">Mark Do not contact</SubmitButton></form>
-        <form action={deleteCompany}>{hid}<SubmitButton variant="ghost" confirmText="Delete this company and ALL its message history? This cannot be undone." pendingText="Deleting…" doneText="Deleted">Delete company and history</SubmitButton></form>
+        {owner && <form action={deleteCompany}>{hid}<SubmitButton variant="ghost" confirmText="Delete this company and ALL its message history? This cannot be undone." pendingText="Deleting…" doneText="Deleted">Delete company and history</SubmitButton></form>}
       </div>
     </div>
   );

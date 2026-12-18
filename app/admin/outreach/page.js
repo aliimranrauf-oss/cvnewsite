@@ -10,7 +10,7 @@ import { SubmitButton, QuickAction, NavButton, FollowUpChannel, Row } from "./Bu
 
 // One query per list. Contacts + the latest message come back inside the same request (PostgREST embedding),
 // so the page needs 5 parallel round-trips instead of the old chain of sequential ones.
-const EMBED = "select=*,ot_contacts(type,value),ot_messages(channel,direction,subject,body,sent_at)&ot_messages.order=sent_at.desc&ot_messages.limit=1";
+const EMBED = "select=*,ot_contacts(type,value),ot_messages(channel,direction,subject,body,sent_at,sent_by)&ot_messages.order=sent_at.desc&ot_messages.limit=1";
 
 export default async function Today({ searchParams }) {
   const { who = "all" } = await searchParams;
@@ -120,7 +120,7 @@ export default async function Today({ searchParams }) {
                     <NavButton href={`/admin/outreach/company/${c.id}`} className="!border-0 !bg-transparent !p-0 !text-base !font-bold hover:!text-brand active:!bg-transparent active:!text-brand">{c.name}</NavButton>{" "}
                     <ChannelTag channel={m?.channel || c.last_channel} /> {live ? <Badge status={c.status} /> : <span className="text-xs font-normal text-ink/60">follow-up #{n}</span>} {nameOf(c.assigned_to) && <Chip>{nameOf(c.assigned_to)}</Chip>}
                   </p>
-                  <p className="text-xs text-ink/60">{c.domain || "no website"} · last message {fmtDate(m?.sent_at || c.last_contacted_at)} · due {fmtDate(c.next_followup_at)}{overdue && <b className="text-brick"> (overdue)</b>}</p>
+                  <p className="text-xs text-ink/60">{c.domain || "no website"} · last message {fmtDate(m?.sent_at || c.last_contacted_at)}{m?.direction === "outbound" && nameOf(m.sent_by) ? ` by ${nameOf(m.sent_by)}` : ""} · due {fmtDate(c.next_followup_at)}{overdue && <b className="text-brick"> (overdue)</b>}</p>
                   {c.next_action && <p className="mt-1 text-sm font-medium text-ink/80">Next: {c.next_action}</p>}
                   <p className="mt-1 truncate text-sm text-ink/75">{prev(m)}</p>
                 </div>

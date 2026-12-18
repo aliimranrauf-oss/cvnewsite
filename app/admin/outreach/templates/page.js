@@ -1,4 +1,5 @@
 import { select } from "../../../../lib/outreach/db";
+import { isOwner } from "../../../../lib/outreach/auth";
 import { saveTemplate, deleteTemplate, duplicateTemplate } from "../actions";
 import { TEMPLATE_CATEGORIES, SERVICES } from "../../../../lib/outreach/constants";
 import { card, input, label } from "../ui";
@@ -24,6 +25,7 @@ function Form({ t }) {
 }
 
 export default async function Templates() {
+  const owner = await isOwner();
   const [templates, msgs] = await Promise.all([
     select("ot_templates", "order=created_at.desc"),
     select("ot_messages", "select=company_id,direction,template_id&template_id=not.is.null&limit=100000"),
@@ -44,7 +46,7 @@ export default async function Templates() {
       {list.map((t) => { const st = stat(t.id); return (
         <details key={t.id} className={card}>
           <summary className="flex flex-wrap items-center justify-between gap-2"><span className="font-semibold">{t.name} <span className="text-xs font-normal text-ink/60">({t.channel}{t.service ? ` · ${t.service}` : ""})</span></span><span className="text-xs text-ink/60">sent {st.sent} · replies {st.replies}{st.sent ? ` · ${Math.round((st.replies / st.sent) * 100)}%` : ""}</span></summary>
-          <div className="mt-4 space-y-3"><Form t={t} /><div className="flex gap-2"><form action={duplicateTemplate}><input type="hidden" name="id" value={t.id} /><SubmitButton doneText="Duplicated">Duplicate</SubmitButton></form><form action={deleteTemplate}><input type="hidden" name="id" value={t.id} /><SubmitButton variant="danger" confirmText="Delete this template?" pendingText="Deleting…" doneText="Deleted">Delete template</SubmitButton></form></div></div>
+          <div className="mt-4 space-y-3"><Form t={t} /><div className="flex gap-2"><form action={duplicateTemplate}><input type="hidden" name="id" value={t.id} /><SubmitButton doneText="Duplicated">Duplicate</SubmitButton></form>{owner && <form action={deleteTemplate}><input type="hidden" name="id" value={t.id} /><SubmitButton variant="danger" confirmText="Delete this template?" pendingText="Deleting…" doneText="Deleted">Delete template</SubmitButton></form>}</div></div>
         </details>); })}
         </div>) : null)}
       <p className="rounded-xl bg-mint p-3 text-xs text-ink/70">Tip: name follow-up templates “Follow up 1”, “Follow up 2”… The Today screen picks them automatically for the 1st, 2nd… follow-up. Use {"{{name}}"} and {"{{company}}"} inside the text.</p>

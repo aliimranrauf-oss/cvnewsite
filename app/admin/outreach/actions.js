@@ -1,13 +1,13 @@
 "use server";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { requireAdmin, getActor, getTeam } from "../../../lib/outreach/auth";
+import { requireAdmin, getActor, getTeam, roleOf } from "../../../lib/outreach/auth";
 import { select, insert, insertIgnore, update, remove, inList, q } from "../../../lib/outreach/db";
 import {
   getSettings, findMatches, cleanLead, createCompany, addContact, recordOutbound, blocked, localToIso, today, addDays,
 } from "../../../lib/outreach/logic";
 import { STATUSES, TERMINAL, STAGE_FOLLOWUP_DAYS, SERVICES, ENQUIRY_STATUSES } from "../../../lib/outreach/constants";
-import { logActivity } from "../../../lib/outreach/activity";
+import { logActivity, audit } from "../../../lib/outreach/activity";
 import { normalizePhone, normalizeEmail, normalizeDomain, parseCsv } from "../../../lib/outreach/normalize";
 import { syncGmail } from "../../../lib/outreach/gmail";
 import { sendViaGmail, sendConfigured } from "../../../lib/outreach/send";
@@ -20,6 +20,8 @@ const refresh = () => { revalidatePath("/admin/outreach", "layout"); };
 const getCompany = async (id) => (await select("ot_companies", `id=eq.${q(id)}`))[0];
 const touch = (id, patch) => update("ot_companies", `id=eq.${q(id)}`, { ...patch, updated_at: new Date().toISOString() });
 const me = async () => { await requireAdmin(); return getActor(); };
+// Admin-only actions (delete lead, settings, team, templates removal). Workers are ignored even if they craft the request.
+const owner = async () => { const email = await requireAdmin(); return roleOf(email) === "admin" ? getActor() : null; };
 const LIVE = ["interested", "demo_requested", "proposal_sent", "negotiation"];
 const isUuid = (v) => /^[0-9a-f-]{36}$/i.test(String(v || ""));
 
@@ -93,20 +95,26 @@ export async function setFollowupDate(fd) {
   await logActivity(id, "followup_set", a, { body: date ? `Next follow-up set for ${date}` : "Follow-up cleared", data: { date } });
   refresh();
 }
-export async function saveNotes(fd) { await me(); await touch(str(fd, "id", 60), { notes: str(fd, "notes", 10000) || null }); refresh(); }
-export async function setTemperature(fd) { await me(); const t = str(fd, "temperature", 10); await touch(str(fd, "id", 60), { temperature: ["hot", "warm", "cold"].includes(t) ? t : null }); refresh(); }
-export async function markOpened(fd) { await me(); await touch(str(fd, "id", 60), { unread_reply: false }); refresh(); }
-export async function snooze(fd) { await me(); const d = str(fd, "date", 10); if (d) await touch(str(fd, "id", 60), { next_followup_at: d }); refresh(); }
+export async function saveNotes(fd) { const a = await me(); const id = str(fd, "id", 60); await touch(id, { notes: str(fd, "notes", 10000) || null }); await logActivity(id, "notes_edit", a, { body: "Updated the lead notes" }); refresh(); }
+export async function setTemperature(fd) { const a = await me(); const id = str(fd, "id", 60); const t = str(fd, "temperature", 10); const v = ["hot", "warm", "cold"].includes(t) ? t : null; await touch(id, { temperature: v }); await logActivity(id, "temperature", a, { body: v ? `Temperature set to ${v}` : "Temperature cleared" }); refresh(); }
+export async function markOpened(fd) { const a = await me(); const id = str(fd, "id", 60); await touch(id, { unread_reply: false }); await logActivity(id, "reply_seen", a, { body: "Marked the reply as seen" }); refresh(); }
+export async function snooze(fd) { const a = await me(); const id = str(fd, "id", 60); const d = str(fd, "date", 10); if (d) { await touch(id, { next_followup_at: d }); await logActivity(id, "followup_set", a, { body: `Snoozed follow-up to ${d}`, data: { date: d } }); } refresh(); }
 export async function markReplied(fd) {
   const a = await me(); const id = str(fd, "id", 60); const c = await getCompany(id);
   if (!c) return;
-  if (LIVE.includes(c.status)) await touch(id, { unread_reply: false });   // keep the stage and the follow-up date
+  if (LIVE.includes(c.status)) { await touch(id, { unread_reply: false }); await logActivity(id, "reply_seen", a, { body: "Marked the reply as handled" }); }   // keep the stage and the follow-up date
   else await moveStatus(c, "replied", a);
   refresh();
 }
 export async function notInterested(fd) { const a = await me(); await moveStatus(await getCompany(str(fd, "id", 60)), "not_interested", a); refresh(); }
 export async function closeLead(fd) { const a = await me(); await moveStatus(await getCompany(str(fd, "id", 60)), "closed", a); refresh(); }
-export async function deleteCompany(fd) { await me(); await remove("ot_companies", `id=eq.${q(str(fd, "id", 60))}`); refresh(); redirect("/admin/outreach"); }
+export async function deleteCompany(fd) {
+  const a = await owner();
+  if (!a) return;   // only the Admin can delete a lead
+  const id = str(fd, "id", 60); const c = await getCompany(id);
+  if (c) await audit(a, "lead_deleted", { companyId: c.id, companyName: c.name, detail: `Deleted lead "${c.name}" (${c.domain || "no website"}, status ${c.status}) with all its history` });
+  await remove("ot_companies", `id=eq.${q(id)}`); refresh(); redirect("/admin/outreach");
+}
 
 export async function assignLead(fd) {
   const a = await me(); const id = str(fd, "id", 60), to = str(fd, "assigned_to", 60);
@@ -118,7 +126,7 @@ export async function assignLead(fd) {
 }
 
 export async function saveDetails(fd) {
-  await me();
+  const a = await me();
   const id = str(fd, "id", 60);
   const value = str(fd, "quote_value", 20).replace(/[^\d.]/g, "");
   await touch(id, {
@@ -126,6 +134,7 @@ export async function saveDetails(fd) {
     source: str(fd, "source", 60) || null, services: fd.getAll("services").map(String).filter((x) => SERVICES.includes(x)),
     next_action: str(fd, "next_action", 300) || null, quote_value: value ? Number(value) : null, lost_reason: str(fd, "lost_reason", 300) || null,
   });
+  await logActivity(id, "details_edit", a, { body: "Edited the lead details" });
   refresh();
 }
 
@@ -263,6 +272,7 @@ export async function logWhatsApp(_prev, fd) {
     await insert("ot_messages", { company_id: company.id, contact_id: contactId, channel: "whatsapp", direction: "inbound", body, sent_at: when, source: "manual" });
     if (LIVE.includes(company.status)) await touch(company.id, { unread_reply: true });
     else await moveStatus(company, "replied", actor);
+    await logActivity(company.id, "whatsapp_in", actor, { body: `Logged a WhatsApp reply from ${phone}` });
   } else {
     const r = await recordOutbound(company, s, { channel: "whatsapp", body, sentAt: when, source: "manual", contactId, templateId: str(fd, "template_id", 60) || null, followup: company.last_contacted_at != null, sentBy: actor?.id || null });
     if (r.error) return { error: String(r.error) };
@@ -327,7 +337,7 @@ export async function confirmImport(text) {
 
 // ---------- templates ----------
 export async function saveTemplate(fd) {
-  await me();
+  const a = await me();
   const row = {
     name: str(fd, "name", 120), channel: str(fd, "channel", 10) === "whatsapp" ? "whatsapp" : "email", subject: str(fd, "subject", 300) || null,
     body: str(fd, "body", 10000), category: str(fd, "category", 40) || null, service: str(fd, "service", 60) || null,
@@ -335,19 +345,26 @@ export async function saveTemplate(fd) {
   if (!row.name || !row.body) return;
   const id = str(fd, "id", 60);
   if (id) await update("ot_templates", `id=eq.${q(id)}`, row); else await insert("ot_templates", row);
+  await audit(a, id ? "template_edited" : "template_added", { detail: `${id ? "Edited" : "Added"} template "${row.name}" (${row.channel})` });
   refresh();
 }
 export async function duplicateTemplate(fd) {
-  await me();
+  const a = await me();
   const [t] = await select("ot_templates", `id=eq.${q(str(fd, "id", 60))}`);
-  if (t) { const { id, created_at, ...rest } = t; await insert("ot_templates", { ...rest, name: `Copy of ${t.name}`.slice(0, 120) }); }
+  if (t) { const { id, created_at, ...rest } = t; await insert("ot_templates", { ...rest, name: `Copy of ${t.name}`.slice(0, 120) }); await audit(a, "template_added", { detail: `Duplicated template "${t.name}"` }); }
   refresh();
 }
-export async function deleteTemplate(fd) { await me(); await remove("ot_templates", `id=eq.${q(str(fd, "id", 60))}`); refresh(); }
+export async function deleteTemplate(fd) {
+  const a = await owner(); if (!a) return;   // Admin only
+  const id = str(fd, "id", 60); const [t] = await select("ot_templates", `select=name&id=eq.${q(id)}`);
+  await remove("ot_templates", `id=eq.${q(id)}`);
+  await audit(a, "template_deleted", { detail: `Deleted template "${t?.name || id}"` });
+  refresh();
+}
 
 // ---------- settings, team, suppressions, sync ----------
 export async function saveSettings(fd) {
-  await me();
+  const a = await owner(); if (!a) return;   // Admin only
   const list = (k) => str(fd, k, 2000).split(/[\s,;]+/).filter(Boolean);
   const schedule = list("followup_schedule").map(Number).filter((n) => Number.isInteger(n) && n > 0 && n < 365);
   const senders = list("sender_addresses").map(normalizeEmail).filter(Boolean);
@@ -364,9 +381,10 @@ export async function saveSettings(fd) {
     signature: str(fd, "signature", 2000),
     unsubscribe_footer: str(fd, "unsubscribe_footer", 500),
   });
+  await audit(a, "settings_changed", { detail: "Changed the settings" });
   refresh();
 }
-export async function saveTeamName(fd) { await me(); const name = str(fd, "name", 60); if (name) await update("ot_team", `id=eq.${q(str(fd, "id", 60))}`, { name }); refresh(); }
+export async function saveTeamName(fd) { const a = await owner(); if (!a) return; const name = str(fd, "name", 60); if (name) { await update("ot_team", `id=eq.${q(str(fd, "id", 60))}`, { name }); await audit(a, "team_renamed", { detail: `Renamed a team member to "${name}"` }); } refresh(); }
 export async function addSuppression(fd) {
   const a = await me();
   const type = str(fd, "type", 10) === "domain" ? "domain" : "email";
@@ -374,15 +392,22 @@ export async function addSuppression(fd) {
   const value = type === "email" ? normalizeEmail(raw) : normalizeDomain(raw);
   if (!value) return;
   await insertIgnore("ot_suppressions", { type, value, reason: str(fd, "reason", 200) || "Added by hand", created_by: a?.id || null }, "type,value");
+  await audit(a, "dnc_added", { detail: `Added ${value} to the do-not-contact list` });
   refresh();
 }
-export async function removeSuppression(fd) { await me(); await remove("ot_suppressions", `id=eq.${q(str(fd, "id", 60))}`); refresh(); }
+export async function removeSuppression(fd) {
+  const a = await owner(); if (!a) return;   // Admin only
+  const id = str(fd, "id", 60); const [x] = await select("ot_suppressions", `select=value&id=eq.${q(id)}`);
+  await remove("ot_suppressions", `id=eq.${q(id)}`);
+  await audit(a, "dnc_removed", { detail: `Removed ${x?.value || "an entry"} from the do-not-contact list` });
+  refresh();
+}
 export async function syncNow() { await me(); const r = await syncGmail(); refresh(); return r; }
 
 // ---------- website enquiries (the CV / order table) ----------
-export async function setEnquiryStatus(fd) { await me(); const st = str(fd, "status", 20); if (ENQUIRY_STATUSES.includes(st)) await update("enquiries", `id=eq.${q(str(fd, "id", 60))}`, { status: st }); refresh(); }
-export async function saveEnquiryNotes(fd) { await me(); await update("enquiries", `id=eq.${q(str(fd, "id", 60))}`, { notes: str(fd, "notes", 5000) || null }); refresh(); }
-export async function assignEnquiry(fd) { await me(); const v = str(fd, "assigned_to", 60); await update("enquiries", `id=eq.${q(str(fd, "id", 60))}`, { assigned_to: isUuid(v) ? v : null }); refresh(); }
+export async function setEnquiryStatus(fd) { const a = await me(); const st = str(fd, "status", 20); if (ENQUIRY_STATUSES.includes(st)) { await update("enquiries", `id=eq.${q(str(fd, "id", 60))}`, { status: st }); await audit(a, "enquiry_status", { detail: `Set an enquiry to "${st}"` }); } refresh(); }
+export async function saveEnquiryNotes(fd) { const a = await me(); await update("enquiries", `id=eq.${q(str(fd, "id", 60))}`, { notes: str(fd, "notes", 5000) || null }); await audit(a, "enquiry_notes", { detail: "Edited the notes on an enquiry" }); refresh(); }
+export async function assignEnquiry(fd) { const a = await me(); const v = str(fd, "assigned_to", 60); await update("enquiries", `id=eq.${q(str(fd, "id", 60))}`, { assigned_to: isUuid(v) ? v : null }); await audit(a, "enquiry_assigned", { detail: "Changed who an enquiry is assigned to" }); refresh(); }
 
 const serviceFromEnquiry = (s) => /receptionist|call/i.test(s || "") ? ["AI Receptionist"] : /chatbot/i.test(s || "") ? ["AI Chatbot"] : /assistant|automation/i.test(s || "") ? ["AI Automation"] : /website|portfolio/i.test(s || "") ? ["Website Development"] : [];
 

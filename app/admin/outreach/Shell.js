@@ -10,7 +10,9 @@ const NAV = [
   ["Import", "/import", "import", "#4f46e5"], ["Templates", "/templates", "templates", "#9333ea"], ["Stats", "/stats", "stats", "#ea580c"], ["Settings", "/settings", "settings", "#475569"],
 ];
 
-export default function Shell({ enquiries, top, children }) {
+const ADMIN_NAV = [["Activity", "/activity", "activity", "#0f766e"]];
+
+export default function Shell({ enquiries, top, isOwner = false, children }) {
   const path = usePathname() || "";
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -19,14 +21,15 @@ export default function Shell({ enquiries, top, children }) {
   useEffect(() => setInstalled(window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true), []);
   useEffect(() => setOpen(false), [path]);
   const sub = path.replace("/admin/outreach", "");
-  const current = NAV.find(([, h]) => h && sub.startsWith(h)) || (sub.startsWith("/company") ? NAV[1] : NAV[0]);
+  const items = isOwner ? [...NAV.slice(0, 9), ...ADMIN_NAV, NAV[9]] : NAV;   // Activity log is for the Admin only
+  const current = items.find(([, h]) => h && sub.startsWith(h)) || (sub.startsWith("/company") ? NAV[1] : NAV[0]);
   return (
     <div className="admin-ui min-h-screen" style={{ "--accent": current[3] }}>
       {open && <button type="button" aria-label="Close menu" onClick={() => setOpen(false)} className="fixed inset-0 z-40 bg-ink/50 lg:hidden" />}
       <aside className={`fixed inset-y-0 left-0 z-50 flex w-60 flex-col overflow-y-auto bg-ink p-3 text-white lg:visible lg:translate-x-0 ${open ? "" : "invisible -translate-x-full"}`}>
         <p className="flex items-center gap-2.5 px-2 pb-5 pt-2 font-bold"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand text-sm font-extrabold">OT</span>Oxford Resume</p>
         <nav className="space-y-1 text-sm font-semibold">
-          {NAV.map(([label, h, icon, color]) => {
+          {items.map(([label, h, icon, color]) => {
             const on = current[1] === h;
             return (
               <Link key={label} href={`/admin/outreach${h}`} aria-current={on ? "page" : undefined} onClick={() => setOpen(false)}
