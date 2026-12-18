@@ -1,3 +1,5 @@
+> **Update (Admin PWA):** only the admin area is an installable app ("Oxford Resume Admin"); the public site is not. Phase 1 done, Phase 2 (offline screen, polish) left. See `ADMIN_PWA.md`.
+
 > **Update (Sales upgrade):** the outreach tracker became a shared 2-person sales system (leads pipeline, send from dashboard, AI writing assistant, enquiries admin, team logins). Run `supabase/sales-upgrade.sql` and read `SALES_UPGRADE.md`.
 
 > **Update (AI Receptionist, website voice):**
