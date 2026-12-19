@@ -1,7 +1,7 @@
 "use client";
 // Email composer: templates, AI assistant, and a human-approved send. Nothing is ever sent without the
 // "Review & send" click followed by "Yes, send".
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { sendEmailAction, aiAssistAction } from "../../actions";
 import { Btn } from "../../Buttons";
@@ -30,6 +30,9 @@ export default function Composer({ companyId, company, domain, firstName, emails
   const [step, setStep] = useState("edit"); // edit | confirm | dup | sent
   const [msg, setMsg] = useState(null);
   const [, start] = useTransition();
+  const [leaving, setLeaving] = useState(false); // after a first email: heading to the new-leads list
+  const timer = useRef(null);
+  useEffect(() => () => clearTimeout(timer.current), []);
 
   const [services, setServices] = useState(initialServices);
   const [kind, setKind] = useState(followup ? "followup" : "first");
@@ -78,7 +81,10 @@ export default function Composer({ companyId, company, domain, firstName, emails
         const r = await sendEmailAction({ companyId, to, cc, from, subject, body, templateId, services, inThread, includeFooter: footerOn, aiAssisted: aiUsed, confirmDup });
         if (r?.warn) { setStep("dup"); setMsg({ bad: true, text: r.message }); }
         else if (r?.error) { setStep("edit"); setMsg({ bad: true, text: r.error }); }
-        else { setStep("sent"); setMsg({ text: r.warning || "Sent. It is saved in the timeline and replies will appear here." }); setBody(""); setSubject(""); setTemplateId(""); setAiUsed(false); router.refresh(); }
+        else { setStep("sent"); setMsg({ text: r.warning || "✓ Email sent. It is saved in the timeline and replies will appear here." }); setBody(""); setSubject(""); setTemplateId(""); setAiUsed(false); router.refresh();
+          // First email to a new lead: show "sent", then go to the list of new leads so the next one is one click away.
+          if (!followup) { setLeaving(true); timer.current = setTimeout(() => router.push("/admin/outreach/pipeline?status=new"), 1600); }
+        }
       } catch { setStep("edit"); setMsg({ bad: true, text: "Sending failed. Check your connection and the timeline before retrying." }); }
       setBusy("");
     });
@@ -139,6 +145,12 @@ export default function Composer({ companyId, company, domain, firstName, emails
       </div>
 
       {msg && <p className={`rounded-lg px-3 py-2 text-sm ${msg.bad ? "bg-red-50 text-brick" : "bg-emerald-50 text-emerald-800"}`}>{msg.text}</p>}
+      {leaving && (
+        <div className="flex flex-wrap items-center gap-3 rounded-lg bg-sky-50 px-3 py-2 text-sm text-sky-900">
+          <span>Taking you to your new leads…</span>
+          <button type="button" onClick={() => { clearTimeout(timer.current); setLeaving(false); }} className="font-semibold text-brand hover:underline">Stay on this lead</button>
+        </div>
+      )}
 
       {step === "dup" ? (
         <div className="flex flex-wrap gap-2"><Btn type="button" variant="danger" size="md" busy={busy === "send"} busyText="Sending…" onClick={() => send(true)}>Send anyway</Btn><Btn type="button" variant="ghost" size="md" onClick={() => { setStep("edit"); setMsg(null); }}>Cancel</Btn></div>
