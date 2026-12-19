@@ -5,8 +5,8 @@ import { useEffect, useState } from "react";
 // Layout never shifts (an invisible copy of the longest version reserves the space),
 // the full headline is always available to search engines and screen readers,
 // and people who prefer reduced motion simply see the finished headline.
-const PREFIX = "Make Your Next Career Move ";
-const WORDS = ["Count.", "Shine.", "Stand Out.", "Succeed."];
+const PREFIX = "Professional Services for ";
+const WORDS = ["Freelancers.", "Professionals.", "Businesses.", "Job Seekers."];
 const LONGEST = WORDS.reduce((a, b) => (b.length > a.length ? b : a));
 
 export default function HeroHeadline() {
@@ -46,7 +46,7 @@ export default function HeroHeadline() {
   const typingDone = still;
   return (
     <h1 className="mt-5 text-balance text-[2.5rem] font-extrabold leading-[1.05] tracking-tight sm:text-6xl xl:text-7xl">
-      <span className="sr-only">Make Your Next Career Move Count.</span>
+      <span className="sr-only">Professional Services for Freelancers, Professionals and Businesses.</span>
       <span aria-hidden className="grid">
         {/* Invisible copy reserves the final size; shown instead of the typing if JavaScript is off */}
         <span className="hh-ghost invisible [grid-area:1/1]">{PREFIX}<span>{LONGEST}</span></span>

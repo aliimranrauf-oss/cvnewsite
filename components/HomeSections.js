@@ -36,10 +36,10 @@ function BrowserMock({ className = "", style }) {
 
 /* ---------- hero ---------- */
 const floaters = [
+  ["ai-chatbot-for-business", "AI Chatbot for Business", "Replies to customers 24/7"],
+  ["portfolio-website", "Portfolio Website", "Showcase your work"],
   ["ats-cv-writing", "ATS-friendly CV", "Written for your target job"],
   ["linkedin-optimisation", "LinkedIn Profile", "Stand out to recruiters"],
-  ["portfolio-website", "Portfolio Website", "Showcase your work"],
-  ["ai-chatbot-for-business", "AI Chatbot for Business", "Replies to customers 24/7"],
 ];
 
 export function Hero() {
@@ -49,10 +49,10 @@ export function Hero() {
       <div aria-hidden className="glow-pulse pointer-events-none absolute right-[8%] top-[18%] hidden h-72 w-72 rounded-full bg-sky/20 blur-3xl lg:block" />
       <div className="relative mx-auto grid max-w-6xl gap-8 px-5 pb-32 pt-10 sm:pt-14 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:pb-44 lg:pt-20">
         <div className="relative z-10">
-          <p className="glass fade-up inline-block rounded-full px-4 py-1.5 text-xs font-medium sm:text-sm">Career services and AI chatbots for business</p>
+          <p className="glass fade-up inline-block rounded-full px-4 py-1.5 text-xs font-medium sm:text-sm">Services for freelancers, professionals and businesses</p>
           <HeroHeadline />
           <p className="fade-up mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg" style={{ animationDelay: "0.25s" }}>
-            Expertly written CVs, tailored cover letters, LinkedIn profile optimisation and personal portfolio websites, plus AI chatbots that answer your business customers 24/7, created by a dedicated professional team.
+            Portfolio websites and AI chatbots that win you clients, plus expertly written CVs, tailored cover letters and LinkedIn profile optimisation, all created by a dedicated professional team for freelancers, professionals and growing businesses.
           </p>
           <div className="fade-up mt-7 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "0.4s" }}>
             <Button href="#services" variant="sky" className="!py-3.5 sm:min-w-52">Explore Our Services</Button>
