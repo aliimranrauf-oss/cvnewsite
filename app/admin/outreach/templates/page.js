@@ -18,7 +18,7 @@ function Form({ t }) {
         <div><span className={label}>Category</span><select name="category" defaultValue={t?.category || ""} className={input}><option value="">— none (auto-pick by name) —</option>{TEMPLATE_CATEGORIES.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></div>
         <div><span className={label}>Service</span><select name="service" defaultValue={t?.service || ""} className={input}><option value="">Any</option>{SERVICES.map((x) => <option key={x}>{x}</option>)}</select></div>
       </div>
-      <div><span className={label}>Body — use {"{{name}}"}, {"{{company}}"}, {"{{services}}"} and {"{{service_details}}"}</span><textarea name="body" required rows={t ? 5 : 6} defaultValue={t?.body} className={input} /></div>
+      <div><span className={label}>Body — use {"{{name}}"}, {"{{company}}"}, {"{{services}}"} and {"{{service_details}}"} (offer: {"{{offer_discount}}"}, {"{{offer_end}}"})</span><textarea name="body" required rows={t ? 5 : 6} defaultValue={t?.body} className={input} /></div>
       <SubmitButton variant={t ? "ghost" : "primary"} size={t ? "sm" : "md"} doneText={t ? "Saved" : "Added"}>{t ? "Save changes" : "Add template"}</SubmitButton>
     </form>
   );
