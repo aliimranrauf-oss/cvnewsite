@@ -8,6 +8,7 @@ import { aiConfigured } from "../../../../../lib/outreach/ai";
 import { sendConfigured } from "../../../../../lib/outreach/send";
 import { setStatus, setFollowupDate, saveNotes, setTemperature, markSent, markReplied, closeLead, deleteCompany, markOpened, assignLead, saveDetails, addNote } from "../../actions";
 import { buildDrafts } from "../../../../../lib/outreach/drafts";
+import { OFFER } from "../../../../../lib/outreach/servicecopy";
 import { Badge, ChannelTag, Chip, card, input, label } from "../../ui";
 import { SubmitButton, NavButton, FollowUpChannel } from "../../Buttons";
 import CopyTemplate from "./CopyTemplate";
@@ -127,7 +128,7 @@ export default async function Company({ params, searchParams }) {
         <details className="mt-3"><summary className="cursor-pointer text-sm font-semibold text-ink/70">WhatsApp message by service</summary><div className="mt-2">
           {c.status === "do_not_contact"
             ? <p className="text-sm text-brick">This lead is marked Do not contact.</p>
-            : <WhatsAppComposer companyId={c.id} company={c.name} domain={c.domain || ""} firstName={(c.contact_name || "").split(" ")[0]} contact={wa?.value} templates={templates} initialServices={c.services || []} initialKind={followup ? "followup" : "first"} initialText={c.services?.length ? drafts.whatsapp.body : ""} action={markSent} />}
+            : <WhatsAppComposer companyId={c.id} company={c.name} domain={c.domain || ""} firstName={(c.contact_name || "").split(" ")[0]} contact={wa?.value} templates={templates} initialServices={c.services || []} initialKind={followup ? "followup" : "first"} initialText={c.services?.length || (OFFER.active && !followup) ? drafts.whatsapp.body : ""} action={markSent} />}
         </div></details>
         <details className="mt-3"><summary className="cursor-pointer text-sm font-semibold text-ink/70">Copy a template</summary><div className="mt-2"><CopyTemplate templates={templates} company={c.name} domain={c.domain || ""} services={c.services || []} /></div></details>
       </div>

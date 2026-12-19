@@ -1,12 +1,12 @@
 "use client";
 // Email composer: templates, AI assistant, and a human-approved send. Nothing is ever sent without the
 // "Review & send" click followed by "Yes, send".
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { sendEmailAction, aiAssistAction } from "../../actions";
 import { Btn } from "../../Buttons";
 import ServicePicker from "./ServicePicker";
-import { buildServiceMessage, serviceVars } from "../../../../../lib/outreach/servicecopy";
+import { buildServiceMessage, serviceVars, OFFER } from "../../../../../lib/outreach/servicecopy";
 
 const fill = (text, vars) => String(text || "").replace(/\{\{\s*(\w+)\s*\}\}/g, (m, k) => (vars[k] ? vars[k] : m));
 const cls = "w-full rounded-xl border border-line bg-white px-3 py-2 text-sm focus:border-brand focus:outline-none";
@@ -40,6 +40,13 @@ export default function Composer({ companyId, company, domain, firstName, emails
     if (!m) return;
     setSubject(m.subject); setBody(m.body); setTemplateId(m.templateId); setAuto({ subject: m.subject, body: m.body }); setAiUsed(false);
   };
+  // On open, a first email is pre-filled: ticked services, or the New Year offer (chatbot + receptionist) when none are ticked.
+  useEffect(() => {
+    if (followup || subject || body) return;
+    const s = services.length ? services : OFFER.active ? OFFER.services : [];
+    if (s.length) generate(s, kind);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const untouched = (!subject && !body) || (auto && auto.subject === subject && auto.body === body);
   const changeServices = (s, k) => { setServices(s); setKind(k); if (untouched) generate(s, k); };
   const applyTemplate = (id) => {
